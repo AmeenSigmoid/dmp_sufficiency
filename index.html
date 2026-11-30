@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
+<!-- saved from url=(0047)https://ameensigmoid.github.io/dmp_sufficiency/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Data Product Marketplace — Coverage</title>
+<title>Data Product Marketplace — Coverage · design v0.21</title>
 <style>
 /* ── Reset ── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1442,6 +1442,21 @@ td.grand-cell .val-num { font-weight: 800; }
 .adm-ms { position: relative; }
 .adm-ms-btn { text-align: left; }
 .adm-ms-panel { margin-top: 6px; border: 1px solid #D9DDE3; border-radius: 10px; background: #fff; padding: 8px; max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 8px 24px rgba(16,24,40,.08); }
+.adm-static { min-height: 38px; display: flex; align-items: center; gap: 9px; padding: 8px 12px; border: 1px solid #E7E9EE; border-radius: 10px; background: #F7F8FA; color: #344054; font-size: 13px; font-weight: 700; }
+.adm-static svg { color: #001DCA; flex: none; }
+.adm-card-actions { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; }
+.adm-collapse { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #D9DDE3; border-radius: 8px; background: #fff; color: #667085; cursor: pointer; }
+.adm-collapse:hover { border-color: #001DCA; color: #001DCA; }
+.adm-collapse svg { transition: transform .15s ease; }
+.adm-collapse[aria-expanded="true"] svg { transform: rotate(180deg); }
+.adm-collapsed { color: #98A2B3; font-size: 12px; padding: 2px 0 4px; }
+.adm-catalog-panel { position: absolute; z-index: 40; left: 0; right: 0; }
+.v21-table-picker { margin-top: 14px; }
+.v21-table-search { position: relative; margin: 6px 0 8px; }
+.v21-table-search .onb-input { padding-left: 38px; }
+.v21-table-search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #98A2B3; }
+.v21-table-option[hidden] { display: none; }
+.v21-selected-summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; }
 .adm-run { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 22px 0 8px; }
 .adm-run .onb-btn { padding: 11px 34px; }
 .adm-tval { margin-top: 18px; border-top: 1px dashed #D0D5DD; padding-top: 18px; }
@@ -2091,9 +2106,9 @@ td.grand-cell .val-num { font-weight: 800; }
 
 <!-- ═══════════ HEADER ═══════════ -->
 <header class="header">
-  <a href="#" class="logo"><div class="logo-box">K</div><span>Data Product Marketplace</span></a>
+  <a href="https://ameensigmoid.github.io/dmp_sufficiency/#" class="logo"><div class="logo-box">K</div><span>Data Product Marketplace</span></a>
   <div class="header-search">
-    <span class="search-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+    <span class="search-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span>
     <input type="text" placeholder="Looking for something specific?">
   </div>
   <div class="header-right">
@@ -2105,17 +2120,17 @@ td.grand-cell .val-num { font-weight: 800; }
 <div class="app-body">
   <!-- ═══════════ SIDEBAR ═══════════ -->
   <nav class="sidebar">
-    <div class="nav-item" onclick="activateNav(this)"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg><span class="nav-label">Home</span></div>
-    <div class="nav-item" onclick="activateNav(this)"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="nav-label">Explore</span></div>
-    <div class="nav-item active" onclick="activateNav(this)"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="nav-label">Coverage</span></div>
-    <div class="nav-item" onclick="activateNav(this)"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg><span class="nav-label">My Products</span></div>
+    <div class="nav-item" onclick="activateNav(this)"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9,22 9,12 15,12 15,22"></polyline></svg><span class="nav-label">Home</span></div>
+    <div class="nav-item" onclick="activateNav(this)"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><span class="nav-label">Explore</span></div>
+    <div class="nav-item active" onclick="activateNav(this)"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span class="nav-label">Coverage</span></div>
+    <div class="nav-item" onclick="activateNav(this)"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"></path><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"></path></svg><span class="nav-label">My Products</span></div>
   </nav>
 
   <!-- ═══════════ MAIN ═══════════ -->
   <main class="main">
     <div class="breadcrumb">
-      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
-      <a href="#">Home</a><span class="sep">/</span><span class="current">Coverage</span>
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path></svg>
+      <a href="https://ameensigmoid.github.io/dmp_sufficiency/#">Home</a><span class="sep">/</span><span class="current">Coverage</span>
     </div>
     <h1 class="page-title">Coverage</h1>
 
@@ -2126,7 +2141,79 @@ td.grand-cell .val-num { font-weight: 800; }
     </div>
 
     <!-- ═══════════ FLOW 1.0 (was 6.0) — CURATED USE-CASE READINESS ═══════════ -->
-    <div id="tab-flow6"></div>
+    <div id="tab-flow6">
+    <div class="card" style="padding:16px 18px">
+      <div class="f6-shell">
+        <div class="f6-top">
+          <div class="f6-filter">
+            <label>Domain</label>
+            <span class="f6-select-wrap"><select class="f6-select" onchange="f6SetDomain(this.value)"><option value="Supply Chain" selected="">Supply Chain</option><option value="Revenue Growth Mgmt">Revenue Growth Mgmt</option><option value="Finance">Finance</option><option value="Marketing">Marketing</option><option value="Sales &amp; Customer">Sales &amp; Customer</option><option value="Quality &amp; Compliance">Quality &amp; Compliance</option></select></span>
+          </div>
+          <div class="f6-filter">
+            <label>Use cases · multi-select</label>
+            <div class="f6-ms">
+              <button class="f6-ms-trigger" onclick="f6MsToggle(this)"><span id="f6-port-lbl">All use cases · 12</span><span class="f6-ms-caret">▾</span></button>
+              <div class="f6-ms-menu" id="f6-port-menu"><label class="f6-ms-item f6-ms-all"><input type="checkbox" checked="" onchange="f6PortSelectAll()"><span>All use cases</span></label><label class="f6-ms-item"><input type="checkbox" checked="" onchange="f6PortToggleUC('otif')"><span>OTIF - D</span></label><label class="f6-ms-item"><input type="checkbox" checked="" onchange="f6PortToggleUC('cts')"><span>CTS (Cost to serve)</span></label><label class="f6-ms-item"><input type="checkbox" checked="" onchange="f6PortToggleUC('uc1')"><span>Demand Forecasting</span></label><label class="f6-ms-item"><input type="checkbox" checked="" onchange="f6PortToggleUC('uc2')"><span>Inventory Optimization</span></label><label class="f6-ms-item"><input type="checkbox" checked="" onchange="f6PortToggleUC('uc3')"><span>Network Design</span></label><label class="f6-ms-item"><input type="checkbox" checked="" onchange="f6PortToggleUC('uc4')"><span>Capacity Planning</span></label><label class="f6-ms-item"><input type="checkbox" checked="" onchange="f6PortToggleUC('uc5')"><span>Transportation Planning</span></label><label class="f6-ms-item"><input type="checkbox" checked="" onchange="f6PortToggleUC('uc6')"><span>Replenishment Planning</span></label><label class="f6-ms-item"><input type="checkbox" checked="" onchange="f6PortToggleUC('uc7')"><span>Distribution Footprint</span></label><label class="f6-ms-item"><input type="checkbox" checked="" onchange="f6PortToggleUC('uc8')"><span>Warehouse Productivity</span></label><label class="f6-ms-item"><input type="checkbox" checked="" onchange="f6PortToggleUC('uc9')"><span>Last-Mile Performance</span></label><label class="f6-ms-item"><input type="checkbox" checked="" onchange="f6PortToggleUC('uc10')"><span>Order Promising</span></label></div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="f6-view-row">
+          <div class="view-tabs" aria-label="Data sufficiency views">
+            <div class="sub-tab active" onclick="f6SetView('portfolio')">Portfolio</div>
+            <div class="sub-tab " onclick="f6SetView('summary')">Summary</div>
+            <div class="sub-tab " onclick="f6SetView('detail')">Detail</div>
+          </div>
+          <div class="subtab-filters">
+            <div class="filter-wrap"><div class="filter-drop" onclick="toggleDrop(this)"><span class="filter-name">Country</span><span class="filter-value" id="fv6-country">All</span><span class="filter-chevron">▾</span></div>
+              <div class="dropdown-menu"><div class="dropdown-item selected" onclick="selectFilter(this,'fv6-country')">All</div><div class="dropdown-item" onclick="selectFilter(this,'fv6-country')">United Kingdom</div><div class="dropdown-item" onclick="selectFilter(this,'fv6-country')">United States</div><div class="dropdown-item" onclick="selectFilter(this,'fv6-country')">Germany</div></div></div>
+            <div class="filter-wrap"><div class="filter-drop" onclick="toggleDrop(this)"><span class="filter-name">Brand</span><span class="filter-value" id="fv6-brand">All</span><span class="filter-chevron">▾</span></div>
+              <div class="dropdown-menu"><div class="dropdown-item selected" onclick="selectFilter(this,'fv6-brand')">All</div><div class="dropdown-item" onclick="selectFilter(this,'fv6-brand')">Neutrogena</div><div class="dropdown-item" onclick="selectFilter(this,'fv6-brand')">Listerine</div><div class="dropdown-item" onclick="selectFilter(this,'fv6-brand')">Tylenol</div></div></div>
+            <div class="filter-wrap"><div class="filter-drop" onclick="toggleDrop(this)"><span class="filter-name">Customer</span><span class="filter-value" id="fv6-customer">All</span><span class="filter-chevron">▾</span></div>
+              <div class="dropdown-menu"><div class="dropdown-item selected" onclick="selectFilter(this,'fv6-customer')">All</div><div class="dropdown-item" onclick="selectFilter(this,'fv6-customer')">Tesco</div><div class="dropdown-item" onclick="selectFilter(this,'fv6-customer')">Costco</div><div class="dropdown-item" onclick="selectFilter(this,'fv6-customer')">Walmart</div></div></div>
+            <div class="filter-wrap"><div class="f6-ttt-chip"><span class="f6-ttt-label">Ten × Ten × Ten</span><button class="f6-switch" role="switch" aria-checked="false" onclick="f6ToggleTTT(this)"><span class="f6-knob"></span></button></div></div>
+            <button class="apply-btn" onclick="applyFilters(this)">Apply filter</button>
+          </div>
+        </div>
+        <div id="f6-content">
+    <div class="f6-toolbar">
+      <div class="f6-toolbar-left">
+        <div><div class="f6-table-title">Compare use cases · Supply Chain</div><div class="f6-table-sub">12 use cases · availability &amp; sufficiency by country</div></div>
+      </div>
+      <div class="f6-toolbar-right">
+        <span class="f5-pick-label">Group by</span>
+        <div class="f6-gb"><button class="active" onclick="f6SetGroup('country')">Country</button><button class="" onclick="f6SetGroup('customer')">Customer</button><button class="" onclick="f6SetGroup('brand')">Brand</button></div>
+        <button class="f6-export-btn" onclick="f6ExportSoon()" title="Export heat-map data (column names + use cases) — coming soon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Export <span class="f6-soon-pill">Soon</span></button>
+      </div>
+    </div>
+    <div class="legend" style="padding:0 0 10px">
+      <div class="f6p-legend">
+        <span style="font-size:11px;color:#98A2B3;font-weight:800;text-transform:uppercase;letter-spacing:.4px">Each cell, top→bottom</span>
+        <span class="f6p-key k-ov"><i>O</i> Overall</span>
+        <span class="f6p-key k-av"><i>A</i> Data available</span>
+        <span class="f6p-key k-su"><i>S</i> Data sufficient</span>
+      </div>
+      <span class="legend-sep"></span>
+      <span style="font-size:11px;color:#999;font-weight:600">Score</span>
+  <div class="legend-item"><div class="legend-dot" style="background:#C8E6C9"></div>≥ 75%</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#DCEDC8"></div>60–74%</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#FFE082"></div>40–59%</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#FFCDD2"></div>20–39%</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#EF9A9A"></div>&lt; 20%</div>
+    </div>
+    <div class="f5-table-wrap">
+      <table id="f6-table">
+        <colgroup><col class="f5-cg-lbl"><col><col><col><col><col><col><col><col><col><col><col></colgroup>
+        <thead>
+          <tr><th class="f5-lbl-h" rowspan="2">Use case</th><th class="f5-ctx-h" colspan="11"><div class="f6-pagehdr"><button class="f6-pgbtn" disabled="" onclick="f6PageStep(-1)" title="Previous 10 countries" aria-label="Previous 10 countries">‹</button><div class="f6-pagehdr-mid"><span class="f6-pagehdr-title">Supply Chain — availability &amp; sufficiency by country</span><span class="f6-pagehdr-range">Showing 1–10 of 172 countries</span></div><button class="f6-pgbtn" onclick="f6PageStep(1)" title="Next 10 countries" aria-label="Next 10 countries">›</button></div></th></tr>
+          <tr><th class="f5-overall-h">Overall</th><th>United Kingdom</th><th>United States</th><th>Germany</th><th>France</th><th>Brazil</th><th>Mexico</th><th>Australia</th><th>China</th><th>India</th><th>Canada</th></tr>
+        </thead>
+        <tbody><tr class="f6p-row"><td class="f5-lbl f6p-lbl" onclick="f6PortOpenUC('otif')" title="Open OTIF - D — Summary"><span class="f6p-ucname" style="--accent:#001DCA">OTIF - D<svg class="f6p-go" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 6 15 12 9 18"></polyline></svg></span></td><td class="f6p-vcell f6p-overallcol"><div class="f6p-triple"><span class="f6p-mini k-ov"><i>O</i><b class="f5-g-vg">81%</b></span><span class="f6p-mini k-av"><i>A</i><b class="f5-g-vg">96%</b></span><span class="f6p-mini k-su"><i>S</i><b class="f5-g-g">66%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-vg">81%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">96%</b></span><span class="f6p-mini k-su"><b class="f5-g-g">65%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-vg">79%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">95%</b></span><span class="f6p-mini k-su"><b class="f5-g-g">62%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-vg">76%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">95%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">57%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-vg">77%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">95%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">59%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">66%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">92%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">40%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">70%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">93%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">46%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">71%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">93%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">48%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">58%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">90%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">26%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">62%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">91%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">33%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">74%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">94%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">54%</b></span></div></td></tr><tr class="f6p-row"><td class="f5-lbl f6p-lbl" onclick="f6PortOpenUC('cts')" title="Open CTS (Cost to serve) — Summary"><span class="f6p-ucname" style="--accent:#456DFF">CTS (Cost to serve)<svg class="f6p-go" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 6 15 12 9 18"></polyline></svg></span></td><td class="f6p-vcell f6p-overallcol"><div class="f6p-triple"><span class="f6p-mini k-ov"><i>O</i><b class="f5-g-vg">78%</b></span><span class="f6p-mini k-av"><i>A</i><b class="f5-g-vg">97%</b></span><span class="f6p-mini k-su"><i>S</i><b class="f5-g-a">58%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-vg">77%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">97%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">57%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-vg">76%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">96%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">55%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">73%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">96%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">50%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">74%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">96%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">52%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">64%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">93%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">35%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">68%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">94%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">41%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">68%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">94%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">42%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">57%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">91%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">23%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">61%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">92%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">29%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">72%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">95%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">48%</b></span></div></td></tr><tr class="f6p-row"><td class="f5-lbl f6p-lbl" onclick="f6PortOpenUC('uc1')" title="Open Demand Forecasting — Summary"><span class="f6p-ucname" style="--accent:#001DCA">Demand Forecasting<svg class="f6p-go" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 6 15 12 9 18"></polyline></svg></span></td><td class="f6p-vcell f6p-overallcol"><div class="f6p-triple"><span class="f6p-mini k-ov"><i>O</i><b class="f5-g-a">55%</b></span><span class="f6p-mini k-av"><i>A</i><b class="f5-g-vg">86%</b></span><span class="f6p-mini k-su"><i>S</i><b class="f5-g-r">24%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">55%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">86%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">24%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">54%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">85%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">23%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">53%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">85%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">21%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">54%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">85%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">22%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">49%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">83%</b></span><span class="f6p-mini k-su"><b class="f5-g-vr">14%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">50%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">83%</b></span><span class="f6p-mini k-su"><b class="f5-g-vr">17%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">51%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">84%</b></span><span class="f6p-mini k-su"><b class="f5-g-vr">17%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">46%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">81%</b></span><span class="f6p-mini k-su"><b class="f5-g-vr">10%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">47%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">82%</b></span><span class="f6p-mini k-su"><b class="f5-g-vr">12%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">52%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">84%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">20%</b></span></div></td></tr><tr class="f6p-row"><td class="f5-lbl f6p-lbl" onclick="f6PortOpenUC('uc2')" title="Open Inventory Optimization — Summary"><span class="f6p-ucname" style="--accent:#001DCA">Inventory Optimization<svg class="f6p-go" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 6 15 12 9 18"></polyline></svg></span></td><td class="f6p-vcell f6p-overallcol"><div class="f6p-triple"><span class="f6p-mini k-ov"><i>O</i><b class="f5-g-vg">80%</b></span><span class="f6p-mini k-av"><i>A</i><b class="f5-g-vg">99%</b></span><span class="f6p-mini k-su"><i>S</i><b class="f5-g-g">61%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-vg">80%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">99%</b></span><span class="f6p-mini k-su"><b class="f5-g-g">60%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-vg">78%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">98%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">57%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-vg">75%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">98%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">52%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-vg">77%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">98%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">55%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">66%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">95%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">37%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">70%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">96%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">43%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">70%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">96%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">44%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">59%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">93%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">24%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">63%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">94%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">31%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">74%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">97%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">50%</b></span></div></td></tr><tr class="f6p-row"><td class="f5-lbl f6p-lbl" onclick="f6PortOpenUC('uc3')" title="Open Network Design — Summary"><span class="f6p-ucname" style="--accent:#001DCA">Network Design<svg class="f6p-go" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 6 15 12 9 18"></polyline></svg></span></td><td class="f6p-vcell f6p-overallcol"><div class="f6p-triple"><span class="f6p-mini k-ov"><i>O</i><b class="f5-g-a">58%</b></span><span class="f6p-mini k-av"><i>A</i><b class="f5-g-vg">90%</b></span><span class="f6p-mini k-su"><i>S</i><b class="f5-g-r">25%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">58%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">90%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">25%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">57%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">89%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">24%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">56%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">89%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">22%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">56%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">89%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">23%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">51%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">86%</b></span><span class="f6p-mini k-su"><b class="f5-g-vr">15%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">53%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">87%</b></span><span class="f6p-mini k-su"><b class="f5-g-vr">18%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">53%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">87%</b></span><span class="f6p-mini k-su"><b class="f5-g-vr">18%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">48%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">85%</b></span><span class="f6p-mini k-su"><b class="f5-g-vr">10%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">50%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">86%</b></span><span class="f6p-mini k-su"><b class="f5-g-vr">13%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">55%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">88%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">21%</b></span></div></td></tr><tr class="f6p-row"><td class="f5-lbl f6p-lbl" onclick="f6PortOpenUC('uc4')" title="Open Capacity Planning — Summary"><span class="f6p-ucname" style="--accent:#001DCA">Capacity Planning<svg class="f6p-go" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 6 15 12 9 18"></polyline></svg></span></td><td class="f6p-vcell f6p-overallcol"><div class="f6p-triple"><span class="f6p-mini k-ov"><i>O</i><b class="f5-g-g">72%</b></span><span class="f6p-mini k-av"><i>A</i><b class="f5-g-vg">81%</b></span><span class="f6p-mini k-su"><i>S</i><b class="f5-g-g">62%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">71%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">81%</b></span><span class="f6p-mini k-su"><b class="f5-g-g">61%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">70%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">81%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">58%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">67%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">80%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">53%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">68%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">80%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">56%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">58%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">78%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">37%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">61%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">79%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">43%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">62%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">79%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">45%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">51%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">76%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">25%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">54%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">77%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">31%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">66%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">80%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">51%</b></span></div></td></tr><tr class="f6p-row"><td class="f5-lbl f6p-lbl" onclick="f6PortOpenUC('uc5')" title="Open Transportation Planning — Summary"><span class="f6p-ucname" style="--accent:#001DCA">Transportation Planning<svg class="f6p-go" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 6 15 12 9 18"></polyline></svg></span></td><td class="f6p-vcell f6p-overallcol"><div class="f6p-triple"><span class="f6p-mini k-ov"><i>O</i><b class="f5-g-g">60%</b></span><span class="f6p-mini k-av"><i>A</i><b class="f5-g-vg">94%</b></span><span class="f6p-mini k-su"><i>S</i><b class="f5-g-r">26%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">60%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">94%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">25%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">59%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">93%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">24%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">58%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">93%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">22%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">58%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">93%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">23%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">53%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">90%</b></span><span class="f6p-mini k-su"><b class="f5-g-vr">16%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">55%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">91%</b></span><span class="f6p-mini k-su"><b class="f5-g-vr">18%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">55%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">91%</b></span><span class="f6p-mini k-su"><b class="f5-g-vr">19%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">49%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">88%</b></span><span class="f6p-mini k-su"><b class="f5-g-vr">10%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">51%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">89%</b></span><span class="f6p-mini k-su"><b class="f5-g-vr">13%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">57%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">92%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">21%</b></span></div></td></tr><tr class="f6p-row"><td class="f5-lbl f6p-lbl" onclick="f6PortOpenUC('uc6')" title="Open Replenishment Planning — Summary"><span class="f6p-ucname" style="--accent:#001DCA">Replenishment Planning<svg class="f6p-go" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 6 15 12 9 18"></polyline></svg></span></td><td class="f6p-vcell f6p-overallcol"><div class="f6p-triple"><span class="f6p-mini k-ov"><i>O</i><b class="f5-g-g">74%</b></span><span class="f6p-mini k-av"><i>A</i><b class="f5-g-vg">85%</b></span><span class="f6p-mini k-su"><i>S</i><b class="f5-g-g">63%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">74%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">85%</b></span><span class="f6p-mini k-su"><b class="f5-g-g">62%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">72%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">84%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">59%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">69%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">84%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">54%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">71%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">84%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">57%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">60%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">82%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">38%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">63%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">82%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">44%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">64%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">83%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">45%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">53%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">80%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">25%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">57%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">81%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">32%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">68%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">83%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">52%</b></span></div></td></tr><tr class="f6p-row"><td class="f5-lbl f6p-lbl" onclick="f6PortOpenUC('uc7')" title="Open Distribution Footprint — Summary"><span class="f6p-ucname" style="--accent:#001DCA">Distribution Footprint<svg class="f6p-go" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 6 15 12 9 18"></polyline></svg></span></td><td class="f6p-vcell f6p-overallcol"><div class="f6p-triple"><span class="f6p-mini k-ov"><i>O</i><b class="f5-g-g">63%</b></span><span class="f6p-mini k-av"><i>A</i><b class="f5-g-vg">98%</b></span><span class="f6p-mini k-su"><i>S</i><b class="f5-g-r">27%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">62%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">98%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">26%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">61%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">97%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">25%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">60%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">97%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">23%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">61%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">97%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">24%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">55%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">94%</b></span><span class="f6p-mini k-su"><b class="f5-g-vr">16%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">57%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">95%</b></span><span class="f6p-mini k-su"><b class="f5-g-vr">19%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">57%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">95%</b></span><span class="f6p-mini k-su"><b class="f5-g-vr">19%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">52%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">92%</b></span><span class="f6p-mini k-su"><b class="f5-g-vr">11%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">54%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">93%</b></span><span class="f6p-mini k-su"><b class="f5-g-vr">14%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">59%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">96%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">22%</b></span></div></td></tr><tr class="f6p-row"><td class="f5-lbl f6p-lbl" onclick="f6PortOpenUC('uc8')" title="Open Warehouse Productivity — Summary"><span class="f6p-ucname" style="--accent:#001DCA">Warehouse Productivity<svg class="f6p-go" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 6 15 12 9 18"></polyline></svg></span></td><td class="f6p-vcell f6p-overallcol"><div class="f6p-triple"><span class="f6p-mini k-ov"><i>O</i><b class="f5-g-vg">77%</b></span><span class="f6p-mini k-av"><i>A</i><b class="f5-g-vg">89%</b></span><span class="f6p-mini k-su"><i>S</i><b class="f5-g-g">64%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-vg">76%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">89%</b></span><span class="f6p-mini k-su"><b class="f5-g-g">63%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">74%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">88%</b></span><span class="f6p-mini k-su"><b class="f5-g-g">60%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">72%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">88%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">55%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">73%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">88%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">58%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">62%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">85%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">38%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">66%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">86%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">45%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">67%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">87%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">46%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">55%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">84%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">26%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">59%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">85%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">32%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">70%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">87%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">52%</b></span></div></td></tr><tr class="f6p-row"><td class="f5-lbl f6p-lbl" onclick="f6PortOpenUC('uc9')" title="Open Last-Mile Performance — Summary"><span class="f6p-ucname" style="--accent:#001DCA">Last-Mile Performance<svg class="f6p-go" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 6 15 12 9 18"></polyline></svg></span></td><td class="f6p-vcell f6p-overallcol"><div class="f6p-triple"><span class="f6p-mini k-ov"><i>O</i><b class="f5-g-a">54%</b></span><span class="f6p-mini k-av"><i>A</i><b class="f5-g-vg">80%</b></span><span class="f6p-mini k-su"><i>S</i><b class="f5-g-r">28%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">54%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">80%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">27%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">53%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">80%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">26%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">52%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">79%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">24%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">52%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">79%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">25%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">47%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">77%</b></span><span class="f6p-mini k-su"><b class="f5-g-vr">17%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">49%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">78%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">20%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">49%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">78%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">20%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">43%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">75%</b></span><span class="f6p-mini k-su"><b class="f5-g-vr">11%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">45%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">76%</b></span><span class="f6p-mini k-su"><b class="f5-g-vr">14%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">51%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">79%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">23%</b></span></div></td></tr><tr class="f6p-row"><td class="f5-lbl f6p-lbl" onclick="f6PortOpenUC('uc10')" title="Open Order Promising — Summary"><span class="f6p-ucname" style="--accent:#001DCA">Order Promising<svg class="f6p-go" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 6 15 12 9 18"></polyline></svg></span></td><td class="f6p-vcell f6p-overallcol"><div class="f6p-triple"><span class="f6p-mini k-ov"><i>O</i><b class="f5-g-vg">79%</b></span><span class="f6p-mini k-av"><i>A</i><b class="f5-g-vg">93%</b></span><span class="f6p-mini k-su"><i>S</i><b class="f5-g-g">65%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-vg">79%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">93%</b></span><span class="f6p-mini k-su"><b class="f5-g-g">64%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-vg">77%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">92%</b></span><span class="f6p-mini k-su"><b class="f5-g-g">61%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">74%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">92%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">56%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-vg">76%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">92%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">59%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">64%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">89%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">39%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">68%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">90%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">46%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">69%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">90%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">47%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-a">57%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">87%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">26%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">61%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">88%</b></span><span class="f6p-mini k-su"><b class="f5-g-r">33%</b></span></div></td><td class="f6p-vcell"><div class="f6p-triple"><span class="f6p-mini k-ov"><b class="f5-g-g">72%</b></span><span class="f6p-mini k-av"><b class="f5-g-vg">91%</b></span><span class="f6p-mini k-su"><b class="f5-g-a">53%</b></span></div></td></tr></tbody>
+      </table>
+    </div></div>
+      </div>
+    </div></div>
 
     <!-- ═══════════ FLOW 3.0 — NEW USE CASE WIZARD ═══════════ -->
     <div id="tab-nuc" class="hidden"></div>
@@ -5599,6 +5686,13 @@ function onbAccessSection(){
     <div id="onbAccessResults">${onbAccessResults()}</div>
   </section>`;
 }
+function onbAdminAccessBlock(){
+  return `<section class="onb-access-groups onb-sec" aria-labelledby="admAccessTitle">
+    <div class="onb-access-head"><div><h2 class="onb-h" id="admAccessTitle" style="margin:0 0 5px">Approved AD groups</h2><p class="onb-access-desc">AD groups currently approved for your account.</p></div><button class="onb-btn primary" onclick="onbAdminOpenAccess()">Raise Access Request</button></div>
+    <div class="onb-ad-search"><span class="onb-ad-search-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><input id="onbAdSearch" class="onb-input" type="search" aria-label="Search approved AD groups" placeholder="Search approved AD groups..." value="${onbEsc(onb.accessQuery)}" oninput="onbAccessSearchInput(this)"><button id="onbAdClear" class="onb-ad-clear ${onb.accessQuery?'':'hidden'}" aria-label="Clear AD group search" onclick="onbAccessClear()">&times;</button></div>
+    <div id="onbAccessResults">${onbAccessResults()}</div>
+  </section>`;
+}
 function onbStepAdGroup(){
   return `<h2 class="onb-h">Raise AD group request</h2>
   <div class="onb-subhead">Raise AD Group for DMP service account</div>
@@ -5685,12 +5779,13 @@ const ADM_STEPS=['Domain information','Dimensions','Verticals / hierarchies','We
 const ADM_STATUS={ not_onboarded:['Not onboarded','muted'], draft:['Draft','warn'], ready:['Ready to publish','info'], published:['Published','ok'] };
 const ADM_STATE={ failed:'Failed', low:'Low confidence', pending:'Pending · not validated', passed:'Checks passed · AI confidence pending', success:'Validated' };
 const ADM_RX={ table:/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)?$/, git:/^https:\/\/(www\.)?github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/?$/, catalog:/^[A-Za-z0-9_-]+$/ };
+const ADM_WORKSPACE='dmp-prod-workspace';
 let admSeq=0;
 function admId(){ return 'a'+Date.now().toString(36)+(++admSeq); }
 function admClone(o){ return JSON.parse(JSON.stringify(o)); }
-function admBlank(name){ return {tables:[], info:{name:name||'', specMode:'text', specText:'', specFile:null, workspace:'', adGroups:[{name:'', purpose:''}], gitUrl:'', gitAd:'', catalogs:[]}, dims:[], verts:[], weights:[], kpis:[], metadata:[], validation:null, reviewed:{}, enrich:[], publish:null}; }
+function admBlank(name){ return {tables:[], info:{name:name||'', specMode:'text', specText:'', specFile:null, workspace:ADM_WORKSPACE, adGroups:[{name:'', purpose:''}], gitUrl:'', gitAd:'', catalogs:[]}, dims:[], verts:[], weights:[], kpis:[], metadata:[], validation:null, reviewed:{}, enrich:[], publish:null}; }
 /* older saved records may predate some fields */
-function admNorm(d){ const b=admBlank(''); Object.keys(b).forEach(k=>{ if(d[k]===undefined) d[k]=b[k]; }); d.dims.forEach(x=>{ if(!Array.isArray(x.maps)) x.maps=[]; }); d.weights.forEach(w=>{ if(w.col===undefined) w.col=''; w.joins.forEach(j=>{ if(j.dim===undefined) j.dim=''; }); }); return d; }
+function admNorm(d){ const b=admBlank(''); Object.keys(b).forEach(k=>{ if(d[k]===undefined) d[k]=b[k]; }); if(!d.info.workspace)d.info.workspace=ADM_WORKSPACE; d.dims.forEach(x=>{ if(!Array.isArray(x.maps)) x.maps=[]; }); d.weights.forEach(w=>{ if(w.col===undefined) w.col=''; w.joins.forEach(j=>{ if(j.dim===undefined) j.dim=''; }); }); return d; }
 function admColor(name){ const known={'Supply Chain & Operations':'Operations'}; if(NUC_DOMAIN_COLORS[name]||known[name]) return nucDomColor(known[name]||name); const pal=['#001DCA','#C81E5A','#E5793A','#1E8E3E','#7B3FBF','#0E8FA8','#475569']; let h=0; for(const c of name) h=(h*31+c.charCodeAt(0))>>>0; return pal[h%pal.length]; }
 /* Seed: published sample domains. Commercial uses the sample supplied for the UI; the others follow the same shape
    (Supply Chain & Operations reuses this app's existing OTIF-D configuration). All values — including the
@@ -5802,7 +5897,7 @@ function admPersist(){ try{ localStorage.setItem(ADM_STORE, JSON.stringify(ADM_D
 function admDom(){ return ADM_DOMAINS.find(d=>d.id===adm.id)||null; }
 function admData(){ return adm.view==='edit'?adm.draft:(admDom()||{data:admBlank('')}).data; }
 function admWhen(ts){ try{ return new Date(ts).toLocaleString([], {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}); }catch(e){ return ''; } }
-function admSig(d){ return JSON.stringify({i:d.info, dm:d.dims, v:d.verts, w:d.weights, k:d.kpis, m:d.metadata}); }
+function admSig(d){ return JSON.stringify({i:d.info, dm:d.dims, v:d.verts, w:d.weights, k:d.kpis, m:d.metadata},(key,value)=>key.startsWith('_')?undefined:value); }
 function admGet(o,path){ return path.split('.').reduce((a,k)=>a==null?a:a[k], o); }
 function admPut(o,path,v){ const k=path.split('.'), last=k.pop(); const t=k.reduce((a,x)=>a[x], o); t[last]=v; }
 function admPristine(){ return JSON.stringify(adm.draft)===JSON.stringify(admBlank('')); }
@@ -5861,6 +5956,13 @@ function admSpecPick(el){ const f=el.files&&el.files[0]; if(!f) return; adm.draf
 function admSpecClear(){ adm.draft.info.specFile=null; adm.dirty=true; renderONB(); }
 function admAdAdd(){ adm.draft.info.adGroups.push({name:'', purpose:''}); adm.dirty=true; renderONB(); }
 function admAdDel(k){ const a=adm.draft.info.adGroups; a.splice(k,1); if(!a.length) a.push({name:'', purpose:''}); adm.dirty=true; adm.err={}; renderONB(); }
+let admCatalogOpen=false;
+function admCatalogOptions(){
+  const known=[...new Set(Object.keys(admTableCols()).concat(ONB_API_TABLES.fact,ONB_API_TABLES.dim,ONB_API_TABLES.weights).map(t=>t.split('.')[0]))].sort();
+  return [...new Set(known.concat((adm.draft&&adm.draft.info.catalogs)||[]))];
+}
+function admCatalogToggle(){ admCatalogOpen=!admCatalogOpen; renderONB(); }
+function admCatalogPick(v,on){ const a=adm.draft.info.catalogs, i=a.indexOf(v); if(on&&i<0)a.push(v); if(!on&&i>=0)a.splice(i,1); adm.dirty=true; delete adm.err['info.catalogs']; renderONB(); }
 function admCatKey(e,el){ if(e.key==='Enter'||e.key===','){ e.preventDefault(); admCatAdd(el); } }
 function admCatAdd(el){ const v=el.value.trim().replace(/,$/,''); if(!v) return; const a=adm.draft.info.catalogs;
   if(a.some(x=>x.toLowerCase()===v.toLowerCase())){ f6Toast('That catalogue is already listed.'); el.value=''; return; }
@@ -5872,7 +5974,7 @@ function admStep1(){ const i=adm.draft.info, specErr=adm.err['info.spec'];
     <div class="onb-sec-note">Identify the domain and where its data and code live.</div>
     <div class="onb-jgrid">
       ${admField('info.name','Domain name',{req:1, ph:'e.g. Supply Chain & Operations', guide:[['req','Minimum 3 characters'],['rec','Unique across domains']]})}
-      ${admField('info.workspace','Databricks workspace',{opt:1, ph:'e.g. dmp-prod-workspace'})}
+      <div class="adm-f"><label class="onb-flabel">Databricks workspace</label><div class="adm-static"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>${onbEsc(i.workspace||ADM_WORKSPACE)}</span></div><div class="adm-help">Assigned automatically for this environment.</div></div>
     </div>
     <label class="onb-flabel" style="margin-top:18px">Specification<span class="adm-req">*</span></label>
     <div class="onb-seg adm-seg"><button class="onb-seg-opt ${i.specMode==='text'?'on':''}" onclick="admSpecMode('text')"><span class="onb-radio"></span>Describe the domain</button><button class="onb-seg-opt ${i.specMode==='file'?'on':''}" onclick="admSpecMode('file')"><span class="onb-radio"></span>Upload BRD</button></div>
@@ -5886,7 +5988,7 @@ function admStep1(){ const i=adm.draft.info, specErr=adm.err['info.spec'];
     <div class="onb-sec-h">Databricks AD groups<span class="adm-req">*</span></div>
     <div class="onb-sec-note">Groups that need access to this domain's Databricks catalogues.</div>
     ${admGuide([['req','At least one Databricks AD group']])}
-    ${i.adGroups.map((g,k)=>`<div class="adm-row3">${admField(`info.adGroups.${k}.name`,`AD group ${k+1}`,{ph:'e.g. AAD-DMP-SupplyChain-Readers'})}${admField(`info.adGroups.${k}.purpose`,'Access / purpose',{opt:1, ph:'e.g. Read access for analysts'})}<button class="onb-tsrow-del adm-del" title="Remove AD group" onclick="admAdDel(${k})">${ONB_TRASH}</button></div>`).join('')}
+    ${i.adGroups.map((g,k)=>{ const opts=ONB_ACCESS_GROUPS.concat(g.name&&!ONB_ACCESS_GROUPS.includes(g.name)?[g.name]:[]); return `<div class="adm-row3" style="grid-template-columns:1fr 42px"><div class="adm-f"><label class="onb-flabel">AD group ${k+1}</label>${onbSel(opts,g.name,`admSet('info.adGroups.${k}.name',this.value,this)`,'Select approved AD group','')}</div><button class="onb-tsrow-del adm-del" title="Remove AD group" onclick="admAdDel(${k})">${ONB_TRASH}</button></div>`; }).join('')}
     <button class="onb-btn onb-addrow adm-add" onclick="admAdAdd()">＋ Add AD group</button>
   </div>
   <div class="onb-sec">
@@ -5898,8 +6000,9 @@ function admStep1(){ const i=adm.draft.info, specErr=adm.err['info.spec'];
   </div>
   <div class="onb-sec">
     <div class="onb-sec-h">Databricks catalogues<span class="adm-req">*</span></div>
-    <div class="onb-sec-note">Catalogues that hold this domain's tables. Press Enter or comma to add each one.</div>
-    <div class="onb-hf-chipin ${adm.err['info.catalogs']?'adm-bad':''}" data-path="info.catalogs" onclick="if(event.target===this)this.querySelector('input').focus()">${i.catalogs.map((c,k)=>`<span class="onb-hf-chip mono">${onbEsc(c)}<button type="button" aria-label="Remove ${onbEsc(c)}" onclick="admCatDel(${k})">✕</button></span>`).join('')}<input id="admCatIn" placeholder="e.g. uc_dc_prd" onkeydown="admCatKey(event,this)" onblur="admCatAdd(this)"></div>
+    <div class="onb-sec-note">Select one or more catalogues that hold this domain's tables.</div>
+    <div class="adm-ms" style="margin-top:12px"><button class="onb-select sm adm-ms-btn" aria-expanded="${admCatalogOpen}" onclick="admCatalogToggle()"><span class="v21-selected-summary"><span>${i.catalogs.length?`${i.catalogs.length} catalogue${i.catalogs.length===1?'':'s'} selected`:'Select catalogues'}</span><span>⌄</span></span></button>${admCatalogOpen?`<div class="adm-ms-panel adm-catalog-panel">${admCatalogOptions().map(c=>{const on=i.catalogs.includes(c);return `<label class="onb-check ${on?'on':''}"><input type="checkbox" ${on?'checked':''} onchange="admCatalogPick('${onbEsc(c)}',this.checked)"><span class="onb-check-box"></span><span class="onb-check-lbl mono">${onbEsc(c)}</span></label>`;}).join('')}</div>`:''}</div>
+    ${i.catalogs.length?`<div class="nuc-chips" style="margin-top:10px">${i.catalogs.map((c,k)=>`<span class="onb-hf-chip mono">${onbEsc(c)}<button type="button" aria-label="Remove ${onbEsc(c)}" onclick="admCatDel(${k})">✕</button></span>`).join('')}</div>`:''}
     ${admGuide([['req','At least one catalogue'],['rec','Letters, numbers, - and _ only']])}
   </div>`; }
 
@@ -5909,14 +6012,16 @@ function admDimDel(k){ adm.draft.dims.splice(k,1); adm.dirty=true; renderONB(); 
 /* new entries first, then a labelled group of the saved ones */
 function admGrouped(arr,render,what){ const nw=arr.map((x,k)=>({x,k})).filter(o=>o.x._new), old=arr.map((x,k)=>({x,k})).filter(o=>!o.x._new);
   return `${nw.map(o=>render(o.x,o.k)).join('')}${old.length?`<div class="onb-proc-sub adm-group-h">Existing ${what} · ${old.length}</div>${old.map(o=>render(o.x,o.k)).join('')}`:(nw.length?'':`<div class="onb-proc-empty">No ${what} yet — use “Add new” above.</div>`)}`; }
+function admToggleCard(base,k){ const x=adm.draft[base][k]; x._collapsed=!x._collapsed; renderONB(); }
 function admEntry(base,k,what,del,extra){ const x=adm.draft[base][k], isDim=what==='Dimension';
   return `<div class="onb-jcard adm-entry ${x._new?'adm-new':''}">
-    <div class="onb-jhead"><div class="onb-jtitle"><span class="onb-jdim">${onbEsc(x.name.trim()||`New ${what.toLowerCase()}`)}</span>${x._new?'<span class="onb-jtag">New</span>':''}</div><button class="onb-tsrow-del" title="Remove ${what.toLowerCase()}" onclick="${del}(${k})">${ONB_TRASH}</button></div>
+    <div class="onb-jhead"><div class="onb-jtitle"><span class="onb-jdim">${onbEsc(x.name.trim()||`New ${what.toLowerCase()}`)}</span>${x._new?'<span class="onb-jtag">New</span>':''}</div><span class="adm-card-actions"><button class="adm-collapse" title="${x._collapsed?'Expand':'Collapse'} ${what.toLowerCase()}" aria-expanded="${!x._collapsed}" onclick="admToggleCard('${base}',${k})"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></button><button class="onb-tsrow-del" title="Remove ${what.toLowerCase()}" onclick="${del}(${k})">${ONB_TRASH}</button></span></div>
+    ${x._collapsed?`<div class="adm-collapsed">Collapsed · expand to view or edit this ${what.toLowerCase()}.</div>`:`
     <div class="onb-jgrid">
       ${admField(`${base}.${k}.name`,`${what} name`,{req:1, ph:isDim?'e.g. Market':'e.g. Customer Vertical', guide:[['req',`${what} name`]]})}
       ${admField(`${base}.${k}.diff`,`How it differs from other ${isDim?'dimensions':'verticals / hierarchies'}`,{opt:1, ph:'One line'})}
       ${admField(`${base}.${k}.def`,'Definition',{req:1, area:1, wide:1, ph:`What this ${what.toLowerCase()} represents and how its values are assigned…`, guide:[['rec','Minimum 20 characters']]})}
-    </div>${extra||''}
+    </div>${extra||''}`}
   </div>`; }
 /* dimension → table / column mapping (one dimension can map to several tables) */
 function admMapTables(cur){ const all=admTableCols(), cats=new Set(adm.draft.info.catalogs.map(c=>c.toLowerCase()));
@@ -5973,6 +6078,7 @@ function admStep3(){ const d=adm.draft;
 /* ── Step 4 · Weight table (repeatable tables + joins) ── */
 function admWAdd(){ adm.draft.weights.unshift({id:admId(), table:'', col:'', colDef:'', joins:[{id:admId(), dim:'', hierTable:'', hierCol:'', weightCol:''}], _new:true}); adm.dirty=true; renderONB(); }
 function admWDel(k){ adm.draft.weights.splice(k,1); adm.dirty=true; renderONB(); }
+function admWToggle(k){ adm.draft.weights[k]._collapsed=!adm.draft.weights[k]._collapsed; renderONB(); }
 function admJAdd(k){ adm.draft.weights[k].joins.push({id:admId(), dim:'', hierTable:'', hierCol:'', weightCol:''}); adm.dirty=true; renderONB(); }
 function admJDel(k,ji){ adm.draft.weights[k].joins.splice(ji,1); adm.dirty=true; renderONB(); }
 function admKnownTables(){ return [...new Set([].concat(ONB_API_TABLES.fact,ONB_API_TABLES.dim,ONB_API_TABLES.weights))]; }
@@ -5981,7 +6087,8 @@ function admStep4(){ const d=adm.draft;
   <datalist id="admTables">${admKnownTables().map(t=>`<option value="${t}">`).join('')}</datalist>
   ${admAddNew('weight table','admWAdd')}
   ${admGrouped(d.weights,(w,k)=>`<div class="onb-jcard adm-entry ${w._new?'adm-new':''}">
-    <div class="onb-jhead"><div class="onb-jtitle"><span class="onb-jdim ${w.table.trim()?'mono':''}">${onbEsc(w.table.trim()||'New weight table')}</span>${w._new?'<span class="onb-jtag">New</span>':''}</div><button class="onb-tsrow-del" title="Remove weight table" onclick="admWDel(${k})">${ONB_TRASH}</button></div>
+    <div class="onb-jhead"><div class="onb-jtitle"><span class="onb-jdim ${w.table.trim()?'mono':''}">${onbEsc(w.table.trim()||'New weight table')}</span>${w._new?'<span class="onb-jtag">New</span>':''}</div><span class="adm-card-actions"><button class="adm-collapse" title="${w._collapsed?'Expand':'Collapse'} weight table" aria-expanded="${!w._collapsed}" onclick="admWToggle(${k})"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></button><button class="onb-tsrow-del" title="Remove weight table" onclick="admWDel(${k})">${ONB_TRASH}</button></span></div>
+    ${w._collapsed?'<div class="adm-collapsed">Collapsed · expand to view or edit this weight table.</div>':`
     ${admGuide([['req','Table name, weight column and at least one join mapping']])}
     <div class="onb-jgrid">
       ${admField(`weights.${k}.table`,'Full table name',{req:1, list:'admTables', ph:'catalog.schema.table', guide:[['req','catalog.schema.table or catalog.table']]})}
@@ -5989,9 +6096,10 @@ function admStep4(){ const d=adm.draft;
       ${admField(`weights.${k}.colDef`,'Weight definition',{req:1, area:1, wide:1, ph:'e.g. The proportion of total sales represented by a given market, customer, product and time combination (0–1)…', guide:[['rec','Describe how the weight is calculated and its range']]})}
     </div>
     <label class="onb-flabel" style="margin-top:14px">Joins · hierarchy table → weight table</label>
-    ${admGuide([['req','Hierarchy table, hierarchy column and weight column for each join']])}
-    ${w.joins.map((j,ji)=>`<div class="adm-join adm-join5"><div class="adm-f"><label class="onb-flabel">Dimension<span class="adm-opt">optional</span></label>${onbSel(d.dims.map(x=>x.name).filter(Boolean).concat(j.dim&&!d.dims.some(x=>x.name===j.dim)?[j.dim]:[]),j.dim,`admSet('weights.${k}.joins.${ji}.dim',this.value,this)`,'Select dimension')}</div>${admField(`weights.${k}.joins.${ji}.hierTable`,'Hierarchy table',{list:'admTables', ph:'catalog.schema.table'})}${admField(`weights.${k}.joins.${ji}.hierCol`,'Hierarchy column',{ph:'e.g. GMC_SKU_Code'})}<span class="adm-join-arr">→</span>${admField(`weights.${k}.joins.${ji}.weightCol`,'Weight table dimension column',{ph:'e.g. SKU_CODE'})}<button class="onb-tsrow-del adm-del" title="Remove join" onclick="admJDel(${k},${ji})">${ONB_TRASH}</button></div>`).join('')}
+    ${admGuide([['req','Dimension and hierarchy table for each join']])}
+    ${w.joins.map((j,ji)=>`<div class="adm-join" style="grid-template-columns:1fr 1.6fr 42px"><div class="adm-f"><label class="onb-flabel">Dimension<span class="adm-opt">optional</span></label>${onbSel(d.dims.map(x=>x.name).filter(Boolean).concat(j.dim&&!d.dims.some(x=>x.name===j.dim)?[j.dim]:[]),j.dim,`admSet('weights.${k}.joins.${ji}.dim',this.value,this)`,'Select dimension')}</div>${admField(`weights.${k}.joins.${ji}.hierTable`,'Hierarchy table',{list:'admTables', ph:'catalog.schema.table'})}<button class="onb-tsrow-del adm-del" title="Remove join" onclick="admJDel(${k},${ji})">${ONB_TRASH}</button></div>`).join('')}
     <button class="onb-btn onb-addrow adm-add" onclick="admJAdd(${k})">＋ Add join</button>
+    `}
   </div>`,'weight tables')}`; }
 
 /* ── Validation engine: real structural checks run locally; AI confidence comes only from ADM_AI ── */
@@ -6008,7 +6116,7 @@ function admValidate(d){ const cats=[], decl=new Set(d.info.catalogs.map(c=>c.to
   cats.push({key:'hiers', label:'Hierarchies', items:hi.length?hi:[it('hiers:none','Hierarchies',['No hierarchies defined on any vertical'],3,null)]});
   const wm=[], jn=[]; d.weights.forEach((w,i)=>{
     wm.push(it('w:'+w.id, w.table||`Weight table ${i+1}`, [!ADM_RX.table.test(w.table.trim())&&'Table name is not catalog.schema.table or catalog.table', ADM_RX.table.test(w.table.trim())&&!decl.has(cat(w.table.trim()))&&`Catalogue “${w.table.trim().split('.')[0]}” is not declared in Domain information`, !(w.col||'').trim()&&'Weight column is missing', !w.colDef.trim()&&'Weight definition is missing', !w.joins.length&&'No joins defined'].filter(Boolean), 4, {t:'w',i}, 'Table, definition and joins provided'));
-    w.joins.forEach((j,ji)=>jn.push(it('j:'+j.id, `${j.dim?j.dim+' · ':''}${j.hierTable||'?'}.${j.hierCol||'?'} → ${onbShortTable(w.table||'weight table')}.${j.weightCol||'?'}`, [!ADM_RX.table.test(j.hierTable.trim())&&'Hierarchy table is not catalog.schema.table or catalog.table', ADM_RX.table.test(j.hierTable.trim())&&!decl.has(cat(j.hierTable.trim()))&&`Catalogue “${j.hierTable.trim().split('.')[0]}” is not declared in Domain information`, !j.hierCol.trim()&&'Hierarchy column missing', !j.weightCol.trim()&&'Weight column missing'].filter(Boolean), 4, {t:'j',i,ji}, 'Join keys provided — column existence not verified'))); });
+    w.joins.forEach((j,ji)=>jn.push(it('j:'+j.id, `${j.dim?j.dim+' · ':''}${j.hierTable||'?'} → ${onbShortTable(w.table||'weight table')}`, [!ADM_RX.table.test(j.hierTable.trim())&&'Hierarchy table is not catalog.schema.table or catalog.table', ADM_RX.table.test(j.hierTable.trim())&&!decl.has(cat(j.hierTable.trim()))&&`Catalogue “${j.hierTable.trim().split('.')[0]}” is not declared in Domain information`].filter(Boolean), 4, {t:'j',i,ji}, 'Dimension and hierarchy table provided'))); });
   cats.push({key:'joins', label:'Joins', items:jn.length?jn:[it('joins:none','Joins',['No joins defined'],4,null)]});
   cats.push({key:'weights', label:'Weight table mappings', items:wm.length?wm:[it('weights:none','Weight table mappings',['No weight tables defined'],4,null)]});
   const none=(id,label,what)=>({id, label, check:'none', msg:`Not validated — no ${what} have been captured for this domain.`, step:null, ref:null, conf:null});
@@ -6065,10 +6173,10 @@ function admSummary(d,mode){ const view=mode==='view', i=d.info;
   const sec=(n,title,body)=>`<div class="onb-sec adm-sum"><div class="adm-sum-h"><span class="onb-sec-h" style="margin:0">${title}</span>${view||!n?'':`<button class="onb-editbtn" onclick="admGo(${n})">Edit</button>`}</div>${body}</div>`;
   const kv=(k,v)=>`<div class="adm-kv"><span>${k}</span><div>${v||'<span class="adm-help" style="margin:0">Not provided</span>'}</div></div>`;
   const v=d.validation, c=admCounts(v);
-  return sec(1,'Domain information', kv('Domain name',onbEsc(i.name))+kv('Description', onbEsc(i.specText))+kv('Specification document (BRD)', i.specFile?`<span class="mono">${onbEsc(i.specFile.name)}</span>${i.specFile.sample?' <span class="adm-ph">sample filename</span>':''}`:'')+kv('Databricks workspace',onbEsc(i.workspace))+kv('Databricks AD groups', i.adGroups.filter(g=>g.name.trim()).map(g=>`<span class="mono">${onbEsc(g.name)}</span>${g.purpose?` — ${onbEsc(g.purpose)}`:''}`).join('<br>'))+kv('GitHub', i.gitUrl?`<span class="mono">${onbEsc(i.gitUrl)}</span>${i.gitAd?` · AD group <span class="mono">${onbEsc(i.gitAd)}</span>`:''}`:'')+kv('Catalogues', i.catalogs.length?`<div class="nuc-chips">${i.catalogs.map(x=>`<span class="onb-hf-chip mono">${onbEsc(x)}</span>`).join('')}</div>`:''))
+  return sec(1,'Domain information', kv('Domain name',onbEsc(i.name))+kv('Description', onbEsc(i.specText))+kv('Specification document (BRD)', i.specFile?`<span class="mono">${onbEsc(i.specFile.name)}</span>${i.specFile.sample?' <span class="adm-ph">sample filename</span>':''}`:'')+kv('Databricks workspace',onbEsc(i.workspace||ADM_WORKSPACE))+kv('Databricks AD groups', i.adGroups.filter(g=>g.name.trim()).map(g=>`<span class="mono">${onbEsc(g.name)}</span>`).join('<br>'))+kv('GitHub', i.gitUrl?`<span class="mono">${onbEsc(i.gitUrl)}</span>${i.gitAd?` · AD group <span class="mono">${onbEsc(i.gitAd)}</span>`:''}`:'')+kv('Catalogues', i.catalogs.length?`<div class="nuc-chips">${i.catalogs.map(x=>`<span class="onb-hf-chip mono">${onbEsc(x)}</span>`).join('')}</div>`:''))
    +sec(2,`Dimensions · ${d.dims.length}`, d.dims.length?d.dims.map(x=>`<div class="adm-item"><b>${onbEsc(x.name||'(unnamed)')}</b><div class="${x.def?'':'adm-help'}">${x.def?onbEsc(x.def):'No definition yet'}</div>${x.diff?`<div class="adm-help">Differs: ${onbEsc(x.diff)}</div>`:''}${(x.maps||[]).filter(mp=>mp.table).length?`<div class="adm-help">Mapped to: ${(x.maps||[]).filter(mp=>mp.table).map(mp=>`<span class="mono">${onbEsc(mp.table)}.${onbEsc(mp.col||'?')}</span>`).join(', ')}</div>`:''}</div>`).join(''):'<div class="adm-help">No dimensions yet.</div>')
    +sec(3,`Verticals / hierarchies · ${d.verts.length}`, d.verts.length?d.verts.map((x,vi)=>`<div class="adm-item"><b>${onbEsc(x.name||'(unnamed)')}</b><div class="${x.def?'':'adm-help'}">${x.def?onbEsc(x.def):'No definition yet'}</div>${x.diff?`<div class="adm-help">Differs: ${onbEsc(x.diff)}</div>`:''}${admHierList(x,vi,view?'add':true)}</div>`).join(''):'<div class="adm-help">No verticals yet.</div>')
-   +sec(4,`Weight tables · ${d.weights.length}`, d.weights.length?d.weights.map(w=>`<div class="adm-item"><b class="mono">${onbEsc(w.table||'(no table)')}</b>${w.col?` · weight column <span class="mono">${onbEsc(w.col)}</span>`:''}<div>${onbEsc(w.colDef)||'<span class="adm-help">No weight definition</span>'}</div>${w.joins.length?`<table class="adm-vtab adm-jtab"><thead><tr><th>Dimension</th><th>Hierarchy table · column</th><th>Weight table column</th></tr></thead><tbody>${w.joins.map(j=>`<tr><td>${onbEsc(j.dim||'—')}</td><td class="mono">${onbEsc(j.hierTable)}.${onbEsc(j.hierCol)}</td><td class="mono">${onbEsc(j.weightCol)}</td></tr>`).join('')}</tbody></table>`:''}</div>`).join(''):'<div class="adm-help">No weight tables yet.</div>')
+   +sec(4,`Weight tables · ${d.weights.length}`, d.weights.length?d.weights.map(w=>`<div class="adm-item"><b class="mono">${onbEsc(w.table||'(no table)')}</b>${w.col?` · weight column <span class="mono">${onbEsc(w.col)}</span>`:''}<div>${onbEsc(w.colDef)||'<span class="adm-help">No weight definition</span>'}</div>${w.joins.length?`<table class="adm-vtab adm-jtab"><thead><tr><th>Dimension</th><th>Hierarchy table</th></tr></thead><tbody>${w.joins.map(j=>`<tr><td>${onbEsc(j.dim||'—')}</td><td class="mono">${onbEsc(j.hierTable)}</td></tr>`).join('')}</tbody></table>`:''}</div>`).join(''):'<div class="adm-help">No weight tables yet.</div>')
    +(view&&d.tables.some(r=>r.sel.length)?sec(0,`Tables · ${d.tables.reduce((n,r)=>n+r.sel.length,0)}`, d.tables.filter(r=>r.sel.length).map(r=>`<div class="adm-item"><b class="mono">${onbEsc(r.cat)}.${onbEsc(r.schema)}</b><div class="nuc-chips" style="margin-top:6px">${r.sel.map(t=>`<span class="onb-hf-chip mono">${onbEsc(onbShortTable(t))}</span>`).join('')}</div></div>`).join('')):'')
    +sec(5,'Validation', v?`<div class="adm-counts">${['failed','low','pending','passed','success'].filter(k=>c[k]).map(k=>`${admStateChip(k)}<b>${c[k]}</b>`).join('')}</div><div class="adm-help">Last run ${admWhen(v.ranAt)}${admValFresh(d)?'':' · out of date'}${v.sample?' · sample confidence scores':''}</div>`:'<div class="adm-help">Not run yet.</div>'); }
 function admStep7(){ const d=adm.draft;
@@ -6086,7 +6194,7 @@ function admList(){
         <div class="nuc-uc-chips">${[[x.dims.length,'dimension'],[x.verts.length,'vertical'],[x.verts.reduce((n,v)=>n+v.hiers.length,0),'hierarch',1],[x.weights.length,'weight table'],[x.kpis.length,'KPI']].map(([n,l,y])=>`<span class="nuc-uc-chip">${n} ${y?l+(n===1?'y':'ies'):l+(n===1?'':'s')}</span>`).join('')}</div>
         <div class="nuc-uc-meta">${dm.pending?`<span class="adm-status warn">${dm.pending==='ready'?'Changes ready to publish':'Unpublished changes'}</span> `:''}${dm.status==='published'&&x.publish&&x.publish.state==='published'?`Published ${admWhen(x.publish.at)}`:dm.updatedAt?`Updated ${admWhen(dm.updatedAt)}`:'No onboarding details saved yet'}${dm.sample?' · Sample data':''}</div>
       </div></div>`; }).join('');
-  return `<div class="nuc-list-head"><div><h2 class="onb-h" style="margin:0">Domains</h2><div class="nuc-list-sub">Select a domain to view or edit its onboarding details, or onboard a new domain.</div></div><div class="adm-wactions"><button class="onb-btn" onclick="onbAdminOpenAccess()">Raise Access Request</button><button class="onb-btn primary" onclick="admNew()">＋ Add new domain</button></div></div>
+  return `${onbAdminAccessBlock()}<div class="nuc-list-head"><div><h2 class="onb-h" style="margin:0">Domains</h2><div class="nuc-list-sub">Select a domain to view or edit its onboarding details, or onboard a new domain.</div></div><div class="adm-wactions"><button class="onb-btn primary" onclick="admNew()">＋ Add new domain</button></div></div>
   <div class="nuc-list-grid">${tiles}<button class="adm-add-card" onclick="admNew()"><span class="nuc-uc-icon">＋</span><b>Add new domain</b><span>Start the onboarding wizard</span></button></div>
   <div class="adm-help" style="margin-top:14px">Domains and drafts are saved in this browser only — no domain service is connected yet.${adm.saveFail?' <b>Browser storage is unavailable, so changes will be lost when you leave the page.</b>':''}</div>`; }
 function admDetail(){ const dm=admDom(); if(!dm) return admList(); const d=dm.data, st=ADM_STATUS[dm.status]||ADM_STATUS.draft, empty=dm.status==='not_onboarded'&&!d.dims.length&&!d.verts.length&&!d.weights.length;
@@ -6170,7 +6278,907 @@ document.addEventListener('click',function(e){ if(nucKpiOpen && !(e.target.close
 document.addEventListener('keydown',function(e){ if(e.key==='Escape' && onb.accessMail.open) onbAccessMailClose(); });
 renderFlow6();
 </script>
-</body>
-</html>
 
-<!-- deployed via GitHub → Vercel CI -->
+
+
+
+
+<!-- ═══ Design v0.21 overlay (added) ═══ -->
+<style>
+/* ═══════════ DESIGN v0.21 OVERLAY — marks what the new design changes ═══════════ */
+.v21-tag{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.05em;border-radius:5px;padding:1px 5px;margin-left:5px;vertical-align:1px;text-transform:uppercase;line-height:1.5}
+.v21-tag.new{background:#6D28D9;color:#fff}
+.v21-tag.changed{background:#F3E8FF;color:#6D28D9;box-shadow:inset 0 0 0 1px #D8B4FE}
+.v21-tag.removed{background:#F2F4F7;color:#667085;box-shadow:inset 0 0 0 1px #D0D5DD;text-decoration:line-through}
+.v21-banner{display:flex;gap:11px;align-items:flex-start;border:1px dashed #C4B5FD;background:#FAF7FF;border-radius:12px;padding:12px 15px;margin:0 0 18px;font-size:13px;color:#3B1F78;line-height:1.5}
+.v21-banner .v21-tag{margin:2px 0 0;flex:none}
+.v21-banner b{color:#2E1065}
+.v21-cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:1150px){.v21-cols{grid-template-columns:minmax(0,1fr)}}
+.v21-aside{border:1px solid #E7E9EE;border-radius:16px;padding:16px 18px;background:#fff;position:sticky;top:12px}
+.v21-aside-h{font-size:13.5px;font-weight:800;color:#101828}
+.v21-aside-s{font-size:12px;color:#98A2B3;margin:2px 0 8px}
+.v21-note{display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-top:1px solid #F3F4F6;font-size:12.5px;color:#344054;line-height:1.45}
+.v21-note:first-of-type{border-top:none}
+.v21-pill{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;border-radius:20px;padding:3px 8px;white-space:nowrap;flex:none}
+.v21-pill.ok{background:#DDF0E6;color:#1E7E52}.v21-pill.bad{background:#FBE3E1;color:#B4362F}.v21-pill.info{background:#EAF0FE;color:#001DCA}.v21-pill.warn{background:#FFEFD2;color:#8A5300}.v21-pill.mut{background:#EEF0F4;color:#667085}.v21-pill.vio{background:#F3E8FF;color:#6D28D9}
+.v21-opt{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border:1px solid #E7E9EE;border-radius:12px;background:#fff;cursor:pointer;transition:all .12s}
+.v21-opt:hover{border-color:#C6CDDA}
+.v21-opt.on{border-color:#001DCA;background:#F5F8FF}
+.v21-opt.dis{background:#F7F8FA;color:#98A2B3;cursor:not-allowed;border-style:dashed}
+.v21-opt .onb-check-box{margin-top:2px}
+.v21-opt.on .onb-check-box{background:#001DCA;border-color:#001DCA}
+.v21-opt.on .onb-check-box::after{content:'';position:absolute;left:5px;top:1.5px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.v21-opt-t{font-size:13.5px;font-weight:700;color:#101828}
+.v21-opt.dis .v21-opt-t{color:#667085}
+.v21-opt-s{font-size:12px;color:#98A2B3;margin-top:2px;line-height:1.45}
+.v21-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.v21-radio{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#344054;cursor:pointer;padding:6px 12px;border:1px solid #E3E6EC;border-radius:20px;background:#fff}
+.v21-radio.on{border-color:#001DCA;background:#EAF0FE;color:#00337B}
+.v21-radio input{accent-color:#001DCA}
+.v21-tw{overflow-x:auto}
+.v21-tab th{white-space:nowrap}.v21-tab td{white-space:normal}
+.v21-tab td.wrap{white-space:normal}
+.v21-code{background:#0F172A;color:#E2E8F0;border-radius:10px;padding:12px 14px;font-family:'Menlo',ui-monospace,monospace;font-size:11.5px;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;line-height:1.5}
+.v21-stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0 4px}
+.v21-stat > div{border:1px solid #E7E9EE;border-radius:12px;padding:10px 12px;background:#fff}
+.v21-stat .k{font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#98A2B3}
+.v21-stat .v{font-size:20px;font-weight:800;color:#101828;margin-top:2px}
+.v21-stat .v.bad{color:#B4362F}.v21-stat .v.warn{color:#8A5300}
+.v21-rv{display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:1100px){.v21-rv{grid-template-columns:minmax(0,1fr)}}
+.v21-rv-list{border:1px solid #E7E9EE;border-radius:16px;overflow:hidden;background:#fff}
+.v21-rv-item{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;padding:12px 14px;border:0;border-bottom:1px solid #F3F4F6;background:#fff;font:inherit;cursor:pointer;color:#101828}
+.v21-rv-item:hover{background:#FAFBFC}
+.v21-rv-item.on{background:#F5F8FF;box-shadow:inset 3px 0 0 #001DCA}
+.v21-rv-obj{font-size:11.5px;color:#98A2B3}
+.v21-rv-t{font-size:13px;font-weight:700}
+.v21-rv-d{border:1px solid #E7E9EE;border-radius:16px;padding:18px 20px;background:#fff}
+.v21-chk{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 10px;border:1px solid #F0F1F4;border-radius:9px;font-size:12.5px;margin-top:6px}
+.v21-chk .id{font-family:'Menlo',ui-monospace,monospace;font-size:11.5px;color:#667085;width:30px}
+.v21-chk .n{font-weight:700;color:#101828;flex:0 1 150px}
+.v21-chk .d{color:#667085;flex:1 1 220px}
+.v21-ub{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0}
+.v21-ub > div{border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.45}
+.v21-ub .u{background:#F1FAF4;color:#1E5E3F}.v21-ub .b{background:#FFF6F5;color:#8C2B25}
+.v21-ub .k{font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px}
+.v21-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.v21-acts .onb-btn{padding:8px 18px}
+.v21-sign{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:18px}
+.v21-sign > div{border:1px solid #E7E9EE;border-radius:14px;padding:14px 16px;display:flex;gap:12px;background:#fff}
+.v21-sign .n{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12.5px;flex:none;background:#EEF0F4;color:#667085}
+.v21-sign .n.ok{background:#DDF0E6;color:#1E7E52}.v21-sign .n.cur{background:#001DCA;color:#fff}
+.v21-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12.5px;color:#344054}
+.v21-flow span.b{border:1px solid #E3E6EC;background:#fff;border-radius:8px;padding:6px 10px;font-weight:600}
+.v21-flow span.a{color:#98A2B3}
+.v21-impact{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:#5B21B6;background:#FAF7FF;border:1px solid #E9D5FF;border-radius:10px;padding:7px 10px}
+.v21-impact a{color:#001DCA;font-weight:700;cursor:pointer;text-decoration:underline}
+.v21-switch{width:40px;height:22px;border-radius:12px;border:0;background:#C6CDDA;position:relative;cursor:pointer;flex:none}
+.v21-switch::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.v21-switch.on{background:#001DCA}.v21-switch.on::after{left:21px}
+.v21-ftabs{display:flex;gap:4px;border-bottom:1px solid #E7E9EE;margin:0 0 14px}
+.v21-ftab{border:0;background:transparent;padding:9px 14px;font:inherit;font-size:13px;font-weight:700;color:#667085;border-bottom:2px solid transparent;cursor:pointer}
+.v21-ftab.on{color:#001DCA;border-color:#001DCA}
+.v21-graph{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.v21-node{display:flex;flex-direction:column;gap:1px;padding:9px 12px;border:1px solid #D9DDE3;border-radius:10px;background:#fff;min-width:160px;font-size:12.5px}
+.v21-node b{color:#101828;font-size:13px}
+.v21-node.fact{background:#101828;border-color:#101828;color:#C6CDDA}.v21-node.fact b{color:#fff}
+.v21-node.flag{border-color:#C4B5FD;background:#FAF7FF}
+.v21-node.bad{border-color:#F0B4AE;background:#FFF8F7}
+.v21-lane{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.v21-edge{display:flex;align-items:center;gap:6px;color:#667085;font:600 11px 'Menlo',ui-monospace,monospace;white-space:nowrap}
+.v21-edge i{display:block;width:30px;height:2px;background:#98A2B3}
+.v21-mini{font-size:11.5px;color:#98A2B3}
+.v21-sec-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+</style>
+<script>
+/* ═══════════ DESIGN v0.21 OVERLAY ═══════════
+   Layers the v0.21 solution-design changes onto today's app.
+   v0.21 is the only active design mode.
+   Tags: NEW = screen/step added by v0.21 · CHANGED = existing screen altered by v0.21.
+   Scoring calculation is the existing engine's and is not shown or changed here. */
+(function(){
+const E = s => onbEsc(s==null?'':String(s));
+const O = {
+  admWizard: window.admWizard, admStepper: window.admStepper, admDetail: window.admDetail, admEdit: window.admEdit,
+  admTablesOpen: window.admTablesOpen, admSummary: window.admSummary, admValidateGo: window.admValidateGo,
+  onbFormBody: window.onbFormBody, onbFormStepper: window.onbFormStepper, onbHeatStep: window.onbHeatStep,
+  onbNext: window.onbNext, nucList: window.nucList
+};
+const ADM_TODAY = ADM_STEPS.slice();
+const USER_TODAY = ONB_FLOWS.user.slice();
+const ADM_V21 = [
+  ['Domain information',''], ['Tables','new'], ['Dimensions',''], ['Verticals / hierarchies',''], ['Weight / NTS table',''],
+  ['AI hydration','new'], ['Validation','changed'], ['Publish','changed']
+];
+const ADM_MAP = {1:1, 2:3, 3:4, 4:5, 5:7, 6:8};      // today's step number → v0.21 step number
+const USER_V21 = [['v21facts','Facts','changed'],['v21kpis','KPIs & time','changed'],
+  ['v21grain','Expected grain','changed'],['v21group','Group-by','new'],['v21pub','Publish','changed'],['heat','Heat map','changed']];
+
+const V = window.V21 = {
+  on: true,
+  t: { removed:false, accepted:false, reason:'', selected:[], pickerOpen:false, query:'', roles:{
+      'uc_dc_prd.delv.otif_d_cnsmr_attr_detl_fm_detl':'fact', 'uc_dc_prd.delv.otif_fact_shipment':'fact', 'uc_dc_prd.delv.otif_fact_order_line':'fact',
+      'uc_dc_prd.delv.otif_d_cnsmr_attr_detl':'dim',
+      'uc_dmp_data_sufficiency_01_dev.dev.soldto_customer_master':'dim', 'uc_dmp_data_sufficiency_01_dev.dev.gmc_prod_master':'dim',
+      'uc_dmp_data_sufficiency_01_dev.dev.geo_country_master':'dim', 'uc_dmp_data_sufficiency_01_dev.dev.calendar_master':'dim',
+      'uc_dmp_data_sufficiency_01_dev.dev.dimension_weights':'nts', 'uc_dmp_data_sufficiency_01_dev.dev.kde_weights':'nts' },
+      assets:{ 'uc_dc_prd.delv.otif_d_cnsmr_attr_detl_fm_detl':'OTIF', 'uc_dc_prd.delv.otif_fact_shipment':'Shipments', 'uc_dc_prd.delv.otif_fact_order_line':'Order lines' } },
+  h: { status:'idle', stage:0, prog:0, log:[], timer:null },
+  j: { fact:'otif', pop:false, pinned:{} },
+  r: { pick:'j1', dec:{}, signed:false },
+  b: { facts:{otif:true, ship:true}, role:'sold_to', product:true, geo:true,
+       exp:{Product:'Brand', Customer:'Banner', Geography:'Country', Time:'Daily'},
+       hist:'2 years', fresh:'Weekly', dims:{market:true, brand:true, category:false, country:false, banner:false}, published:false }
+};
+
+/* ── helpers ── */
+const tag = k => k ? `<span class="v21-tag ${k}">${k==='new'?'New':k==='changed'?'Changed':'Removed'}</span>` : '';
+const banner = (k, html) => V.on ? `<div class="v21-banner">${tag(k)}<div>${html}</div></div>` : '';
+const pill = (cls, t) => `<span class="v21-pill ${cls}">${t}</span>`;
+const short = t => t.split('.').pop();
+const BACK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg>';
+function rerender(){ if(!document.getElementById('tab-onb').classList.contains('hidden')) renderONB(); if(!document.getElementById('tab-nuc').classList.contains('hidden')) renderNUC(); }
+window.v21Re = rerender;
+
+function applyMode(){
+  ADM_STEPS.splice(0, ADM_STEPS.length, ...(V.on ? ADM_V21.map(x=>x[0]) : ADM_TODAY));
+  ONB_FLOWS.user.splice(0, ONB_FLOWS.user.length, ...(V.on ? USER_V21.map(x=>[x[0],x[1]]) : USER_TODAY));
+  if(adm.step>ADM_STEPS.length) adm.step=1;
+  if(adm.max>ADM_STEPS.length) adm.max=ADM_STEPS.length;
+  if(onb.formStep>ONB_FLOWS.user.length) onb.formStep=1;
+}
+
+/* ═════════ ADMIN · DOMAIN ONBOARDING ═════════ */
+window.admEdit = function(step, mut){ return O.admEdit(V.on ? (ADM_MAP[step]||step) : step, mut); };
+window.admTablesOpen = function(){ if(!V.on) return O.admTablesOpen(); return O.admEdit(2); };
+window.admValidateGo = function(){ if(!V.on) return O.admValidateGo(); admSoftCommit(); adm.step=7; adm.max=Math.max(adm.max,7); renderONB(); window.scrollTo(0,0); };
+window.admSummary = function(d, mode){ const h=O.admSummary(d, mode); return V.on ? h.replace(/admGo\((\d)\)/g, (m,n)=>`admGo(${ADM_MAP[n]||n})`) : h; };
+window.admStepper = function(){ if(!V.on) return O.admStepper();
+  return `<div class="onb-steps onb-fsteps adm-steps">${ADM_V21.map(([s,k],idx)=>{ const n=idx+1;
+    return `${idx?`<div class="onb-sline ${n<=adm.step?'on':''}"></div>`:''}<div class="onb-s clickable ${n===adm.step?'current':''} ${n<=adm.step?'active':''}" onclick="admGo(${n})" title="${s}"><span class="onb-sd">${n<adm.step?'✓':n}</span><span class="onb-sl">${s}${tag(k)}</span></div>`; }).join('')}</div>`; };
+
+const ADM_BODY = [
+  () => admStep1(),
+  () => stepTables(),
+  () => admStep2(),
+  () => admStep3(),
+  () => admStep4(),
+  () => stepHydration(),
+  () => stepValidation(),
+  () => publishExtra() + admStep7()
+];
+window.admWizard = function(){ if(!V.on) return O.admWizard();
+  const d=adm.draft, body=ADM_BODY[adm.step-1](), editable=[1,2,3,4,5].includes(adm.step);
+  return `<div class="onb-prereq-back" onclick="admExit()">${BACK} ${adm.id?'Save &amp; back to domain':'Save &amp; back to domains'}</div>
+  <div class="adm-whead"><div><h2 class="onb-h" style="margin:0">${adm.id?`Edit · ${E(admDom()?admDom().name:d.info.name)}`:'Add new domain'}</h2><div class="adm-savestate ${adm.dirty?'dirty':''}" id="admSaveState">${admSaveLabel()}</div></div>
+    <div class="adm-wactions">${adm.discardAsk||adm.dirty?`<button class="onb-btn" onclick="admDiscard()">Discard changes</button>`:''}${adm.mode==='edit'&&adm.step<7?`<button class="onb-btn primary" onclick="admValidateGo()">Validate</button>`:`<button class="onb-btn" onclick="admSaveDraft()">Save draft</button>`}</div></div>
+  ${admStepper()}<div class="adm-progress">Step ${adm.step} of ${ADM_STEPS.length} · ${ADM_STEPS[adm.step-1]}</div>
+  ${editable?`<div class="adm-demo"><b>Demo mode:</b> every field is optional and you can move between steps freely. ${admGuide([['req','business rule to enforce later'],['rec','best practice']]).replace('adm-guide','adm-guide adm-guide-inline')}</div>`:''}
+  ${body}
+  <div class="onb-footer"><button class="onb-btn" onclick="${adm.step>1?'admBack()':'admExit()'}">${BACK} ${adm.step>1?'Back':'Cancel'}</button>
+    <div class="onb-footer-right">${adm.step<ADM_STEPS.length?`<button class="onb-btn primary" onclick="admNext()">${adm.step===7?'Publish':adm.step===5?'Next: AI hydration':adm.step===6?'Validate':'Next'}</button>`:''}</div></div>`; };
+
+/* Step 2 · Tables (NEW) */
+const T_LIST = [
+  ['uc_dc_prd.delv.otif_d_cnsmr_attr_detl_fm_detl', 'OTIF consumer attributes · FM detail', '1,240,118', '19 Nov, 05:40', 'ORDR_NUM, LINE_NUM · 100%', 'EXPTD_RQST_DELV_DTTM', 'pass'],
+  ['uc_dc_prd.delv.otif_fact_shipment', 'Shipment lines', '412,560', '18 Nov, 22:10', 'SHIP_LINE_ID · 99.7%', 'SHIP_DT', 'warn'],
+  ['uc_dc_prd.delv.otif_fact_order_line', 'Order lines', '—', '—', '—', '—', 'block'],
+  ['uc_dc_prd.delv.otif_d_cnsmr_attr_detl', 'Order attributes', '402,771', '19 Nov, 05:40', 'ORDR_NUM · 54%', '—', 'pass'],
+  ['uc_dmp_data_sufficiency_01_dev.dev.soldto_customer_master', 'Customer master', '48,210', '19 Nov, 06:10', 'Sold_To_Unique_ID · 100%', '—', 'pass'],
+  ['uc_dmp_data_sufficiency_01_dev.dev.gmc_prod_master', 'Global product master', '18,904', '19 Nov, 04:00', 'GMC_SKU_Code · 100%', '—', 'pass'],
+  ['uc_dmp_data_sufficiency_01_dev.dev.geo_country_master', 'Country master', '212', '02 Nov, 01:00', 'Country_Code · 100%', '—', 'pass'],
+  ['uc_dmp_data_sufficiency_01_dev.dev.calendar_master', 'Calendar', '7,305', '01 Nov, 00:00', 'Cal_Date · 100%', 'Cal_Date', 'pass'],
+  ['uc_dmp_data_sufficiency_01_dev.dev.dimension_weights', 'Weights · Market × Brand', '1,840', '01 Nov, 00:00', 'market_code, brand_code · 100%', '—', 'pass'],
+  ['uc_dmp_data_sufficiency_01_dev.dev.kde_weights', 'KDE / KPI weights', '64', '01 Nov, 00:00', 'KDE_NAME · 100%', '—', 'pass']
+];
+window.v21TRole = (t,v) => { V.t.roles[t]=v; renderONB(); };
+window.v21TRemove = () => { V.t.removed=true; V.t.selected=V.t.selected.filter(t=>t!=='uc_dc_prd.delv.otif_fact_order_line'); renderONB(); };
+window.v21TAccept = () => { const el=document.getElementById('v21Reason'); V.t.reason=(el&&el.value.trim())||'Known duplicates in the archive partition; table owner is fixing.'; V.t.accepted=true; renderONB(); };
+window.v21TPicker = () => { V.t.pickerOpen=!V.t.pickerOpen; renderONB(); };
+window.v21TSelect = (t,on) => { const a=V.t.selected||(V.t.selected=[]), i=a.indexOf(t); if(on&&i<0)a.push(t); if(!on&&i>=0)a.splice(i,1); if(on&&t==='uc_dc_prd.delv.otif_fact_order_line')V.t.removed=false; renderONB(); };
+window.v21TSearch = el => { const q=el.value.trim().toLowerCase(); V.t.query=el.value; const host=el.closest('.adm-ms-panel'); if(host) host.querySelectorAll('.v21-table-option').forEach(x=>x.hidden=!x.dataset.search.includes(q)); };
+function stepTables(){
+  if(!V.t.selected) V.t.selected=[];
+  const picked=T_LIST.filter(r=>V.t.selected.includes(r[0]));
+  const sel=picked.filter(r=>!(r[6]==='block'&&V.t.removed));
+  const roleSel=t=>`<span class="onb-select-wrap" style="display:inline-block;min-width:150px"><select class="onb-select sm" onchange="v21TRole('${t}',this.value)">${[['fact','Fact'],['dim','Dimension'],['nts','Weight (NTS)'],['none','Not used']].map(([k,l])=>`<option value="${k}" ${V.t.roles[t]===k?'selected':''}>${l}</option>`).join('')}</select></span>`;
+  const res=r=>{ if(r[6]==='pass') return `<span class="adm-state success">Pass</span>`;
+    if(r[6]==='warn') return V.t.accepted?`<span class="adm-state low">Warn · accepted</span><div class="adm-help">Reason: “${E(V.t.reason)}” · Mike Smith</div>`
+      :`<span class="adm-state low">Warn</span><div class="adm-help" style="max-width:300px">Key not fully unique (99.7%).</div><div style="display:flex;gap:6px;margin-top:6px"><input id="v21Reason" class="onb-input" style="padding:7px 12px;border-radius:10px;font-size:12px" placeholder="Reason to accept"><button class="onb-editbtn" onclick="v21TAccept()">Accept</button></div>`;
+    return `<span class="adm-state failed">Block</span><div class="adm-help" style="max-width:300px">The DMP service account can't read this table. Ask the table owner to grant SELECT, or remove it.</div><div style="display:flex;gap:6px;margin-top:6px"><button class="onb-editbtn" onclick="v21TRemove()">Remove from selection</button><button class="onb-editbtn" onclick="onbAdminOpenAccess()">Raise access request</button></div>`; };
+  const ready=V.t.removed&&V.t.accepted;
+  return `${banner('new', `<b>Self-serve table selection from Unity Catalog.</b> The domain owner browses with their own access, picks fact, dimension and weight (NTS) tables that already exist, and groups each fact into an asset. Nothing is copied or built. Then you define dimensions, verticals and the weight (NTS) tables as today; <b>AI hydration runs after all four</b>, and access is checked in <b>Validation</b>. Replaces the table picking that today happens per use case in <b>User</b> mode.`)}
+  <div class="onb-dshead"><h2 class="onb-h" style="margin:0">Tables</h2><div class="onb-dssub">Pick the tables this domain is built from. Only tables you can read are listed.</div></div>
+  <div class="onb-sec">
+    <div class="onb-sec-h">Unity Catalog sources</div>
+    <div class="onb-sec-note">Catalogue + schema to browse. Catalogues declared in Domain information are pre-filled.</div>
+    <div class="onb-srcgrid multi"><div class="onb-srccol-h">Catalogue name</div><div class="onb-srccol-h">Schema name</div><div class="onb-srccol-h"></div>
+      <input class="onb-input" value="uc_dc_prd"><input class="onb-input" value="delv"><span class="v21-pill ok" style="align-self:center">4 tables</span>
+      <input class="onb-input" value="uc_dmp_data_sufficiency_01_dev"><input class="onb-input" value="dev"><span class="v21-pill ok" style="align-self:center">6 tables</span></div>
+    <div class="onb-srcbtns"><button class="onb-btn onb-addrow">＋ Add source</button><button class="onb-btn primary onb-fetch">Fetch tables</button></div>
+  </div>
+  <div class="onb-sec">
+    <div class="v21-sec-h"><div class="onb-sec-h" style="margin:0">Select tables</div>${pill('info', sel.length+' selected')}</div>
+    <div class="onb-sec-note" style="margin-top:4px">Search the available tables and select one or more. The detail list below updates from this selection.</div>
+    <div class="adm-ms v21-table-picker"><button class="onb-select sm adm-ms-btn" aria-expanded="${V.t.pickerOpen}" onclick="v21TPicker()"><span class="v21-selected-summary"><span>${sel.length?`${sel.length} table${sel.length===1?'':'s'} selected`:'Select tables'}</span><span>⌄</span></span></button>
+      ${V.t.pickerOpen?`<div class="adm-ms-panel"><div class="v21-table-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input class="onb-input" type="search" placeholder="Search tables..." value="${E(V.t.query)}" oninput="v21TSearch(this)"></div>${T_LIST.map(r=>{const on=V.t.selected.includes(r[0]), search=(r[0]+' '+r[1]).toLowerCase();return `<label class="onb-check v21-table-option ${on?'on':''}" data-search="${E(search)}" ${V.t.query&&!search.includes(V.t.query.toLowerCase())?'hidden':''}><input type="checkbox" ${on?'checked':''} onchange="v21TSelect('${r[0]}',this.checked)"><span class="onb-check-box"></span><span class="onb-check-lbl"><b>${E(r[1])}</b><br><span class="mono">${E(r[0])}</span></span></label>`;}).join('')}</div>`:''}
+    </div>
+    ${sel.length?`<div class="v21-sec-h" style="margin-top:20px"><div class="onb-sec-h" style="margin:0">Selected tables · roles</div>${pill('info', sel.length+' tables')}</div><div class="onb-sec-note" style="margin-top:4px">Choose the role for each table. Assets are shown for fact tables.</div>
+    <div class="v21-tw"><table class="adm-vtab v21-tab"><thead><tr><th>Column</th><th>Table</th><th>Comment</th><th>Role</th><th>Asset</th></tr></thead><tbody>
+    ${sel.map(r=>`<tr><td class="mono">${E(r[4].split(' · ')[0])}</td><td class="mono">${E(r[0])}</td><td>${E(r[1])}</td><td>${roleSel(r[0])}</td><td>${V.t.roles[r[0]]==='fact'?`<span class="nuc-uc-chip">${E(V.t.assets[r[0]]||short(r[0]))}</span>`:'<span class="adm-help" style="margin:0">—</span>'}</td></tr>`).join('')}
+    </tbody></table></div>`:'<div class="onb-proc-empty" style="margin-top:14px">Select at least one table to see its columns, comment, role and asset.</div>'}
+  </div>
+`; }
+function stepAccess(){
+  const sel=T_LIST.filter(r=>V.t.selected.includes(r[0])&&!(r[6]==='block'&&V.t.removed));
+  const res=r=>{ if(r[6]==='pass') return `<span class="adm-state success">Pass</span>`;
+    if(r[6]==='warn') return V.t.accepted?`<span class="adm-state low">Warn · accepted</span><div class="adm-help">Reason: “${E(V.t.reason)}” · Mike Smith</div>`
+      :`<span class="adm-state low">Warn</span><div class="adm-help" style="max-width:300px">Key not fully unique (99.7%).</div><div style="display:flex;gap:6px;margin-top:6px"><input id="v21Reason" class="onb-input" style="padding:7px 12px;border-radius:10px;font-size:12px" placeholder="Reason to accept"><button class="onb-editbtn" onclick="v21TAccept()">Accept</button></div>`;
+    return `<span class="adm-state failed">Block</span><div class="adm-help" style="max-width:300px">The DMP service account can't read this table. Ask the table owner to grant SELECT, or remove it.</div><div style="display:flex;gap:6px;margin-top:6px"><button class="onb-editbtn" onclick="v21TRemove()">Remove from selection</button><button class="onb-editbtn" onclick="onbAdminOpenAccess()">Raise access request</button></div>`; };
+  const blocking=sel.filter(r=>r[6]==='block').length, warnings=sel.filter(r=>r[6]==='warn'&&!V.t.accepted).length;
+  const ready=sel.length>0&&!blocking&&!warnings;
+  const readiness=!sel.length?'No tables selected':[blocking&&`${blocking} blocking`,warnings&&`${warnings} warning${warnings===1?'':'s'} to decide`].filter(Boolean).join(' · ')||'Ready for hydration';
+  return `  <div class="onb-sec">
+    <div class="v21-sec-h"><div class="onb-sec-h" style="margin:0">Access validation · readiness report</div>${pill(ready?'ok':'warn', readiness)}</div>
+    <div class="onb-sec-note" style="margin-top:4px">Run under the DMP service account. Users browse Unity Catalog with their own access; hydration, views and scoring run under the service account. No access or an empty table blocks; anything else is a warning you can accept with a reason.</div>
+    <div class="v21-tw"><table class="adm-vtab v21-tab"><thead><tr><th>Table</th><th>Readable</th><th>Rows</th><th>Last update</th><th>Candidate key · unique</th><th>Date column</th><th>Result</th></tr></thead><tbody>
+    ${sel.map(r=>`<tr class="${r[6]==='block'?'failed':r[6]==='warn'&&!V.t.accepted?'low':''}"><td class="mono">${E(short(r[0]))}</td><td>${r[6]==='block'?'<b style="color:#B4362F">No</b>':'Yes'}</td><td>${r[2]}</td><td>${r[3]}</td><td class="mono">${E(r[4])}</td><td class="mono">${E(r[5])}</td><td class="wrap">${res(r)}</td></tr>`).join('')}
+    </tbody></table></div>
+  </div>`; }
+
+/* Step 3 · AI hydration (NEW) */
+const H_STAGES = [
+  {t:'Extract joins and keys', d:'Parser and LLM read the notebooks, code and documents of the selected tables; Unity Catalog adds columns, keys and lineage; today’s tool output is read as a prior.'},
+  {t:'Map dimensions and vertical levels', d:'Resolves each dimension and each hierarchy level you defined to a column per fact (business attribute and value form).'},
+  {t:'Compute join paths', d:'One route per attribute, value form and role; tables reached twice get their own instance; ties flagged.'},
+  {t:'Generate view definitions', d:'SQL for one flattened view per fact, built from the paths; NTS conditions derived per fact.'},
+  {t:'Validate on sampled data', d:'Join validation tool: match rate, fan-out, cardinality; then checks V1–V14.'}
+];
+const H_LOG = [
+  ['Started hydration · 9 tables, 4 dimensions, 4 verticals, 2 NTS tables','info'],
+  ['Parsed 12 notebooks · 9 joins, 3 cleaned keys (CASE on SRC_SYS_CD), 6 KPI formulas','info'],
+  ['Mapped 4 dimensions and 18 vertical levels to columns on 2 facts','ok'],
+  ['Computed 18 join paths · 1 tie (country on OTIF)','warn'],
+  ['Generated 2 view definitions','ok'],
+  ['Tested on 50,000 sampled rows per fact · 2 failures, 2 conflicts, 4 warnings to review in Validation','warn']
+];
+window.v21HRun = function(){ const h=V.h; if(h.timer) return; Object.assign(h,{status:'running',stage:0,prog:0,log:[]}); let tick=0;
+  h.timer=setInterval(()=>{ tick++; h.prog+=0.5; if(tick%2===0&&h.log.length<H_LOG.length) h.log.push(H_LOG[h.log.length]);
+    if(h.prog>=1){ h.prog=0; h.stage++; }
+    if(h.stage>=H_STAGES.length){ clearInterval(h.timer); h.timer=null; h.status='done'; h.log=H_LOG.slice(); }
+    if(adm.view==='edit'&&adm.step===3) renderONB(); }, 380); renderONB(); };
+function stepHydration(){
+  const h=V.h, N=H_STAGES.length, pct=h.status==='done'?100:h.status==='idle'?0:Math.round(((h.stage+h.prog)/N)*100);
+  const st=H_STAGES[Math.min(h.stage,N-1)];
+  const head = h.status==='idle' ? `<div class="onb-proc-status"><div><div class="onb-appr-t">Ready to hydrate</div><div class="onb-appr-s">The agent takes the tables, dimensions, verticals and NTS tables you defined, finds the joins, maps every dimension and level to a column per fact, builds the paths and view definitions, and tests them on sampled data. Each step runs as a Databricks job; a failed step can be re-run on its own.</div></div><button class="onb-btn primary" onclick="v21HRun()">Run AI hydration</button></div>`
+    : h.status==='running' ? `<div class="onb-proc-status running"><span class="onb-proc-spin"></span><div class="onb-proc-grow"><div class="onb-appr-t">Running · ${st.t}</div><div class="onb-appr-s">${st.d}</div></div><span class="onb-proc-pct">${pct}%</span></div>`
+    : `<div class="onb-proc-status done"><div><div class="onb-appr-t">✓ Hydration complete · run R-0418</div><div class="onb-appr-s">182 items passed every check above the confidence threshold. The rest are waiting in Validation.</div></div><button class="onb-btn" onclick="v21HRun()">Re-run on changed parts</button></div>`;
+  const stages=`<ul class="nuc-calc-steps">${H_STAGES.map((s,i)=>{ const cls=(h.status==='done'||i<h.stage)?'done':(i===h.stage&&h.status==='running')?'active':''; return `<li class="nuc-calc-step ${cls}"><span class="nuc-calc-ic"></span><div><div>${s.t}</div><div class="adm-help" style="margin:2px 0 0;font-weight:500">${s.d}</div></div></li>`; }).join('')}</ul>`;
+  const stats = h.status==='done' ? `<div class="v21-stat"><div><div class="k">Joins</div><div class="v">9</div></div><div><div class="k">Dimensions mapped</div><div class="v">4</div></div><div><div class="k">Levels mapped</div><div class="v">18</div></div><div><div class="k">Join paths</div><div class="v">18</div></div><div><div class="k">View definitions</div><div class="v">2</div></div><div><div class="k">Failing checks</div><div class="v bad">2</div></div><div><div class="k">Conflicts</div><div class="v warn">2</div></div></div>
+    <div class="onb-sec" style="margin-top:14px"><div class="onb-sec-h">Sources the agent used</div><div class="nuc-chips" style="margin-top:8px">${['Notebooks · 12 (otif_build, ship_build …)','Unity Catalog lineage','BRD · SupplyChain_Operations_Data_Domain_BRD_v1.0.pdf','Existing tool output (prior)','GitHub · supply-chain-data-domain'].map(x=>`<span class="onb-hf-chip">${E(x)}</span>`).join('')}</div></div>` : '';
+  return `${banner('new', `<b>Hydration runs after you have selected the tables and defined dimensions, verticals and NTS tables.</b> The agent uses them as input: it finds the joins, maps each dimension and level to a column per fact, computes the paths and generates one view definition per fact, then tests everything on sampled data. People only validate and correct what is uncertain, in the next step. Today’s <b>AI validation</b> (User mode) ran joins per use case; in v0.21 this happens once per domain.`)}
+  <div class="onb-dshead"><h2 class="onb-h" style="margin:0">AI hydration</h2><div class="onb-dssub">Input: 9 tables · 4 dimensions · 4 verticals · 2 NTS tables. Output feeds Validation.</div></div>
+  ${head}<div class="onb-proc-bar ${h.status}"><i style="width:${pct}%"></i></div>
+  <div class="onb-proc-grid"><div class="onb-proc-stages">${stages}</div><div class="onb-proc-main">
+    ${h.log.length?`<div class="onb-proc-log"><div class="onb-proc-log-h">Activity log</div>${h.log.slice().reverse().map(([m,k])=>`<div class="onb-proc-log-r ${k}"><span class="mono">16:${String(18+H_LOG.findIndex(x=>x[0]===m)).padStart(2,'0')}:0${H_LOG.findIndex(x=>x[0]===m)}</span><span>${E(m)}</span></div>`).join('')}</div>`:`<div class="onb-proc-empty">Run AI hydration to extract the metadata from the selected tables.</div>`}
+  </div></div>${stats}`; }
+
+/* Step 4 · Dimensions proposals (CHANGED) */
+function dimProposals(){
+  const rows=[['Market','market · code, name','Customer master (as sold-to, as ship-to)','Notebook otif_build, cell 14','95%','ok','Confirmed'],
+    ['Banner/Customer','banner · code, name','Customer master (as sold-to)','Notebook otif_build, cell 14','93%','ok','Confirmed'],
+    ['Brand','brand · code, name','Global product master','Notebook otif_build, cell 9','62%','bad','Join check failed'],
+    ['Category','category · code, name','Global product master','Notebook otif_build, cell 9','94%','ok','Confirmed'],
+    ['Country','country · name','Fact column GEO_CTRY_NM, Country master','Unity Catalog lineage','88%','info','New proposal']];
+  return `<div class="onb-sec"><div class="v21-sec-h"><div class="onb-sec-h" style="margin:0">Agent proposals</div>${pill('vio','From run R-0418')}</div>
+  <div class="onb-sec-note" style="margin-top:4px">Accepted proposals fill the dimension cards below; you can still edit any card.</div>
+  <div class="v21-tw"><table class="adm-vtab v21-tab"><thead><tr><th>Dimension</th><th>Business attribute · forms</th><th>Reached from</th><th>Source</th><th>Confidence</th><th>Status</th><th></th></tr></thead><tbody>
+  ${rows.map(r=>`<tr class="${r[5]==='bad'?'failed':''}"><td><b>${r[0]}</b></td><td class="mono">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><b class="${parseInt(r[4])<80?'adm-low':''}">${r[4]}</b></td><td>${pill(r[5],r[6])}</td><td>${r[6]==='New proposal'?'<button class="onb-editbtn">Accept</button>':r[5]==='bad'?'<a class="adm-link" onclick="admGo(8)">Open in review</a>':''}</td></tr>`).join('')}
+  </tbody></table></div></div>`; }
+
+/* Step 5 · Verticals proposals (CHANGED) */
+function vertProposals(){
+  const rows=[['Product','SKU (1) → Sub Brand (2) → Brand (3) → Sub Category (4) → C4 Category (5)','V6 pass · 0.8% of SKUs map to two brands (limit 1%)','ok','89%'],
+    ['Customer','Store (1) → Customer (2) → Banner (3) → Inc (4) → Channel (5)','V6 pass','ok','90%'],
+    ['Geography','City (1) → State (2) → Country (3) → Region (4)','V6 pass','ok','86%'],
+    ['Time','Daily (1) → Weekly (2) → Monthly (3) → Yearly (4)','Grain of each fact’s time column','ok','97%']];
+  return `<div class="onb-sec"><div class="v21-sec-h"><div class="onb-sec-h" style="margin:0">Agent proposals · ranked levels</div>${pill('vio','From run R-0418')}</div>
+  <div class="onb-sec-note" style="margin-top:4px">Rank 1 is the finest level. A fact's actual level in a vertical is the finest level it reaches.</div>
+  <div class="v21-tw"><table class="adm-vtab"><thead><tr><th>Vertical</th><th>Levels (finest → coarsest)</th><th>Hierarchy check</th><th>Confidence</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${pill(r[3],r[2])}</td><td><b>${r[4]}</b></td></tr>`).join('')}
+  </tbody></table></div></div>`; }
+
+/* Step 6 · Joins & paths (NEW) */
+const J = {
+  otif: { table:'uc_dc_prd.delv.otif_d_cnsmr_attr_detl_fm_detl', label:'OTIF consumer attributes · FM detail', view:'uc_dmp.views.supply_chain__otif_fm_detl__v5', rows:'1,240,118',
+    joins:[
+      ['j1','gmc_prod_master as product','left','LEFT JOIN','GMC_SKU_CODE (expression) = product.GMC_SKU_Code','many-to-one','62% → 98.4%','warn','Fix suggested','prod'],
+      ['j2','soldto_customer_master as sold_to','left','LEFT JOIN','SOLD_TO_UNIQUE_ID (expression) = sold_to.Sold_To_Unique_ID','many-to-one','97.9%','ok','Confirmed','cust'],
+      ['j3','soldto_customer_master as ship_to','inner','LEFT JOIN + has__ship_to','SHIP_TO_UNIQUE_ID (expression) = ship_to.Sold_To_Unique_ID','many-to-one','96.2%','warn','In review',''],
+      ['j4','geo_country_master as geo','left','LEFT JOIN','GEO_CTRY_NM = geo.Country_Name','many-to-one','99.1%','ok','Confirmed',''],
+      ['j5','calendar_master as cal','left','LEFT JOIN','CAST(EXPTD_RQST_DELV_DTTM AS DATE) = cal.Cal_Date','many-to-one','100%','ok','Confirmed',''],
+      ['j6','otif_d_cnsmr_attr_detl as order_attr','left','Not added','ORDR_NUM = order_attr.ORDR_NUM','one-to-many (1.84)','99.0%','bad','Failed V5','']],
+    paths:[
+      ['p1','Market · code','Sold-to','j2 → sold_to.AG_Code','sold_to__market_code','default'],
+      ['p2','Market · code','Ship-to','j3 → ship_to.AG_Code','ship_to__market_code',''],
+      ['p3','Banner · code','Sold-to','j2 → sold_to.gcch_retail_banner_Code','sold_to__banner_code','default'],
+      ['p4','Brand · code','—','j1 → product.B1_Brand_Code','product__brand_code',''],
+      ['p5','Category · code','—','j1 → product.C4_Category_Code','product__category_code',''],
+      ['p6','Country · name','—','Fact GEO_CTRY_NM  or  j4 → geo.Country_Name','geo__country_name','tie']] },
+  ship: { table:'uc_dc_prd.delv.otif_fact_shipment', label:'Shipment lines', view:'uc_dmp.views.supply_chain__otif_fact_shipment__v2', rows:'412,560',
+    joins:[
+      ['j1','gmc_prod_master as product','left','LEFT JOIN','GMC_SKU_CODE (expression) = product.GMC_SKU_Code','many-to-one','97.1%','ok','Confirmed','prod'],
+      ['j2','soldto_customer_master as sold_to','left','LEFT JOIN','SOLD_TO_UNIQUE_ID (expression) = sold_to.Sold_To_Unique_ID','many-to-one','98.8%','ok','Confirmed','cust'],
+      ['j3','geo_country_master as geo','left','LEFT JOIN','SHIP_CTRY_NM = geo.Country_Name','many-to-one','99.6%','ok','Confirmed',''],
+      ['j4','calendar_master as cal','left','LEFT JOIN','SHIP_DT = cal.Cal_Date','many-to-one','100%','ok','Confirmed','']],
+    paths:[
+      ['p1','Market · code','Sold-to','j2 → sold_to.AG_Code','sold_to__market_code','default'],
+      ['p3','Banner · code','Sold-to','j2 → sold_to.gcch_retail_banner_Code','sold_to__banner_code','default'],
+      ['p4','Brand · code','—','j1 → product.B1_Brand_Code','product__brand_code',''],
+      ['p5','Category · code','—','j1 → product.C4_Category_Code','product__category_code',''],
+      ['p6','Country · name','—','j3 → geo.Country_Name','geo__country_name','']] }
+};
+window.v21JFact = f => { V.j.fact=f; renderONB(); };
+window.v21JPop = () => { V.j.pop=!V.j.pop; renderONB(); };
+window.v21JPin = id => { V.j.pinned[V.j.fact+id]=!V.j.pinned[V.j.fact+id]; renderONB(); };
+function joinsCore(){
+  const f=J[V.j.fact], isO=V.j.fact==='otif';
+  const lane=(edge,cls,nodes)=>`<div class="v21-lane"><span class="v21-edge"><i ${cls?`style="background:${cls}"`:''}></i>${edge}</span>${nodes}</div>`;
+  const node=(t,s,c,x)=>`<div class="v21-node ${c||''}"><b>${t}</b><span class="mono" style="font-size:11px;color:#667085">${s}</span>${x||''}</div>`;
+  const graph = isO ? `${lane('j1 · left','',node('Product','gmc_prod_master as product'))}
+    ${lane('j2 · left','',node('Customer · Sold-to','soldto_customer_master as sold_to'))}
+    ${lane('j3 · inner → flag','#8B5CF6',node('Customer · Ship-to','soldto_customer_master as ship_to','flag','<span class="v21-pill vio" style="margin-top:4px;align-self:flex-start">has__ship_to</span>'))}
+    ${lane('j4 · left','',node('Country','geo_country_master as geo'))}
+    ${lane('j5 · left','',node('Calendar','calendar_master as cal'))}
+    ${lane('j6 · left','#D14B3C',node('Order attributes','otif_d_cnsmr_attr_detl','bad','<span class="v21-pill bad" style="margin-top:4px;align-self:flex-start">Fan-out 1.84</span>'))}`
+    : `${lane('j1 · left','',node('Product','gmc_prod_master as product'))}${lane('j2 · left','',node('Customer · Sold-to','soldto_customer_master as sold_to'))}${lane('j3 · left','',node('Country','geo_country_master as geo'))}${lane('j4 · left','',node('Calendar','calendar_master as cal'))}`;
+  return `<div class="v21-ftabs">${[['otif','OTIF consumer attributes · FM detail'],['ship','Shipment lines']].map(([k,l])=>`<button class="v21-ftab ${V.j.fact===k?'on':''}" onclick="v21JFact('${k}')">${l}</button>`).join('')}</div>
+  <div class="onb-sec"><div class="onb-sec-h">Join graph · <span class="mono" style="font-weight:600">${E(short(f.table))}</span></div><div class="onb-sec-note">Each join records its kind as the source code wrote it, and how the view handles it.</div>
+    <div class="v21-graph">${node(f.label, short(f.table), 'fact')}<div style="display:flex;flex-direction:column;gap:10px;flex:1 1 560px;min-width:0">${graph}</div></div></div>
+  <div class="onb-sec"><div class="onb-sec-h">Joins</div>
+    <div class="v21-tw"><table class="adm-vtab v21-tab"><thead><tr><th>#</th><th>Right table (as)</th><th>Kind in source</th><th>In the view</th><th>On</th><th>Cardinality</th><th>Match rate</th><th>Status</th></tr></thead><tbody>
+    ${f.joins.map(j=>`<tr class="${j[7]==='bad'?'failed':''}"><td class="mono">${j[0]}</td><td class="mono">${E(j[1])}</td><td>${j[2]}</td><td>${j[3]}</td><td class="mono wrap" style="min-width:200px;font-size:11.5px">${E(j[4])}</td><td>${j[5]}</td><td>${j[6]}</td><td>${pill(j[7],j[8])}</td></tr>`).join('')}
+    </tbody></table></div>
+    <details style="margin-top:12px"><summary class="adm-link" style="text-decoration:none;cursor:pointer">Show the cleaned-key expressions (from the notebook)</summary>
+      <pre class="v21-code">${E(ONB_CASE_CUST)}</pre><pre class="v21-code">${E(ONB_CASE_PROD)}</pre></details></div>
+  <div class="onb-sec"><div class="onb-sec-h">Paths</div><div class="onb-sec-note">One route per business attribute, value form and role. Ties are flagged; pin one to fix the route.</div>
+    <div class="v21-tw"><table class="adm-vtab v21-tab"><thead><tr><th>Attribute · form</th><th>Role</th><th>Route</th><th>View column</th><th></th></tr></thead><tbody>
+    ${f.paths.map(p=>{ const pinned=V.j.pinned[V.j.fact+p[0]]; return `<tr class="${p[5]==='tie'&&!pinned?'low':''}"><td><b>${p[1]}</b></td><td>${p[2]}</td><td class="mono wrap">${E(p[3])}${p[5]==='tie'?`<div style="margin-top:4px">${pinned?pill('info','Pinned · fact column'):pill('warn','Tie: two routes deliver country · name')}</div>`:''}</td><td class="mono">${p[4]}</td><td>${p[5]==='default'?pill('info','Default role'):p[5]==='tie'?`<button class="onb-editbtn ${pinned?'on':''}" onclick="v21JPin('${p[0]}')">${pinned?'Unpin':'Choose &amp; pin'}</button>`:`<button class="onb-editbtn ${pinned?'on':''}" onclick="v21JPin('${p[0]}')">${pinned?'Pinned':'Pin'}</button>`}</td></tr>`; }).join('')}
+    </tbody></table></div></div>
+  <div class="v21-grid2">
+    ${isO?`<div class="onb-sec" style="margin:0"><div class="onb-sec-h">Population flags</div><div class="onb-sec-note">Steward decision. Rows are kept unless the flag defines the fact's population.</div>
+      <div style="display:flex;gap:12px;align-items:center;border:1px solid #F0F1F4;border-radius:10px;padding:10px 12px"><div style="flex:1"><div class="mono" style="font-weight:600">has__ship_to</div><div class="adm-help" style="margin:2px 0 0">From j3 (inner). ${V.j.pop?'Rows without a ship-to are left out of the view.':'Rows without a ship-to stay in the view.'}</div></div><button class="v21-switch ${V.j.pop?'on':''}" onclick="v21JPop()" aria-label="Defines population"></button><b style="font-size:12.5px;width:120px">${V.j.pop?'Defines population':'Flag only'}</b></div></div>`:''}
+    <div class="onb-sec" style="margin:0"><div class="onb-sec-h">Flattened view (created at publish)</div><div class="mono" style="font-size:12px;margin:6px 0">${f.view}</div>
+      <div class="adm-help" style="margin:0">One row per fact row · columns named <span class="mono">&lt;instance&gt;__&lt;attribute&gt;</span> · fact rows ${f.rows} · row-count check (V14) runs at publish.</div></div>
+  </div>`; }
+
+/* Step 7 · NTS conditions (CHANGED) */
+function ntsConditions(){
+  return `<div class="onb-sec"><div class="v21-sec-h"><div class="onb-sec-h" style="margin:0">NTS tables and derived conditions</div>${pill('vio','Derived from paths')}</div>
+  <div class="onb-sec-note" style="margin-top:4px">Group-by combinations a use case can choose = the dimension sets below.</div>
+  <div class="v21-tw"><table class="adm-vtab v21-tab"><thead><tr><th>NTS table</th><th>Covers</th><th>NTS column</th><th>OTIF FM detail view</th><th>Shipment lines view</th></tr></thead><tbody>
+  <tr><td class="mono" rowspan="2">dimension_weights</td><td rowspan="2"><b>Market × Brand</b></td><td class="mono">market_code</td><td class="mono">sold_to__market_code</td><td class="mono">sold_to__market_code</td></tr>
+  <tr><td class="mono">brand_code</td><td class="mono">product__brand_code</td><td class="mono">product__brand_code</td></tr>
+  <tr><td class="mono" rowspan="2">country_category_weights</td><td rowspan="2"><b>Country × Category</b></td><td class="mono">country_name</td><td class="mono">geo__country_name</td><td class="mono">geo__country_name</td></tr>
+  <tr><td class="mono">category_code</td><td class="mono">product__category_code</td><td class="mono">product__category_code</td></tr>
+  </tbody></table></div></div>`; }
+
+/* Step 8 · Review & sign-off (CHANGED) */
+const R_ITEMS = [
+  {id:'j1', risk:'Failure', rc:'failed', obj:'Brand on OTIF FM detail', t:'Join j1 · OTIF → Product (brand)', conf:'41%',
+    prop:'MATL_NUM = product.GMC_SKU_Code', src:'Notebook otif_build, cell 9 (parser)', view:'LEFT JOIN; column product__brand_code',
+    code:'df = otif.join(gmc_prod, otif.MATL_NUM == gmc_prod.GMC_SKU_Code, "left")',
+    checks:[['V2','Types match','success','Pass','string = string'],['V4','Match rate','failed','Fail','Only 62% of rows matched — the key values look formatted differently on each side'],['V3','Expression runs','success','Pass','Suggested fix runs on the sample: 98.4% match']],
+    ai:'MATL_NUM carries a source-system prefix (e.g. “AP…”, “US…”) that GMC_SKU_Code doesn’t. Use the cleaned key GMC_SKU_CODE (CASE on SRC_SYS_CD) instead.',
+    un:'Brand and Category on OTIF → group-by Market × Brand', br:'No Brand or Category on OTIF'},
+  {id:'j6', risk:'Failure', rc:'failed', obj:'Order attributes on OTIF FM detail', t:'Join j6 · OTIF → Order attributes', conf:'44%',
+    prop:'ORDR_NUM = order_attr.ORDR_NUM', src:'Notebook otif_build, cell 6 (parser)', view:'Not added until fixed',
+    code:'df = df.join(order_attr, "ORDR_NUM", "left")',
+    checks:[['V4','Match rate','success','Pass','99.0% of sampled rows match'],['V5','Fan-out','failed','Fail','1.84 rows per order: one row per status change — needs a filter or grouping']],
+    ai:'Keep the latest status per order (derived query; needs DS engineer approval).', un:'Order type as an attribute on OTIF', br:'Nothing in use today'},
+  {id:'j3', risk:'Conflict', rc:'low', obj:'Market on OTIF via ship-to', t:'Join j3 · OTIF → Customer as Ship-to', conf:'78%',
+    prop:'SHIP_TO_UNIQUE_ID = ship_to.Sold_To_Unique_ID · kind inner (as in source) · many-to-one', src:'Notebook otif_build, cell 14 · lineage shows a left join downstream', view:'LEFT JOIN + yes/no column has__ship_to; rows without a ship-to stay',
+    code:'df = otif.join(cust.alias("st"), otif.SHIP_TO_UNIQUE_ID == F.col("st.Sold_To_Unique_ID"), "inner")',
+    checks:[['V4','Match rate','success','Pass','96.2% of sampled rows find a ship-to'],['V5','Fan-out','success','Pass','1.00 · right key unique'],['V9','Dependencies','success','Pass','Own instance ship_to; customer master is also joined as sold_to (j2)'],['V10','Sources agree','low','Warn','Notebook says inner; lineage says left']],
+    ai:'', un:'Market and Banner (ship-to) on OTIF', br:'Ship-to role not available to use cases'},
+  {id:'role', risk:'Conflict', rc:'low', obj:'Customer on OTIF FM detail', t:'Default role · Sold-to or Ship-to', conf:'66%',
+    prop:'Pre-select Sold-to when a use case reaches Customer on OTIF', src:'Notebooks use ship-to; the BRD defines market by sold-to', view:'No change: both sold_to__ and ship_to__ columns exist',
+    code:'', checks:[['V10','Sources agree','low','Warn','Notebook and BRD disagree']], ai:'', un:'The role the builder pre-selects', br:'Builder always asks for the role'},
+  {id:'lbl', risk:'Low confidence', rc:'pending', obj:'Time on OTIF FM detail', t:'Label · EXPTD_RQST_DELV_DTTM → Expected requested delivery date', conf:'71%',
+    prop:'Business label “Expected requested delivery date”, usage time, grain Daily', src:'Column comment + notebook variable name (LLM)', view:'Column EXPTD_RQST_DELV_DTTM',
+    code:'', checks:[['V1','Object exists','success','Pass','Column found']], ai:'', un:'Shown to business users as a time column', br:'Raw name shown to business users'},
+  {id:'hier', risk:'Low confidence', rc:'pending', obj:'Product vertical', t:'Hierarchy · SKU → Brand → C4 Category', conf:'74%',
+    prop:'Levels SKU (1), Sub Brand (2), Brand (3), Sub Category (4), C4 Category (5)', src:'Domain BRD; not found in notebooks', view:'Columns product__brand_code, product__category_code',
+    code:'', checks:[['V6','Hierarchy holds','success','Pass','0.8% of SKUs map to two brands (limit 1%)']], ai:'', un:'Product levels Brand and Category', br:'Product only at SKU'}
+];
+window.v21RPick = id => { V.r.pick=id; renderONB(); };
+window.v21RDec = w => { V.r.dec[V.r.pick]=w; renderONB(); f6Toast(w+' · '+(R_ITEMS.find(x=>x.id===V.r.pick)||{}).t); };
+window.v21RSign = () => { V.r.signed=true; renderONB(); f6Toast('Business sign-off recorded.'); };
+/* Step 7 · Validation & correction (CHANGED) — access · mapping · joins & paths · view definitions */
+V.v = { tab:'access', edit:null, fix:{}, view:'otif', viewFix:false, viewOk:{}, signed:false };
+window.v21VTab = t => { V.v.tab=t; V.v.edit=null; renderONB(); };
+window.v21VEdit = id => { V.v.edit = V.v.edit===id?null:id; renderONB(); };
+window.v21VFix = (id,msg) => { V.v.fix[id]=true; V.v.edit=null; renderONB(); f6Toast(msg||'Corrected · checks re-run'); };
+window.v21VView = f => { V.v.view=f; renderONB(); };
+window.v21VViewFix = () => { V.v.viewFix=true; renderONB(); f6Toast('View definition regenerated · V14 re-run on full data'); };
+window.v21VViewOk = f => { V.v.viewOk[f]=true; renderONB(); };
+window.v21VSign = () => { V.v.signed=true; renderONB(); f6Toast('Business sign-off recorded.'); };
+const MAP_DIMS = [
+  ['d1','Market','market · code','j2 → sold_to.AG_Code','sold_to__market_code','j2 → sold_to.AG_Code','sold_to__market_code','V12 · 97% overlap with NTS market_code','pass',[]],
+  ['d2','Market','market · name','j2 → sold_to.AG_Desc_Short','sold_to__market_name','j2 → sold_to.AG_Desc_Short','sold_to__market_name','V7 · code ↔ name one to one','pass',[]],
+  ['d3','Banner/Customer','banner · code','j2 → sold_to.gcch_retail_banner_Code','sold_to__banner_code','j2 → sold_to.gcch_retail_banner_Code','sold_to__banner_code','V7 · 4 banner codes have two names','warn',['sold_to.gcch_retail_banner_Code + latest gcch_retail_banner_Name','sold_to.Inc_Name']],
+  ['d4','Brand','brand · code','j1 → product.B1_Brand_Code','product__brand_code','j1 → product.B1_Brand_Code','product__brand_code','V12 · 71% overlap with NTS brand_code (limit 80%) — caused by the j1 key','fail',['Fix the j1 key in Joins & paths']],
+  ['d5','Category','category · code','j1 → product.C4_Category_Code','product__category_code','j1 → product.C4_Category_Code','product__category_code','V12 · 95% overlap with NTS category_code','pass',[]]
+];
+const MAP_LEVELS = [
+  ['l1','Product','SKU (1)','product.GMC_SKU_Code','product.GMC_SKU_Code','V6 · each SKU rolls up to one brand (0.8% break, limit 1%)','pass',[]],
+  ['l2','Product','Brand (3)','product.B1_Brand_Code','product.B1_Brand_Code','V6 pass','pass',[]],
+  ['l3','Product','C4 Category (5)','product.C4_Category_Code','product.C4_Category_Code','V6 pass','pass',[]],
+  ['l4','Customer','Store (1)','sold_to.GCC_Store_Name','— not reachable','V13 · level only on OTIF; Shipments stops at Customer','warn',['Keep: OTIF reaches Store, Shipments actual level = Customer','Map Shipments to ship_store.GCC_Store_Name (needs a new join)']],
+  ['l5','Customer','Customer (2)','sold_to.Sold_To_Unique_ID','sold_to.Sold_To_Unique_ID','V6 pass','pass',[]],
+  ['l6','Geography','Country (3)','fact GEO_CTRY_NM  |  geo.Country_Name','geo.Country_Name','Tie · two columns deliver country on OTIF','warn',['Fact column GEO_CTRY_NM (no join needed)','geo.Country_Name via j4']],
+  ['l7','Time','Daily (1)','CAST(EXPTD_RQST_DELV_DTTM AS DATE)','SHIP_DT','Grain of each fact’s time column','pass',[]]
+];
+function vStatus(id,st){ if(V.v.fix[id]) return `<span class="adm-state success">Corrected</span>`; return st==='pass'?`<span class="adm-state success">Pass</span>`:st==='warn'?`<span class="adm-state low">Warn</span>`:`<span class="adm-state failed">Fail</span>`; }
+function vEditor(id,opts,cols){ if(V.v.edit!==id) return ''; return `<tr><td colspan="${cols}" style="background:#F8FAFF"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="onb-flabel" style="margin:0">Correct mapping</span><span class="onb-select-wrap" style="min-width:320px;flex:1"><select class="onb-select sm">${opts.map(o=>`<option>${E(o)}</option>`).join('')}</select></span><input class="onb-input" style="padding:7px 12px;border-radius:10px;font-size:12px;max-width:260px" placeholder="Reason (audit trail)"><button class="onb-btn primary" style="padding:8px 16px" onclick="v21VFix('${id}')">Apply &amp; re-check</button><button class="onb-btn" style="padding:8px 16px" onclick="v21VEdit('${id}')">Cancel</button></div></td></tr>`; }
+function vAct(id,st,opts,link){ if(V.v.fix[id]||st==='pass') return `<button class="onb-editbtn" onclick="v21VEdit('${id}')">Edit</button>`; if(link) return `<a class="adm-link" onclick="v21VTab('joins')">${link}</a>`; return `<button class="onb-editbtn on" onclick="v21VEdit('${id}')">Correct</button>`; }
+function vAccess(){ return stepAccess(); }
+function vMapping(){
+  return `<div class="onb-sec"><div class="v21-sec-h"><div class="onb-sec-h" style="margin:0">Dimension mapping</div>${pill('vio','Mapped by the agent from your dimensions')}</div>
+  <div class="onb-sec-note" style="margin-top:4px">Each dimension you defined, resolved per fact to a column through a path.</div>
+  <div class="v21-tw"><table class="adm-vtab v21-tab"><thead><tr><th>Dimension</th><th>Attribute · form</th><th>OTIF FM detail</th><th>Shipment lines</th><th>Check</th><th>Status</th><th></th></tr></thead><tbody>
+  ${MAP_DIMS.map(r=>{ const st=V.v.fix[r[0]]?'pass':(r[0]==='d4'&&V.v.fix.j1)?'pass':r[8]; return `<tr class="${st==='fail'?'failed':st==='warn'?'low':''}"><td><b>${r[1]}</b></td><td class="mono">${r[2]}</td><td class="mono">${r[3]}<div class="v21-mini">→ ${r[4]}</div></td><td class="mono">${r[5]}<div class="v21-mini">→ ${r[6]}</div></td><td>${r[7]}</td><td>${vStatus(r[0],st)}</td><td>${vAct(r[0],st,r[9],r[0]==='d4'&&!V.v.fix.j1?'Fix in Joins &amp; paths':'')}</td></tr>${vEditor(r[0],r[9].length?r[9]:[r[3]],7)}`; }).join('')}
+  </tbody></table></div></div>
+  <div class="onb-sec"><div class="v21-sec-h"><div class="onb-sec-h" style="margin:0">Vertical level mapping</div>${pill('vio','From your verticals / hierarchies')}</div>
+  <div class="onb-sec-note" style="margin-top:4px">Each level, with its rank (finest = 1), resolved to a column per fact. The rank decides the actual level a fact reaches.</div>
+  <div class="v21-tw"><table class="adm-vtab v21-tab"><thead><tr><th>Vertical</th><th>Level (rank)</th><th>OTIF FM detail</th><th>Shipment lines</th><th>Check</th><th>Status</th><th></th></tr></thead><tbody>
+  ${MAP_LEVELS.map(r=>`<tr class="${!V.v.fix[r[0]]&&r[6]==='warn'?'low':''}"><td><b>${r[1]}</b></td><td>${r[2]}</td><td class="mono">${r[3]}</td><td class="mono">${r[4]}</td><td>${r[5]}</td><td>${vStatus(r[0],r[6])}</td><td>${vAct(r[0],r[6],r[7])}</td></tr>${vEditor(r[0],r[7].length?r[7]:[r[3]],7)}`).join('')}
+  </tbody></table></div></div>
+  ${ntsConditions()}`; }
+function vJoins(){
+  const items=R_ITEMS.filter(x=>['j1','j6','j3','role'].includes(x.id)); if(!items.find(x=>x.id===V.r.pick)) V.r.pick='j1';
+  const it=items.find(x=>x.id===V.r.pick);
+  const st=k=>`<span class="adm-state ${k}">${k==='failed'?'Failure':'Conflict'}</span>`;
+  return `${joinsCore()}
+  <div class="onb-sec"><div class="onb-sec-h">Join and path issues to correct</div><div class="onb-sec-note">Sorted by risk, each with its evidence.</div>
+  <div class="v21-rv">
+    <div class="v21-rv-list">${items.map(x=>`<button class="v21-rv-item ${x.id===it.id?'on':''}" onclick="v21RPick('${x.id}')"><span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">${V.r.dec[x.id]?'<span class="adm-state success">'+V.r.dec[x.id]+'</span>':st(x.rc)}<span class="v21-rv-obj">${E(x.obj)}</span></span><span class="v21-rv-t">${E(x.t)}</span></button>`).join('')}</div>
+    <div class="v21-rv-d">
+      <div style="font-size:16px;font-weight:800;color:#101828;margin-bottom:10px">${E(it.t)}</div>
+      <div class="adm-kv"><span>Proposal</span><div class="mono" style="font-size:12px">${E(it.prop)}</div></div>
+      <div class="adm-kv"><span>Source</span><div>${E(it.src)}</div></div>
+      <div class="adm-kv"><span>In the view</span><div>${E(it.view)}</div></div>
+      ${it.code?`<pre class="v21-code">${E(it.code)}</pre>`:''}
+      ${it.checks.map(c=>`<div class="v21-chk"><span class="id">${c[0]}</span><span class="n">${c[1]}</span><span class="adm-state ${c[2]}">${c[3]}</span><span class="d">${E(c[4])}</span></div>`).join('')}
+      ${it.ai?`<div class="onb-warn" style="margin:12px 0 0"><span><b>Agent suggestion:</b> ${E(it.ai)}</span></div>`:''}
+      <div class="v21-ub"><div class="u"><div class="k">Unlocks</div>${E(it.un)}</div><div class="b"><div class="k">If rejected</div>${E(it.br)}</div></div>
+      <div class="v21-acts">${it.ai?`<button class="onb-btn primary" onclick="V21.v.fix['${it.id}']=true;v21RDec('Fix applied')">Apply suggested fix</button>`:`<button class="onb-btn primary" onclick="v21RDec('Accepted')">Accept</button>`}<button class="onb-btn" onclick="v21RDec('Edited · re-checking')">Edit join</button><button class="onb-btn" onclick="v21RDec('Rejected')">Reject</button><button class="onb-btn" onclick="v21RDec('Deferred')">Defer</button></div>
+      <div class="adm-help">Editing re-runs only the checks the join touches, then re-computes the paths and view definitions that depend on it.</div>
+    </div></div></div>`; }
+const VIEW_COLS = {
+  otif:[['f.*','OTIF FM detail columns (64)','—'],['product.B1_Brand_Code','product__brand_code','j1'],['product.C4_Category_Code','product__category_code','j1'],['sold_to.AG_Code','sold_to__market_code','j2'],['sold_to.gcch_retail_banner_Code','sold_to__banner_code','j2'],['ship_to.AG_Code','ship_to__market_code','j3'],['ship_to.Sold_To_Unique_ID IS NOT NULL','has__ship_to','j3 (flag)'],['geo.Country_Name','geo__country_name','j4'],['cal.Cal_Week','cal__week','j5']],
+  ship:[['f.*','Shipment line columns (31)','—'],['product.B1_Brand_Code','product__brand_code','j1'],['product.C4_Category_Code','product__category_code','j1'],['sold_to.AG_Code','sold_to__market_code','j2'],['sold_to.gcch_retail_banner_Code','sold_to__banner_code','j2'],['geo.Country_Name','geo__country_name','j3'],['cal.Cal_Week','cal__week','j4']]
+};
+function viewSql(f){ const o=f==='otif';
+  const fix=!o&&V.v.viewFix;
+  return `CREATE OR REPLACE VIEW ${J[f].view} AS
+SELECT f.*,
+${VIEW_COLS[f].slice(1).map(c=>`       ${c[0]} AS ${c[1]}`).join(',\n')}
+FROM ${J[f].table} f
+LEFT JOIN uc_dmp_data_sufficiency_01_dev.dev.gmc_prod_master product
+       ON ${o?'GMC_SKU_CODE':'f.GMC_SKU_CODE'} = product.GMC_SKU_Code          -- j1 (cleaned key)
+LEFT JOIN ${fix?'(SELECT * FROM uc_dmp_data_sufficiency_01_dev.dev.soldto_customer_master\n           QUALIFY ROW_NUMBER() OVER (PARTITION BY Sold_To_Unique_ID ORDER BY valid_from DESC) = 1)':'uc_dmp_data_sufficiency_01_dev.dev.soldto_customer_master'} sold_to
+       ON f.SOLD_TO_UNIQUE_ID = sold_to.Sold_To_Unique_ID                 -- j2
+${o?`LEFT JOIN uc_dmp_data_sufficiency_01_dev.dev.soldto_customer_master ship_to
+       ON f.SHIP_TO_UNIQUE_ID = ship_to.Sold_To_Unique_ID                 -- j3 (inner in source → flag)
+`:''}LEFT JOIN uc_dmp_data_sufficiency_01_dev.dev.geo_country_master geo
+       ON f.${o?'GEO_CTRY_NM':'SHIP_CTRY_NM'} = geo.Country_Name                       -- ${o?'j4':'j3'}
+LEFT JOIN uc_dmp_data_sufficiency_01_dev.dev.calendar_master cal
+       ON ${o?'CAST(f.EXPTD_RQST_DELV_DTTM AS DATE)':'f.SHIP_DT'} = cal.Cal_Date   -- ${o?'j5':'j4'}`; }
+function vViews(){
+  const f=V.v.view, o=f==='otif', fail=!o&&!V.v.viewFix;
+  const checks = o ? [['V3','Expressions run','success','Pass','Cleaned keys compile; nulls 0.4%'],['V9','Dependencies','success','Pass','Every join’s left side is the fact or an earlier join'],['V13','Coverage','success','Pass','Every mapped dimension and level has a view column'],['V14','Row count','success','Pass','1,240,118 view rows = 1,240,118 fact rows (full data)']]
+    : [['V3','Expressions run','success','Pass','Compiles'],['V9','Dependencies','success','Pass','—'],['V13','Coverage','success','Pass','—'],
+       fail?['V14','Row count','failed','Fail','413,118 view rows ≠ 412,560 fact rows (+558): the customer master has 3 Sold_To_Unique_IDs with two rows']:['V14','Row count','success','Pass','412,560 view rows = 412,560 fact rows after keeping the latest customer row']];
+  return `<div class="v21-ftabs">${[['otif','OTIF consumer attributes · FM detail'],['ship','Shipment lines']].map(([k,l])=>`<button class="v21-ftab ${f===k?'on':''}" onclick="v21VView('${k}')">${l} ${k==='ship'&&!V.v.viewFix?pill('bad','1 fail'):V.v.viewOk[k]?pill('ok','Accepted'):''}</button>`).join('')}</div>
+  <div class="onb-sec"><div class="v21-sec-h"><div class="onb-sec-h" style="margin:0">Generated view definition</div>${pill('vio','Generated from the confirmed paths')}<span class="mono v21-mini">${J[f].view}</span></div>
+    <div class="onb-sec-note" style="margin-top:4px">One row per fact row; only left joins; inner/semi/anti joins become yes/no columns. Created at publish.</div>
+    <pre class="v21-code" style="max-height:340px;overflow:auto">${E(viewSql(f))}</pre>
+    <div class="v21-acts"><button class="onb-btn">Edit SQL</button><button class="onb-btn" onclick="${fail?'v21VViewFix()':"f6Toast('Regenerated from paths')"}">Regenerate from paths</button><button class="onb-btn primary" ${fail?'disabled style="opacity:.5"':''} onclick="v21VViewOk('${f}')">${V.v.viewOk[f]?'✓ Accepted':'Accept view'}</button></div></div>
+  <div class="v21-grid2">
+   <div class="onb-sec" style="margin:0"><div class="onb-sec-h">Column lineage</div><div class="onb-sec-note">View column ← source column, via join.</div>
+    <div class="v21-tw"><table class="adm-vtab v21-tab"><thead><tr><th>View column</th><th>Source</th><th>Join</th></tr></thead><tbody>${VIEW_COLS[f].map(c=>`<tr><td class="mono">${c[1]}</td><td class="mono">${c[0]}</td><td class="mono">${c[2]}</td></tr>`).join('')}</tbody></table></div></div>
+   <div class="onb-sec" style="margin:0"><div class="onb-sec-h">Checks on the view</div>
+    ${checks.map(c=>`<div class="v21-chk"><span class="id">${c[0]}</span><span class="n">${c[1]}</span><span class="adm-state ${c[2]}">${c[3]}</span><span class="d">${E(c[4])}</span></div>`).join('')}
+    ${fail?`<div class="onb-warn" style="margin:12px 0 0"><span><b>Suggested correction:</b> keep the latest customer row per Sold_To_Unique_ID (by valid_from) inside the view, or ask the table owner to fix the duplicates.</span></div><div class="v21-acts"><button class="onb-btn primary" onclick="v21VViewFix()">Apply correction &amp; re-run V14</button></div>`:''}</div>
+  </div>`; }
+function vCounts(){
+  const acc=(V.t.removed?0:1)+(V.t.accepted?0:1);
+  const map=MAP_DIMS.filter(r=>r[8]!=='pass'&&!V.v.fix[r[0]]&&!(r[0]==='d4'&&V.v.fix.j1)).length+MAP_LEVELS.filter(r=>r[6]!=='pass'&&!V.v.fix[r[0]]).length;
+  const jn=['j1','j6','j3','role'].filter(id=>!V.r.dec[id]).length+(V.j.pinned.otifp6?0:1);
+  const vw=V.v.viewFix?0:1;
+  return {access:acc, mapping:map, joins:jn, views:vw}; }
+function stepValidation(){
+  const c=vCounts(), total=c.access+c.mapping+c.joins+c.views;
+  const tabs=[['access','Access',c.access],['mapping','Vertical & dimension mapping',c.mapping],['joins','Joins & paths',c.joins],['views','View definitions per fact',c.views]];
+  const body={access:vAccess, mapping:vMapping, joins:vJoins, views:vViews}[V.v.tab]();
+  return `${banner('changed', `<b>Validation now has four parts, each with correction in place:</b> (1) <b>access</b> — the DMP service account can read every selected table; (2) <b>vertical and dimension mapping</b> — each dimension and level you defined resolves to a column per fact; (3) <b>joins &amp; paths</b> — every join the agent found is tested on sampled data, and each attribute has one route per role; (4) <b>view definitions</b> — the SQL generated from the paths, one view per fact, row count equal to the fact. Items that pass every check above the threshold are hidden. Correcting an item re-runs only what depends on it.`)}
+  <div class="onb-dshead"><h2 class="onb-h" style="margin:0">Validation</h2><div class="onb-dssub">Run R-0418 · 214 items checked · 182 passed above 0.90 confidence and are hidden.</div></div>
+  <div class="onb-proc-status ${total?'paused':'done'}" style="margin-bottom:14px"><div><div class="onb-appr-t">${total?`${total} item${total>1?'s':''} to validate or correct`:'✓ Everything validated'}</div>
+    <div class="adm-counts">${tabs.map(t=>`<span class="adm-state ${t[2]?'low':'success'}">${t[1]}</span><b>${t[2]}</b>`).join('')}</div></div>
+    <button class="onb-btn">Re-run validation</button></div>
+  <div class="v21-ftabs">${tabs.map(([k,l,n],i)=>`<button class="v21-ftab ${V.v.tab===k?'on':''}" onclick="v21VTab('${k}')">${i+1} · ${l} ${n?pill('warn',n):pill('ok','✓')}</button>`).join('')}</div>
+  ${body}
+  <div class="v21-sign">
+    <div><span class="n ok">1</span><div><div class="onb-appr-t" style="font-size:13.5px">Technical · DS engineer <span class="adm-status ok">Signed</span></div><div class="onb-appr-s">K. Das · joins, paths and view definitions</div></div></div>
+    <div><span class="n ${V.v.signed?'ok':'cur'}">2</span><div style="flex:1"><div class="onb-appr-t" style="font-size:13.5px">Business · Data steward ${V.v.signed?'<span class="adm-status ok">Signed</span>':'<span class="adm-status info">Your turn</span>'}</div><div class="onb-appr-s">Dimension and level mapping, labels, default roles, population flags</div>${V.v.signed?'':`<button class="onb-btn primary" style="margin-top:10px;padding:8px 18px" onclick="v21VSign()">Sign off business meaning</button>`}</div></div>
+  </div>`; }
+
+/* Step 9 · Publish additions (CHANGED) */
+function publishExtra(){
+  return `${banner('changed', `<b>Publishing now also creates one flattened view per fact</b> (row count must equal the fact's), writes the catalog as a new version while keeping the old one, and re-checks every published use case on the domain. Use cases hit by a change are flagged and keep scoring on their pinned versions until their owner re-publishes.`)}
+  <div class="onb-sec"><div class="onb-sec-h">What publishing does</div>
+    <div class="v21-stat"><div><div class="k">Catalog</div><div class="v" style="font-size:16px">v5 <span class="adm-help" style="font-size:12px">v4 kept</span></div></div><div><div class="k">Views</div><div class="v" style="font-size:16px">2 · one per fact</div></div><div><div class="k">Use cases flagged</div><div class="v warn" style="font-size:16px">1</div></div><div><div class="k">Drift checks</div><div class="v" style="font-size:16px">V4 V5 V11 V12</div></div></div>
+    <div class="v21-tw" style="margin-top:10px"><table class="adm-vtab v21-tab"><thead><tr><th>View</th><th>Fact rows</th><th>View rows</th><th>V14</th></tr></thead><tbody>
+      <tr><td class="mono">uc_dmp.views.supply_chain__otif_fm_detl__v5</td><td>1,240,118</td><td>1,240,118</td><td><span class="adm-state success">Equal</span></td></tr>
+      <tr><td class="mono">uc_dmp.views.supply_chain__otif_fact_shipment__v2</td><td>412,560</td><td>412,560</td><td><span class="adm-state success">Equal</span></td></tr></tbody></table></div>
+    <div class="v21-impact" style="margin-top:12px">${pill('vio','Impact')} <b>OTIF &amp; Cost-to-Serve</b> — “Market (ship-to) is no longer available on Shipment lines; Market (sold-to) is.” It keeps scoring on v4 until its owner re-publishes.</div>
+  </div>`; }
+
+/* Domain view (CHANGED) */
+window.admDetail = function(){ const h=O.admDetail(); if(!V.on) return h; const dm=admDom(); if(!dm||dm.name!=='Supply Chain & Operations') return h;
+  const extra = `${banner('changed', `<b>Domain page adds catalog versions, the flattened views created at publish and the joins/paths summary.</b> Edits re-run hydration on the changed parts only and show before → after in review.`)}
+  <div class="v21-grid2" style="margin-bottom:18px">
+    <div class="onb-sec" style="margin:0"><div class="onb-sec-h">Catalog versions</div>
+      ${[['v5','Published','19 Nov 2026 · run R-0418','ok'],['v4','Pinned by 2 use cases','08 Oct 2026','mut'],['v3','Kept','21 Sep 2026','mut']].map(v=>`<div class="adm-item" style="display:flex;gap:10px;align-items:center"><b class="mono">${v[0]}</b>${pill(v[3],v[1])}<span class="adm-help" style="margin:0">${v[2]}</span></div>`).join('')}
+      <button class="onb-editbtn" style="margin-top:8px">Compare v4 → v5</button></div>
+    <div class="onb-sec" style="margin:0"><div class="onb-sec-h">Flattened views · one per fact</div>
+      ${[['OTIF consumer attributes · FM detail','supply_chain__otif_fm_detl__v5','6 joins · 13 paths'],['Shipment lines','supply_chain__otif_fact_shipment__v2','4 joins · 5 paths']].map(v=>`<div class="adm-item"><b>${v[0]}</b><div class="mono" style="font-size:11.5px">uc_dmp.views.${v[1]}</div><div class="adm-help" style="margin:2px 0 0">${v[2]} · row count = fact <span class="adm-state success">V14</span></div></div>`).join('')}
+      <button class="onb-editbtn" style="margin-top:8px" onclick="admEdit6()">Open joins &amp; paths validation</button></div>
+  </div>`;
+  const i=h.indexOf('<div class="onb-sec adm-sum">'); return i>0 ? h.slice(0,i)+extra+h.slice(i) : h+extra; };
+window.admEdit6 = () => { V.v.tab='joins'; O.admEdit(7); };
+
+/* ═════════ USER · USE-CASE BUILDER ═════════ */
+window.onbFormStepper = function(){ if(!V.on||onbIsAdmin()) return O.onbFormStepper();
+  return `<div class="onb-steps onb-fsteps">${USER_V21.map(([k,s,t],idx)=>{ const n=idx+1;
+    return `${idx?`<div class="onb-sline ${n<=onb.formStep?'on':''}"></div>`:''}<div class="onb-s clickable ${n===onb.formStep?'current':''} ${n<=onb.formStep?'active':''}" onclick="onbGoStep(${n})" title="Go to ${s}"><span class="onb-sd">${n<onb.formStep?'✓':n}</span><span class="onb-sl">${s}${tag(t)}</span></div>`; }).join('')}</div>`; };
+
+const B = V.b;
+const FACTS = [
+  {k:'otif', n:'OTIF order lines', a:'Asset OTIF · one row per order line (consumer attributes, FM detail)'},
+  {k:'ship', n:'Shipment lines', a:'Asset Shipments · one row per shipment line'}
+];
+function matchNts(){ const on=Object.keys(B.dims).filter(k=>B.dims[k]);
+  const eq=(a)=>on.length===a.length&&a.every(x=>on.includes(x));
+  if(eq(['market','brand'])) return {ok:true, t:'Weights · Market × Brand'};
+  if(eq(['country','category'])) return {ok:true, t:'Weights · Country × Category'};
+  const names={market:'Market',brand:'Brand',category:'Category',country:'Country',banner:'Banner'};
+  return {ok:false, t: on.length? `No weight (NTS) table covers ${on.map(k=>names[k]).join(' + ')}. Nearest: Market + Brand.` : 'Pick at least one dimension.'}; }
+function aside(notes){ return `<aside class="v21-aside"><div class="v21-aside-h">What’s still valid ${tag('new')}</div><div class="v21-aside-s">Worked out from the published catalog for what you picked so far.</div>${notes.map(n=>`<div class="v21-note">${pill(n[0],n[1])}<span>${n[2]}</span></div>`).join('')}</aside>`; }
+window.v21B = (k,v) => { const p=k.split('.'); if(p.length===2) B[p[0]][p[1]]=v; else B[k]=v; renderONB(); };
+window.v21BTog = (grp,k) => { B[grp][k]=!B[grp][k]; renderONB(); };
+const EXP_LEVELS = { Product:['SKU','Sub Brand','Brand','Sub Category','C4 Category'], Customer:['Store','Customer','Banner','Inc','Channel'], Geography:['City','State','Country','Region'], Time:['Daily','Weekly','Monthly','Yearly'] };
+const ACTUAL = { Product:{otif:'SKU',ship:'SKU'}, Customer:{otif:'Customer',ship:'Customer'}, Geography:{otif:'Country',ship:'Country'}, Time:{otif:'Daily',ship:'Daily'} };
+
+function uFacts(){
+  return `${banner('changed', `<b>Use cases are built from the published domain catalog only.</b> No catalogue/schema fetching, no notebook access and no table picking here — the domain owner did that once in Admin. You pick the business facts you need; facts from other domains are greyed out with the reason. Replaces <b>Table selection</b>. <b>There is no table step either:</b> the dimensions and levels you can choose later come from what each fact’s view can reach.`)}
+  <div class="v21-cols"><div>
+  <h2 class="onb-h">Facts</h2>
+  ${onbDescribeCard()}
+  <div class="onb-sec"><div class="v21-sec-h"><div class="onb-sec-h" style="margin:0">Pick facts</div>${pill('info','Supply Chain & Operations · catalog v5')}</div><div class="onb-sec-note" style="margin-top:4px">Published facts, by business name. A use case uses one domain.</div>
+    <div class="v21-grid2">${FACTS.map(f=>`<div class="v21-opt ${B.facts[f.k]?'on':''}" onclick="v21BTog('facts','${f.k}')"><span class="onb-check-box"></span><div><div class="v21-opt-t">${f.n}</div><div class="v21-opt-s">${f.a}</div></div></div>`).join('')}
+      <div class="v21-opt dis"><span class="onb-check-box"></span><div><div class="v21-opt-t">Sell-out weekly ${pill('mut','Commercial')}</div><div class="v21-opt-s">Not offered: facts must come from one domain.</div></div></div></div></div>
+  </div>${aside([['ok','Offered','Facts published in Supply Chain &amp; Operations'],['bad','Blocked','Commercial and Marketing facts — one domain per use case'],['info','Info','Owner and domain are pre-filled from your profile'],['vio','Removed','Tables &amp; roles step — options come from each fact’s view; roles are chosen only where a fact has two routes']])}</div>
+  ${onbFooter()}`; }
+function uTables(){
+  const both=B.facts.otif&&B.facts.ship;
+  return `${banner('new', `<b>Only tables every chosen fact can reach are offered.</b> Connecting tables are added automatically. Where a table is reached in more than one role (the customer master as sold-to and ship-to), you pick the role; the steward’s default is pre-selected.`)}
+  <div class="v21-cols"><div>
+  <h2 class="onb-h">Tables &amp; roles</h2>
+  <div class="onb-sec"><div class="onb-sec-h">Dimension tables</div><div class="onb-sec-note">By business name. Physical tables, joins and views stay hidden.</div>
+   <div style="display:flex;flex-direction:column;gap:10px">
+    <div class="v21-opt ${B.product?'on':''}" onclick="v21B('product',${!B.product})"><span class="onb-check-box"></span><div><div class="v21-opt-t">Product hierarchy</div><div class="v21-opt-s">Brand, category and SKU levels</div>${B.product?'':'<div style="margin-top:6px">'+pill('warn','Removing it also removes Brand and Category')+'</div>'}</div></div>
+    <div class="v21-opt on" style="cursor:default"><span class="onb-check-box"></span><div style="flex:1"><div class="v21-opt-t">Customer</div><div class="v21-opt-s">OTIF order lines reaches Customer two ways. Which one?</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${[['sold_to','Sold-to','default'],['ship_to','Ship-to','']].map(([k,l,d])=>`<label class="v21-radio ${B.role===k?'on':''}" onclick="event.stopPropagation()"><input type="radio" name="v21role" ${B.role===k?'checked':''} onchange="v21B('role','${k}')"> ${l} ${d?pill('info','Default'):''}</label>`).join('')}</div>
+      <div class="v21-opt-s" style="margin-top:8px">Shipment lines: Sold-to (its only route).${B.role==='ship_to'?' Each fact keeps its own role; both still map to Market.':''}</div></div></div>
+    <div class="v21-opt ${B.geo?'on':''}" onclick="v21B('geo',${!B.geo})"><span class="onb-check-box"></span><div><div class="v21-opt-t">Country</div><div class="v21-opt-s">Country and region</div></div></div>
+    <div class="v21-opt on" style="cursor:default"><span class="onb-check-box"></span><div><div class="v21-opt-t">Calendar ${pill('mut','Required for time')}</div><div class="v21-opt-s">Day, week, month, year</div></div></div>
+    <div class="v21-opt dis"><span class="onb-check-box"></span><div><div class="v21-opt-t">Order attributes ${pill('bad','Not offered')}</div><div class="v21-opt-s">Not reachable from Shipment lines.</div></div></div>
+   </div></div>
+  </div>${aside([['ok','Offered','Product hierarchy, Customer, Country, Calendar — '+(both?'both facts reach them':'your fact reaches them')],['bad','Blocked','Order attributes: not reachable from Shipment lines'],['info','Role','Customer is reached as Sold-to and Ship-to on OTIF']])}</div>
+  ${onbFooter()}`; }
+function uKpis(){
+  const sel=(opts,cur,k)=>`<span class="onb-select-wrap"><select class="onb-select" onchange="v21B('${k}',this.value)">${opts.map(o=>`<option ${o===cur?'selected':''}>${o}</option>`).join('')}</select></span>`;
+  return `${banner('changed', `<b>KPIs and time columns come from the published catalog</b> (columns the steward marked as KPI or time), per fact — no ticking raw columns. History and Freshness targets are set here per use case.`)}
+  <div class="v21-cols"><div>
+  <h2 class="onb-h">KPIs &amp; time</h2>
+  <div class="v21-grid2">
+   <div class="onb-sec" style="margin:0"><div class="onb-sec-h">OTIF order lines</div><div class="onb-sec-note">KPIs</div>
+    <div class="onb-tablelist">${['On-time in-full flag','Units delivered by requested date','Final confirmed quantity'].map((x,i)=>`<label class="onb-check ${i<2?'on':''}" style="font-family:inherit"><input type="checkbox" ${i<2?'checked':''}><span class="onb-check-box"></span><span class="onb-check-lbl">${x}</span></label>`).join('')}</div>
+    <label class="onb-flabel" style="margin-top:14px">Time column</label><span class="onb-select-wrap"><select class="onb-select"><option>Expected requested delivery date</option><option>First planned delivery date</option></select></span></div>
+   <div class="onb-sec" style="margin:0"><div class="onb-sec-h">Shipment lines</div><div class="onb-sec-note">KPIs</div>
+    <div class="onb-tablelist">${['Ordered quantity','Confirmed quantity'].map((x,i)=>`<label class="onb-check ${i<2?'on':''}" style="font-family:inherit"><input type="checkbox" checked><span class="onb-check-box"></span><span class="onb-check-lbl">${x}</span></label>`).join('')}</div>
+    <label class="onb-flabel" style="margin-top:14px">Time column</label><span class="onb-select-wrap"><select class="onb-select"><option>Ship date</option></select></span></div>
+  </div>
+  <div class="onb-sec" style="margin-top:18px"><div class="onb-sec-h">Targets</div><div class="v21-grid2">
+    <div><label class="onb-flabel">History · required at</label>${sel(['1 year','2 years','3 years','5+ years'],B.hist,'hist')}</div>
+    <div><label class="onb-flabel">Freshness · required at</label>${sel(['Real-time','Daily','Weekly','Monthly'],B.fresh,'fresh')}</div></div></div>
+  </div>${aside([['ok','Offered','KPI and time columns per fact'],['info','Info','Each fact applies the time window to its own date']])}</div>
+  ${onbFooter()}`; }
+function roleCell(){ return `<div style="margin-top:6px"><span class="onb-select-wrap" style="display:inline-block;min-width:190px"><select class="onb-select sm" onchange="v21B('role',this.value)"><option value="sold_to" ${B.role==='sold_to'?'selected':''}>Sold-to (default)</option><option value="ship_to" ${B.role==='ship_to'?'selected':''}>Ship-to on OTIF · Sold-to on Shipments</option></select></span><div class="adm-help" style="margin:4px 0 0">Asked only because OTIF reaches Customer two ways.</div></div>`; }
+function uGrain(){
+  const rank=(v,l)=>EXP_LEVELS[v].indexOf(l);
+  const rows=Object.keys(EXP_LEVELS).filter(v=>v!=='Geography'||B.geo).map(v=>{ const exp=B.exp[v], ao=ACTUAL[v].otif, as=ACTUAL[v].ship, met=rank(v,exp)>=Math.max(rank(v,ao),rank(v,as));
+    return `<tr><td><b>${v}</b>${v==='Customer'?roleCell():''}</td>
+      <td><span class="onb-select-wrap" style="display:inline-block;min-width:160px"><select class="onb-select sm" onchange="v21B('exp.${v}',this.value)">${EXP_LEVELS[v].map(l=>`<option ${l===exp?'selected':''}>${l}</option>`).join('')}</select></span></td>
+      <td>${B.facts.otif?'available down to '+ao:'—'}</td><td>${B.facts.ship?'available down to '+as:'—'}</td>
+      <td>${met?'<span class="adm-state success">Met</span>':'<span class="adm-state low">Not met</span><div class="adm-help" style="margin:4px 0 0">No fact reaches this level. Kept, with a warning.</div>'}</td></tr>`; }).join('');
+  return `${banner('changed', `<b>Grain and Expected grain merge into one step.</b> Each fact’s actual grain is worked out from the published catalog (the finest level it reaches), so you only state the grain you need. An unmet level is allowed with a warning. Replaces today’s per-table <b>Grain</b> and <b>Expected grain</b> steps. Where a fact reaches a vertical through two roles (Customer as sold-to or ship-to on OTIF), the role is chosen right here, with the steward’s default pre-selected.`)}
+  <div class="v21-cols"><div>
+  <h2 class="onb-h">Expected grain</h2>
+  <div class="onb-sec"><div class="onb-sec-h">Verticals every chosen fact has a level for</div><div class="onb-sec-note">Expected grain defaults to the coarsest of the facts' actual grains.</div>
+  <div class="v21-tw"><table class="adm-vtab"><thead><tr><th>Vertical</th><th>Expected grain</th><th>OTIF order lines</th><th>Shipment lines</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div>
+  </div>${aside([['ok','Offered','Product, Customer, Geography, Time — every fact has a level'],['bad','Blocked','Other · Order type: not on Shipment lines'],['info','Role','Customer: Sold-to (default) or Ship-to on OTIF'],['info','Info','Pick a finer level than any fact has and you keep it, with a warning']])}</div>
+  ${onbFooter()}`; }
+function uGroup(){
+  const m=matchNts(), names={market:'Market',brand:'Brand',category:'Category',country:'Country',banner:'Banner'};
+  const both=B.facts.otif&&B.facts.ship;
+  return `${banner('new', `<b>Group-by must match a weight (NTS) table.</b> The dimensions you group by must equal the dimension set of exactly one NTS table in the domain, and every fact must reach each of them in the value form that table uses. The builder works out the NTS conditions for each fact — you never see them. Where an attribute is reached in two roles it is offered per role, e.g. <b>Market (sold-to)</b>; a role one fact lacks is greyed out with the reason.`)}
+  <div class="v21-cols"><div>
+  <h2 class="onb-h">Group-by</h2>
+  <div class="onb-sec"><div class="onb-sec-h">Group results by</div><div class="onb-sec-note">Pre-selected: the largest combination every fact supports.</div>
+   <div class="nuc-chips">${['market','brand','category','country','banner'].map(k=>{ const lbl=(k==='market'||k==='banner')?names[k]+' ('+(B.role==='ship_to'?'ship-to on OTIF':'sold-to')+')':names[k]; return `<span class="nuc-chip ${B.dims[k]?'on':''}" onclick="v21BTog('dims','${k}')">${lbl}</span>`; }).join('')}
+     ${B.role==='ship_to'?'':(both?`<span class="nuc-chip" style="opacity:.55;cursor:not-allowed;border-style:dashed" title="Shipment lines has no ship-to route">Market (ship-to) · not on Shipment lines</span>`:`<span class="nuc-chip" onclick="v21B('role','ship_to')">Market (ship-to)</span>`)}
+     <span class="nuc-chip" style="opacity:.55;cursor:not-allowed;border-style:dashed" title="Not on Shipment lines">Order type · not on Shipment lines</span></div>
+   <div class="adm-help">Roles are shown only where a fact reaches an attribute two ways. <a class="adm-link" onclick="v21B('role','${B.role==='ship_to'?'sold_to':'ship_to'}')">${B.role==='ship_to'?'Use sold-to on every fact':'Set a role per fact (OTIF ship-to, Shipments sold-to)'}</a></div>
+   <div style="margin-top:14px">${m.ok?`<div class="onb-appr approved"><div><div class="onb-appr-t">✓ Matched · ${m.t}</div><div class="onb-appr-s">Both facts reach these dimensions in the value form the table uses.</div></div></div>`:`<div class="onb-appr pending"><div><div class="onb-appr-t">Blocked</div><div class="onb-appr-s">${m.t}</div></div><button class="onb-btn" onclick="V21.b.dims={market:true,brand:true,category:false,country:false,banner:false};v21Re()">Use Market + Brand</button></div>`}</div></div>
+  </div>${aside([m.ok?['ok','Matched',E(m.t)]:['bad','Blocked',E(m.t)],['info','NTS tables','Market × Brand, Country × Category'],['bad','Blocked','Order type: not on Shipment lines']])}</div>
+  ${onbFooter()}`; }
+window.v21Publish = function(){ B.published=true; onb.heatmap.generated=true; try{ onbHmTreeStore=nucHmBuildTree(); }catch(e){} onb.formStep=6; renderONB(); window.scrollTo(0,0); f6Toast('Published · scoring started. It now appears on the Heatmap.'); };
+function uPublish(){
+  const m=matchNts(), names={market:'Market',brand:'Brand',category:'Category',country:'Country',banner:'Banner'};
+  const gb=Object.keys(B.dims).filter(k=>B.dims[k]).map(k=>names[k]).join(' + ')||'None';
+  const facts=FACTS.filter(f=>B.facts[f.k]).map(f=>f.n).join(', ');
+  const kv=(k,v)=>`<div class="adm-kv"><span>${k}</span><div>${v}</div></div>`;
+  return `${banner('changed', `<b>No joins or pipelines run at this step any more.</b> Today’s <b>AI validation</b> executed joins per use case; in v0.21 every join was confirmed once per domain and each fact already has its flattened view. Publishing re-checks the choices, pins the catalog and view versions, and hands the use case to the existing scoring engine. <b>No admin approval</b> is needed to publish a use case. How scores are calculated stays in the existing engine.`)}
+  <div class="v21-cols"><div>
+  <h2 class="onb-h">Publish</h2>
+  ${m.ok?`<div class="onb-appr approved" style="margin-bottom:16px"><div><div class="onb-appr-t">✓ Valid · ready to publish</div><div class="onb-appr-s">Every choice still holds against catalog v5.</div></div></div>`:`<div class="onb-appr pending" style="margin-bottom:16px"><div><div class="onb-appr-t">Not valid</div><div class="onb-appr-s">Group-by doesn't match a weight (NTS) table. Go back to Group-by.</div></div><button class="onb-btn" onclick="onbGoStep(4)">Fix group-by</button></div>`}
+  <div class="onb-sec">
+    ${kv('Use case', E(onb.ucName||'OTIF readiness by market and brand'))}${kv('Facts', facts)}
+    ${kv('Roles', B.role==='ship_to'?'Customer: Ship-to on OTIF order lines, Sold-to on Shipment lines (set per fact)':'Customer: Sold-to on both facts (steward default)')}
+    ${kv('KPIs &amp; time','On-time in-full flag, Units delivered by requested date · Expected requested delivery date | Ordered quantity, Confirmed quantity · Ship date')}
+    ${kv('Expected grain', Object.keys(B.exp).filter(v=>v!=='Geography'||B.geo).map(v=>`${v} at ${B.exp[v]}`).join(' · '))}
+    ${kv('Group-by', `${gb} ${m.ok?pill('ok','NTS matched'):pill('bad','No NTS match')}`)}
+    ${kv('Targets', `History ${B.hist} · Freshness ${B.fresh}`)}
+    ${kv('Pinned on publish','Supply Chain &amp; Operations catalog v5 · the two facts’ current views')}
+  </div>
+  <div class="onb-sec"><div class="onb-sec-h">What happens next</div>
+    <div class="v21-flow"><span class="b">Publish</span><span class="a">→</span><span class="b">Scoring request built</span><span class="a">→</span><span class="b">Existing scoring engine scores each fact on its own view</span><span class="a">→</span><span class="b">Fact results unioned · use case takes the lowest fact score</span><span class="a">→</span><span class="b">Shown on Heatmap</span></div>
+    <div class="adm-help">Re-scored after each refresh of a table its views read. A failed run retries and alerts; the last good result stays visible.</div>
+    <details style="margin-top:10px"><summary class="adm-link" style="text-decoration:none;cursor:pointer">Details · scoring request (DS engineer only)</summary>
+<pre class="v21-code">{ "usecase": "OTIF readiness by market and brand", "version": 1, "combine": "lowest",
+  "group_by": ["market", "brand"],
+  "nts": { "table": "uc_dmp_data_sufficiency_01_dev.dev.dimension_weights", "keys": { "market": "market_code", "brand": "brand_code" } },
+  "facts": [
+    { "view": "uc_dmp.views.supply_chain__otif_fm_detl__v5", "market": "${B.role==='ship_to'?'ship_to':'sold_to'}__market_code", "brand": "product__brand_code", "time": "EXPTD_RQST_DELV_DTTM" },
+    { "view": "uc_dmp.views.supply_chain__otif_fact_shipment__v2", "market": "sold_to__market_code", "brand": "product__brand_code", "time": "SHIP_DT" } ],
+  "history": "${B.hist}", "freshness": "${B.fresh}" }</pre>
+    <div class="adm-help">Field names to be aligned with what the existing scoring engine takes.</div></details>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="onb-btn">Save draft</button><button class="onb-btn">Test run</button><button class="onb-btn primary" ${m.ok?'':'disabled style="opacity:.5"'} onclick="v21Publish()">Publish</button></div>
+  </div>${aside([m.ok?['ok','Valid','Every choice still holds']:['bad','Invalid','Group-by needs fixing'],['info','On publish','Versions are pinned, scoring starts, the use case appears on the Heatmap'],['vio','Removed','Admin approval of use cases']])}</div>
+  ${onbFooter()}`; }
+window.onbFormBody = function(){ if(!V.on) return O.onbFormBody();
+  switch(onbKey()){ case 'v21facts': return uFacts(); case 'v21tables': return uTables(); case 'v21kpis': return uKpis(); case 'v21grain': return uGrain(); case 'v21group': return uGroup(); case 'v21pub': return uPublish(); case 'heat': return onbHeatStep(); default: return O.onbFormBody(); } };
+window.onbNext = function(){ if(!V.on||onbIsAdmin()||onb.phase!=='form') return O.onbNext();
+  if(onbKey()==='v21group'&&!matchNts().ok){ f6Toast('Pick a group-by that matches a weight (NTS) table first.'); return; }
+  if(onbKey()==='v21pub'&&!B.published){ f6Toast('Publish the use case first.'); return; }
+  return O.onbNext(); };
+window.onbHeatStep = function(){ let h=O.onbHeatStep(); if(!V.on) return h;
+  const pub=`<div class="v21-banner">${tag('changed')}<div><b>No admin approval step.</b> The owner publishes; the heat map below is the existing scoring engine's result for the published use case, re-scored after each data refresh, and the use case now appears on the Heatmap tab.</div></div>
+  <div class="onb-appr approved"><div><div class="onb-appr-t">✓ Published · v1 · scored 19 Nov, 16:42</div><div class="onb-appr-s">Pinned to Supply Chain &amp; Operations catalog v5. Edit creates a draft v2; v1 stays live until you publish it.</div></div><button class="onb-btn primary" onclick="activateMainTab(document.querySelector('.tab-flow6-btn'),'flow6')">Open in Heatmap</button></div>`;
+  return h.replace(/<div class="onb-appr[^"]*">[\s\S]*?<\/button><\/div>/, pub); };
+
+/* ═════════ EXPLORE · saved use cases (CHANGED) ═════════ */
+window.v21FixImpact = function(){ activateMainTab(document.querySelector('.tab-onb-btn'),'onb'); if(onbRole!=='user') onbSetRole('user'); onb.ucName='OTIF & Cost-to-Serve'; onbGoStep(4); f6Toast('Draft v3 created · v2 stays live until you publish.'); };
+window.nucList = function(){ let h=O.nucList(); if(!V.on) return h;
+  h=h.replace('<div class="nuc-list-grid">', `<div class="v21-banner">${tag('changed')}<div><b>Published use cases are versioned and watched.</b> Editing a published one creates a draft version while the published version stays live. When a domain’s metadata changes, affected use cases are flagged with the reason and keep scoring on their pinned versions until re-published.</div></div><div class="nuc-list-grid">`);
+  const k=h.indexOf('OTIF &amp; Cost-to-Serve'); if(k>0){ const j=h.indexOf('<div class="nuc-uc-meta">', k); const e=j>0?h.indexOf('</div>', j):-1;
+    if(e>0) h=h.slice(0,e+6)+`<div class="v21-impact">${pill('vio','Impact')} Market (ship-to) no longer on Shipment lines (catalog v5). <a onclick="event.stopPropagation();v21FixImpact()">Fix &amp; re-publish</a></div>`+h.slice(e+6); }
+  return h; };
+
+/* ── boot ── */
+if(!onb.ucName) onb.ucName='OTIF readiness by market and brand';
+if(!onb.domains.length) onb.domains.push('Operations');
+applyMode();
+})();
+
+</script>
+
+<!-- ═══ Onboard hub: explicit Domain / Use Case routing ═══ -->
+<style>
+.onb-hub-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px}
+.onb-hub-title{font-size:24px;font-weight:800;color:#101828;line-height:1.2}
+.onb-hub-sub{font-size:13px;color:#667085;margin-top:5px;line-height:1.5}
+.onb-hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.onb-hub-card{border:1px solid #E4E7EC;border-radius:16px;background:#fff;padding:24px;text-align:left;cursor:pointer;font-family:inherit;min-height:190px;transition:border-color .15s,box-shadow .15s,transform .15s}
+.onb-hub-card:hover,.onb-hub-card:focus-visible{border-color:#8EA1FF;box-shadow:0 9px 24px rgba(16,24,40,.09);transform:translateY(-1px);outline:none}
+.onb-hub-icon{width:46px;height:46px;border-radius:12px;background:#EEF1FF;color:#001DCA;display:flex;align-items:center;justify-content:center;margin-bottom:22px}
+.onb-hub-card h2{font-size:18px;color:#101828;margin:0 0 7px}
+.onb-hub-card p{font-size:13px;color:#667085;line-height:1.55;margin:0}
+.onb-hub-go{display:flex;align-items:center;gap:6px;color:#001DCA;font-size:12px;font-weight:800;margin-top:18px}
+.onb-pub-status{display:inline-flex;align-items:center;gap:5px;background:#E8F5ED;color:#1E7E52;border-radius:20px;padding:3px 9px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+.onb-storage-warn{margin:0 0 16px}
+.onb-readonly{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;background:#F5F8FF;border:1px solid #D9E2FF;border-radius:12px;padding:12px 15px;margin-bottom:16px;color:#344054;font-size:13px;line-height:1.5}
+.onb-readonly b{color:#101828}
+@media(max-width:760px){.onb-hub-grid{grid-template-columns:1fr}.onb-hub-head{flex-direction:column}.onb-hub-head .onb-btn{align-self:flex-start}}
+</style>
+<script>
+(function(){
+const HUB_KEY='dmp_onboard_published_use_cases_v1';
+const HUB_BACK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg>';
+const hubClone=o=>JSON.parse(JSON.stringify(o));
+const hubBaseDraft=hubClone(onb);
+hubBaseDraft.ucName=''; hubBaseDraft.domains=[]; hubBaseDraft.desc='';
+hubBaseDraft.heatmap={generated:false,approval:'none'};
+hubBaseDraft.phase='form'; hubBaseDraft.formStep=1;
+
+const HUB=window.ONB_HUB={view:'landing',records:[],storageOk:true,draftId:null,openId:null,baseDraft:hubBaseDraft};
+const baseActivateMainTab=window.activateMainTab;
+const baseAdmList=window.admList;
+const baseGenerateHeatmap=window.onbGenerateHeatmap;
+const basePrev=window.onbPrev;
+const baseNext=window.onbNext;
+const baseServiceNow=window.onbStepServiceNow;
+const baseV21Publish=window.v21Publish;
+
+function hubId(){ return 'uc-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7); }
+function hubDate(iso){ try{return new Date(iso).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}catch(e){return iso||'Unknown';} }
+function hubSnapshot(name,domains,desc){
+  const s=hubClone(hubBaseDraft);
+  s.ucName=name; s.domains=(domains||[]).slice(); s.desc=desc||''; s.heatmap={generated:true,approval:'approved'};
+  return {onb:s,tree:null};
+}
+function hubSeeds(){
+  return [
+    {id:'seed-tpo',name:'Trade Promo Optimization Coverage',domains:['Commercial'],description:'Assess coverage for trade promo optimization by customer and brand, reviewed monthly.',publishedAt:'2026-07-24T10:00:00.000Z',flowVersion:'v0.21',snapshot:hubSnapshot('Trade Promo Optimization Coverage',['Commercial'],'Assess coverage for trade promo optimization by customer and brand, reviewed monthly.')},
+    {id:'seed-perfect-store',name:'Perfect Store — Retail Execution',domains:['Commercial'],description:'Coverage for retail execution and shelf AI across banners.',publishedAt:'2026-07-19T10:00:00.000Z',flowVersion:'v0.21',snapshot:hubSnapshot('Perfect Store — Retail Execution',['Commercial'],'Coverage for retail execution and shelf AI across banners.')},
+    {id:'seed-otif',name:'OTIF & Cost-to-Serve',domains:['Operations'],description:'Deliver-function coverage for OTIF and cost-to-serve, extended to shipment tracking.',publishedAt:'2026-07-11T10:00:00.000Z',flowVersion:'v0.21',snapshot:hubSnapshot('OTIF & Cost-to-Serve',['Operations'],'Deliver-function coverage for OTIF and cost-to-serve, extended to shipment tracking.')}
+  ];
+}
+function hubLoad(){
+  try{
+    const raw=localStorage.getItem(HUB_KEY);
+    if(raw){ const parsed=JSON.parse(raw); if(Array.isArray(parsed)){ HUB.records=parsed.map(r=>Object.assign({},r,{flowVersion:'v0.21'})); hubSave(); return; } }
+    HUB.records=hubSeeds(); hubSave();
+  }catch(e){ HUB.storageOk=false; HUB.records=hubSeeds(); }
+}
+function hubSave(){
+  try{ localStorage.setItem(HUB_KEY,JSON.stringify(HUB.records)); HUB.storageOk=true; }
+  catch(e){ HUB.storageOk=false; }
+}
+function hubRestore(snapshot){
+  const source=snapshot&&snapshot.onb?snapshot.onb:hubBaseDraft;
+  Object.keys(onb).forEach(k=>delete onb[k]); Object.assign(onb,hubClone(source));
+  onb.phase='form'; onb.heatmap=onb.heatmap||{generated:true,approval:'approved'}; onb.heatmap.generated=true;
+  onbHmTreeStore=snapshot&&snapshot.tree?hubClone(snapshot.tree):null;
+  nucHmTree=null;
+}
+function hubResetDraft(){
+  hubRestore({onb:hubBaseDraft,tree:null});
+  onb.heatmap={generated:false,approval:'none'}; onb.formStep=1;
+  if(window.V21&&V21.b) V21.b.published=false;
+  HUB.draftId=hubId(); HUB.openId=null;
+}
+function hubUpsertPublished(){
+  const id=HUB.draftId||hubId(), existing=HUB.records.findIndex(r=>r.id===id);
+  const record={id,name:onb.ucName.trim()||'Untitled use case',domains:(onb.domains||[]).slice(),description:onb.desc||'',publishedAt:new Date().toISOString(),flowVersion:window.V21&&V21.on?'v0.21':'original',snapshot:{onb:hubClone(onb),tree:onbHmTreeStore?hubClone(onbHmTreeStore):null}};
+  record.snapshot.onb.heatmap={generated:true,approval:'approved'};
+  if(existing>=0) HUB.records[existing]=record; else HUB.records.unshift(record);
+  hubSave(); HUB.draftId=id;
+}
+function hubBack(label,handler){ return `<button class="nuc-back" onclick="${handler}">${HUB_BACK} ${label}</button>`; }
+function hubLanding(){
+  return `<div class="onb-hub-head"><div><div class="onb-hub-title">Onboard</div><div class="onb-hub-sub">Choose what you want to onboard.</div></div></div>
+  <div class="onb-hub-grid">
+    <button class="onb-hub-card" onclick="onbHubOpenDomains()"><span class="onb-hub-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><h2>Domain Onboarding</h2><p>Manage domains, tables, dimensions, hierarchies, validation and publishing.</p><span class="onb-hub-go">Open Admin flow →</span></button>
+    <button class="onb-hub-card" onclick="onbHubOpenUseCases()"><span class="onb-hub-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><h2>Use Case Onboarding</h2><p>Review published use cases or create a new use case and generate its heat map.</p><span class="onb-hub-go">Open published use cases →</span></button>
+  </div>`;
+}
+function hubUseCaseList(){
+  const cards=HUB.records.map(r=>`<div class="nuc-uc-card" role="button" tabindex="0" onclick="onbHubOpenCase('${r.id}')" onkeydown="if(event.key==='Enter')onbHubOpenCase('${r.id}')"><div class="nuc-uc-main">
+    <div class="nuc-uc-top"><span class="nuc-uc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></span><span class="onb-pub-status">● Published</span></div>
+    <div class="nuc-uc-name">${onbEsc(r.name)}</div><div class="nuc-uc-chips">${(r.domains||[]).map(d=>`<span class="nuc-uc-chip">${onbEsc(d)}</span>`).join('')}</div>
+    <div class="nuc-uc-meta">Heat map generated ${hubDate(r.publishedAt)} · ${r.flowVersion==='v0.21'?'v0.21':'Original'} flow</div><span class="nuc-uc-cta">View heat map ${HUB_BACK.replace('15 18 9 12 15 6','9 6 15 12 9 18')}</span>
+  </div></div>`).join('');
+  const empty=`<div class="nuc-empty"><div class="nuc-empty-h">No published use cases yet</div><div class="nuc-empty-p">Create a use case and generate its heat map to publish it here.</div><button class="onb-btn primary nuc-empty-cta" onclick="onbHubCreateUseCase()">Create A New Use Case</button></div>`;
+  return `${hubBack('Back to Onboard','onbHubHome()')}<div class="onb-hub-head"><div><div class="onb-hub-title">Published Use Cases</div><div class="onb-hub-sub">Open a use case to view the heat map generated by its onboarding flow.</div></div><button class="onb-btn primary" onclick="onbHubCreateUseCase()">＋ Create A New Use Case</button></div>
+  ${HUB.storageOk?'':`<div class="onb-warn onb-storage-warn"><span><b>Browser storage is unavailable.</b> New use cases will remain available only for this session.</span></div>`}
+  ${HUB.records.length?`<div class="nuc-list-grid">${cards}</div>`:empty}`;
+}
+function hubAdGroups(){
+  return `${hubBack('Back to Domains','onbHubOpenDomains()')}<section class="onb-access-groups" aria-labelledby="hubAdTitle"><div class="onb-access-head"><div><h2 class="onb-h" id="hubAdTitle">AD Group List</h2><p class="onb-access-desc">View and search the AD Groups you currently have access to.</p></div><button class="onb-btn primary" onclick="onbHubRaiseAdGroup()">Raise AD Group</button></div>
+  <div class="onb-ad-search"><span class="onb-ad-search-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><input id="onbAdSearch" class="onb-input" type="search" aria-label="Search AD Groups" placeholder="Search AD Groups..." value="${onbEsc(onb.accessQuery)}" oninput="onbAccessSearchInput(this)"><button id="onbAdClear" class="onb-ad-clear ${onb.accessQuery?'':'hidden'}" aria-label="Clear AD Group search" onclick="onbAccessClear()">&times;</button></div><div id="onbAccessResults">${onbAccessResults()}</div></section>`;
+}
+function hubRequest(){
+  return `${hubBack('Back to AD Groups','onbHubOpenAdGroups()')}${onbStepper()}${onbStep===1?onbStepAdGroup():onbStepServiceNow()}`;
+}
+function hubReadOnly(){
+  const r=HUB.records.find(x=>x.id===HUB.openId); if(!r){ HUB.view='usecases'; return hubUseCaseList(); }
+  let heat=onbHeatStep();
+  heat=heat.replace(/<div class="onb-appr[\s\S]*?<\/div>\s*(?=<div class="onb-ucsum">)/,`<div class="onb-readonly"><div><b>Published heat map</b><br>This is the final heat map generated during use-case onboarding.</div><span class="onb-pub-status">● Published</span></div>`);
+  return `${hubBack('Back to Published Use Cases','onbHubOpenUseCases()')}<div class="onb-hub-title" style="margin-bottom:16px">${onbEsc(r.name)}</div>${heat}`;
+}
+function hubCreateBody(){
+  let body=onb.phase==='access'?onbAccessSection():onb.phase==='hierform'?onbHfPage():onbFormStepper()+onbFormBody();
+  if(onb.heatmap&&onb.heatmap.generated&&!window.V21.on){
+    body=body.replace(/<div class="onb-appr[\s\S]*?<\/div>\s*(?=<div class="onb-ucsum">)/,`<div class="onb-readonly"><div><b>Published</b><br>The heat map has been generated and this use case is now available in Published Use Cases.</div><span class="onb-pub-status">● Published</span></div>`);
+  }
+  return body;
+}
+function hubRender(){
+  let inner='';
+  if(HUB.view==='landing') inner=hubLanding();
+  else if(HUB.view==='domains') inner=`${adm.view==='list'?hubBack('Back to Onboard','onbHubHome()'):''}${admRender()}`;
+  else if(HUB.view==='usecases') inner=hubUseCaseList();
+  else if(HUB.view==='create') inner=`${hubBack('Back to Published Use Cases','onbHubOpenUseCases()')}${hubCreateBody()}`;
+  else if(HUB.view==='adgroups') inner=hubAdGroups();
+  else if(HUB.view==='request') inner=hubRequest();
+  else if(HUB.view==='caseheat') inner=hubReadOnly();
+  document.getElementById('tab-onb').innerHTML=`<div class="onb-shell">${inner}</div>${onbGrainPopupHtml()}${onbHierModalHtml()}${onbAccessMailModal()}`;
+}
+
+window.renderONB=hubRender;
+window.activateMainTab=function(el,key){ if(key==='onb') HUB.view='landing'; return baseActivateMainTab(el,key); };
+window.onbHubHome=function(){ HUB.view='landing'; onb.phase='form'; hubRender(); window.scrollTo(0,0); };
+window.onbHubOpenDomains=function(){ HUB.view='domains'; onbRole='admin'; onb.phase='form'; admToList(); hubRender(); window.scrollTo(0,0); };
+window.onbHubOpenUseCases=function(){ HUB.view='usecases'; onbRole='user'; onb.phase='form'; HUB.openId=null; hubRender(); window.scrollTo(0,0); };
+window.onbHubCreateUseCase=function(){ hubResetDraft(); HUB.view='create'; onbRole='user'; hubRender(); window.scrollTo(0,0); };
+window.onbHubOpenAdGroups=function(){ HUB.view='adgroups'; onbRole='admin'; onb.phase='form'; onb.accessQuery=''; onb.accessPage=1; hubRender(); window.scrollTo(0,0); };
+window.onbHubRaiseAdGroup=function(){ HUB.view='request'; onbRole='admin'; onb.phase='prereq'; onbStep=1; onb.catalogErrors={}; hubRender(); window.scrollTo(0,0); };
+window.onbHubOpenCase=function(id){
+  const r=HUB.records.find(x=>x.id===id); if(!r)return;
+  HUB.openId=id; HUB.view='caseheat'; onbRole='user';
+  hubRestore(r.snapshot); hubRender(); window.scrollTo(0,0);
+};
+
+window.onbAdminAccessBlock=function(){ return ''; };
+window.admList=function(){
+  let h=baseAdmList();
+  h=h.replace('<div class="adm-wactions"><button class="onb-btn primary" onclick="admNew()">','<div class="adm-wactions"><button class="onb-btn" onclick="onbHubOpenAdGroups()">Raise Access Request</button><button class="onb-btn primary" onclick="admNew()">');
+  return h;
+};
+window.onbStepServiceNow=function(){ return baseServiceNow().replace(/Raise catalog request/g,'ServiceNow Request').replace(/Raise Catalog Request/g,'ServiceNow Request'); };
+window.onbPrev=function(){
+  if(HUB.view==='request'){
+    if(onbStep>1){onbStep--; hubRender(); window.scrollTo(0,0);} else onbHubOpenAdGroups();
+    return;
+  }
+  return basePrev();
+};
+window.onbNext=function(){
+  if(HUB.view==='request'){
+    if(onbStep<2){onbStep++; hubRender(); window.scrollTo(0,0); return;}
+    if(onbValidateCatalog()){ onb.phase='form'; HUB.view='adgroups'; hubRender(); window.scrollTo(0,0); f6Toast('Access request submitted (prototype).'); }
+    return;
+  }
+  return baseNext();
+};
+window.onbGenerateHeatmap=function(){
+  baseGenerateHeatmap();
+  if(HUB.view!=='create')return;
+  onb.heatmap.approval='approved'; hubUpsertPublished(); hubRender();
+};
+window.v21Publish=function(){
+  baseV21Publish();
+  if(HUB.view==='create') hubUpsertPublished();
+};
+
+hubLoad();
+})();
+</script>
+</body></html>

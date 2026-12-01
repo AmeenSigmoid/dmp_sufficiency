@@ -1457,6 +1457,11 @@ td.grand-cell .val-num { font-weight: 800; }
 .v21-table-search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #98A2B3; }
 .v21-table-option[hidden] { display: none; }
 .v21-selected-summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; }
+.v21-source-row { display:grid; grid-template-columns:minmax(220px,1fr) minmax(260px,1fr) 42px; gap:12px; align-items:end; margin-top:12px; }
+.v21-source-row .adm-ms-panel { position:absolute; z-index:45; left:0; right:0; }
+.v21-source-remove { width:36px; height:36px; border:1px solid #D9DDE3; border-radius:8px; background:#fff; color:#667085; font-size:20px; line-height:1; cursor:pointer; }
+.v21-source-remove:hover { color:#B4362F; border-color:#E7C0BC; }
+@media(max-width:760px){.v21-source-row{grid-template-columns:1fr}.v21-source-remove{justify-self:start}}
 .adm-run { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 22px 0 8px; }
 .adm-run .onb-btn { padding: 11px 34px; }
 .adm-tval { margin-top: 18px; border-top: 1px dashed #D0D5DD; padding-top: 18px; }
@@ -5783,9 +5788,13 @@ const ADM_WORKSPACE='dmp-prod-workspace';
 let admSeq=0;
 function admId(){ return 'a'+Date.now().toString(36)+(++admSeq); }
 function admClone(o){ return JSON.parse(JSON.stringify(o)); }
-function admBlank(name){ return {tables:[], info:{name:name||'', specMode:'text', specText:'', specFile:null, workspace:ADM_WORKSPACE, adGroups:[{name:'', purpose:''}], gitUrl:'', gitAd:'', catalogs:[]}, dims:[], verts:[], weights:[], kpis:[], metadata:[], validation:null, reviewed:{}, enrich:[], publish:null}; }
+function admBlank(name){ return {tables:[], info:{name:name||'', specMode:'text', specText:'', specFile:null, specFiles:[], workspace:ADM_WORKSPACE, adGroups:[{name:'', purpose:''}], gitUrl:'', gitAd:'', gitRepos:[{url:'',ad:''}], catalogs:[]}, dims:[], verts:[], weights:[], kpis:[], metadata:[], validation:null, reviewed:{}, enrich:[], publish:null}; }
 /* older saved records may predate some fields */
-function admNorm(d){ const b=admBlank(''); Object.keys(b).forEach(k=>{ if(d[k]===undefined) d[k]=b[k]; }); if(!d.info.workspace)d.info.workspace=ADM_WORKSPACE; d.dims.forEach(x=>{ if(!Array.isArray(x.maps)) x.maps=[]; }); d.weights.forEach(w=>{ if(w.col===undefined) w.col=''; w.joins.forEach(j=>{ if(j.dim===undefined) j.dim=''; if(j.weightCol===undefined) j.weightCol=''; }); }); return d; }
+function admNorm(d){ const b=admBlank(''); Object.keys(b).forEach(k=>{ if(d[k]===undefined) d[k]=b[k]; }); const i=d.info;
+  if(!i.workspace)i.workspace=ADM_WORKSPACE;
+  if(!Array.isArray(i.specFiles)) i.specFiles=i.specFile?[i.specFile]:[]; i.specFiles=i.specFiles.slice(0,10);
+  if(!Array.isArray(i.gitRepos)) i.gitRepos=[{url:i.gitUrl||'',ad:i.gitAd||''}]; if(!i.gitRepos.length)i.gitRepos=[{url:'',ad:''}];
+  d.dims.forEach(x=>{ if(!Array.isArray(x.maps)) x.maps=[]; }); d.weights.forEach(w=>{ if(w.col===undefined) w.col=''; w.joins.forEach(j=>{ if(j.dim===undefined) j.dim=''; if(j.weightCol===undefined) j.weightCol=''; }); }); return d; }
 function admColor(name){ const known={'Supply Chain & Operations':'Operations'}; if(NUC_DOMAIN_COLORS[name]||known[name]) return nucDomColor(known[name]||name); const pal=['#001DCA','#C81E5A','#E5793A','#1E8E3E','#7B3FBF','#0E8FA8','#475569']; let h=0; for(const c of name) h=(h*31+c.charCodeAt(0))>>>0; return pal[h%pal.length]; }
 /* Seed: published sample domains. Commercial uses the sample supplied for the UI; the others follow the same shape
    (Supply Chain & Operations reuses this app's existing OTIF-D configuration). All values — including the
@@ -5810,7 +5819,7 @@ const ADM_SAMPLE_TABLES={
 };
 function admTableCols(){ return Object.assign({}, ONB_TABLE_COLUMNS, ONB_DIM_COLUMNS, ADM_SAMPLE_TABLES); }
 function admSample(o){ const d=admBlank(o.name), i=d.info;
-  Object.assign(i,{specMode:'file', specText:o.desc, specFile:{name:o.brd, size:0, sample:true}, adGroups:[{name:o.ad, purpose:''}], gitUrl:o.git, catalogs:o.cats});
+  Object.assign(i,{specMode:'file', specText:o.desc, specFile:{name:o.brd, size:0, sample:true}, specFiles:[{name:o.brd, size:0, sample:true}], adGroups:[{name:o.ad, purpose:''}], gitUrl:o.git, gitRepos:[{url:o.git,ad:''}], catalogs:o.cats});
   d.dims=o.dims.map(([name,def,diff,maps])=>({id:admId(), name, def, diff, maps:(maps||[]).map(([table,col])=>({table, col}))}));
   d.verts=o.verts.map(([name,def,diff,hs])=>({id:admId(), name, def, diff, hiers:hs.map(([hn,levels,lowest])=>({name:hn, levels, lowest:lowest||levels[levels.length-1]}))}));
   d.weights=o.weights.map(w=>({id:admId(), table:w.table, col:w.col, colDef:w.def, joins:w.joins.map(([dim,hierTable,hierCol,weightCol])=>({id:admId(), dim, hierTable, hierCol, weightCol}))}));
@@ -5952,10 +5961,14 @@ function admGuide(rules){ return `<div class="adm-guide">${rules.map(([k,t])=>`<
 
 /* ── Step 1 · Domain information ── */
 function admSpecMode(v){ adm.draft.info.specMode=v; adm.dirty=true; delete adm.err['info.spec']; delete adm.err['info.specText']; renderONB(); }
-function admSpecPick(el){ const f=el.files&&el.files[0]; if(!f) return; adm.draft.info.specFile={name:f.name, size:f.size}; adm.dirty=true; delete adm.err['info.spec']; renderONB(); }
-function admSpecClear(){ adm.draft.info.specFile=null; adm.dirty=true; renderONB(); }
+function admSpecPick(el){ const i=adm.draft.info, picked=[...(el.files||[])]; if(!picked.length)return; const room=Math.max(0,10-i.specFiles.length), names=new Set(i.specFiles.map(f=>f.name.toLowerCase()));
+  const add=picked.filter(f=>!names.has(f.name.toLowerCase())).slice(0,room).map(f=>({name:f.name,size:f.size,type:f.type||''})); i.specFiles.push(...add); i.specFile=i.specFiles[0]||null; adm.dirty=true; delete adm.err['info.spec'];
+  if(picked.length>add.length) f6Toast(i.specFiles.length>=10?'A maximum of 10 BRD files can be uploaded.':'Duplicate BRD files were skipped.'); renderONB(); }
+function admSpecClear(k){ const i=adm.draft.info; if(k==null)i.specFiles=[]; else i.specFiles.splice(k,1); i.specFile=i.specFiles[0]||null; adm.dirty=true; renderONB(); }
 function admAdAdd(){ adm.draft.info.adGroups.push({name:'', purpose:''}); adm.dirty=true; renderONB(); }
 function admAdDel(k){ const a=adm.draft.info.adGroups; a.splice(k,1); if(!a.length) a.push({name:'', purpose:''}); adm.dirty=true; adm.err={}; renderONB(); }
+function admGitAdd(){ if(!Array.isArray(adm.draft.info.gitRepos))adm.draft.info.gitRepos=[]; adm.draft.info.gitRepos.push({url:'',ad:''}); adm.dirty=true; renderONB(); }
+function admGitDel(k){ const a=adm.draft.info.gitRepos; a.splice(k,1); if(!a.length)a.push({url:'',ad:''}); adm.dirty=true; renderONB(); }
 let admCatalogOpen=false;
 function admCatalogOptions(){
   const known=[...new Set(Object.keys(admTableCols()).concat(ONB_API_TABLES.fact,ONB_API_TABLES.dim,ONB_API_TABLES.weights).map(t=>t.split('.')[0]))].sort();
@@ -5980,9 +5993,9 @@ function admStep1(){ const i=adm.draft.info, specErr=adm.err['info.spec'];
     <div class="onb-seg adm-seg"><button class="onb-seg-opt ${i.specMode==='text'?'on':''}" onclick="admSpecMode('text')"><span class="onb-radio"></span>Describe the domain</button><button class="onb-seg-opt ${i.specMode==='file'?'on':''}" onclick="admSpecMode('file')"><span class="onb-radio"></span>Upload BRD</button></div>
     ${admGuide([['req','A domain description or a BRD document'],['rec','Description of at least 50 characters']])}
     ${i.specMode==='text'?admField('info.specText','Domain description',{area:1, ph:'What the domain covers, its main business processes, data sources and consumers…'})
-      :`<div class="adm-f">${i.specFile?`<div class="adm-file"><span class="mono">${onbEsc(i.specFile.name)}</span><span class="adm-help" style="margin:0">${Math.max(1,Math.round(i.specFile.size/1024))} KB</span><button class="onb-editbtn" onclick="admSpecClear()">Remove</button></div>`
-        :`<label class="onb-btn adm-upload ${specErr?'adm-bad':''}" tabindex="0">Choose BRD file<input type="file" accept=".pdf,.doc,.docx,.txt,.md" onchange="admSpecPick(this)" hidden></label>`}${specErr?`<div class="adm-err">${onbEsc(specErr)}</div>`:''}
-        <div class="adm-help">PDF, Word, text or Markdown. Only the file name is kept with this draft — the document upload service is not connected yet.</div></div>`}
+      :`<div class="adm-f">${i.specFiles.map((f,k)=>`<div class="adm-file"><span class="mono">${onbEsc(f.name)}</span><span class="adm-help" style="margin:0">${Math.max(1,Math.round(f.size/1024))} KB</span><button class="onb-editbtn" onclick="admSpecClear(${k})">Remove</button></div>`).join('')}
+        ${i.specFiles.length<10?`<label class="onb-btn adm-upload ${specErr?'adm-bad':''}" tabindex="0">${i.specFiles.length?'Add BRD files':'Choose BRD files'}<input type="file" multiple accept=".pdf,.doc,.docx,.txt,.md" onchange="admSpecPick(this)" hidden></label>`:''}${specErr?`<div class="adm-err">${onbEsc(specErr)}</div>`:''}
+        <div class="adm-help">${i.specFiles.length} of 10 files selected. PDF, Word, text or Markdown. Only file names are kept with this draft — the document upload service is not connected yet.</div></div>`}
   </div>
   <div class="onb-sec">
     <div class="onb-sec-h">Databricks AD groups<span class="adm-req">*</span></div>
@@ -5993,10 +6006,8 @@ function admStep1(){ const i=adm.draft.info, specErr=adm.err['info.spec'];
   </div>
   <div class="onb-sec">
     <div class="onb-sec-h">GitHub</div>
-    <div class="onb-jgrid">
-      ${admField('info.gitUrl','Repository link',{req:1, ph:'https://github.com/<owner>/<repo>', guide:[['req','Format https://github.com/&lt;owner&gt;/&lt;repo&gt;']]})}
-      ${admField('info.gitAd','Repository AD group details',{opt:1, ph:'e.g. GH-DMP-SupplyChain-Maintainers'})}
-    </div>
+    ${i.gitRepos.map((g,k)=>`<div class="adm-row3"><div>${admField(`info.gitRepos.${k}.url`,'Repository link',{req:1, ph:'https://github.com/<owner>/<repo>', guide:[['req','Format https://github.com/&lt;owner&gt;/&lt;repo&gt;']]})}</div><div>${admField(`info.gitRepos.${k}.ad`,'Repository AD group details',{opt:1, ph:'e.g. GH-DMP-SupplyChain-Maintainers'})}</div><button class="onb-tsrow-del adm-del" title="Remove GitHub repository" onclick="admGitDel(${k})">${ONB_TRASH}</button></div>`).join('')}
+    <button class="onb-btn onb-addrow adm-add" onclick="admGitAdd()">＋ Add more</button>
   </div>
   <div class="onb-sec">
     <div class="onb-sec-h">Databricks catalogues<span class="adm-req">*</span></div>
@@ -6076,29 +6087,35 @@ function admStep3(){ const d=adm.draft;
   ${admGrouped(d.verts,(v,k)=>admEntry('verts',k,'Vertical','admVertDel',admHierList(v,k,true)),'verticals')}`; }
 
 /* ── Step 4 · Weight table (repeatable tables + joins) ── */
-function admWAdd(){ adm.draft.weights.unshift({id:admId(), table:'', col:'', colDef:'', joins:[{id:admId(), dim:'', hierTable:'', hierCol:'', weightCol:''}], _new:true}); adm.dirty=true; renderONB(); }
+function admWAdd(){ adm.draft.weights.unshift({id:admId(), table:'', col:'', colDef:'', joins:[], _new:true}); adm.dirty=true; renderONB(); }
 function admWDel(k){ adm.draft.weights.splice(k,1); adm.dirty=true; renderONB(); }
 function admWToggle(k){ adm.draft.weights[k]._collapsed=!adm.draft.weights[k]._collapsed; renderONB(); }
 function admJAdd(k){ adm.draft.weights[k].joins.push({id:admId(), dim:'', hierTable:'', hierCol:'', weightCol:''}); adm.dirty=true; renderONB(); }
 function admJDel(k,ji){ adm.draft.weights[k].joins.splice(ji,1); adm.dirty=true; renderONB(); }
 function admKnownTables(){ return [...new Set([].concat(ONB_API_TABLES.fact,ONB_API_TABLES.dim,ONB_API_TABLES.weights))]; }
+function admWeightTables(w){ const selected=(window.V21&&V21.t&&V21.t.selected||[]).filter(t=>V21.t.roles[t]==='nts'); return [...new Set(selected.concat(ONB_API_TABLES.weights,w.table||[]))]; }
+function admWeightColumns(w){ const known=(admTableCols()[w.table]||[]).slice(), short=onbShortTable(w.table||'');
+  const fallback={kde_weights:['KDE_NAME','KDE_WT','KPI_WT'],kpi_weights:['KPI_NAME','KPI_WT'],dimension_weights:['market_code','brand_code','dimension_weight']}[short]||[]; fallback.forEach(c=>{if(!known.includes(c))known.push(c);});
+  if(!known.length) (adm.draft.dims||[]).map(x=>x.name.trim()).filter(Boolean).forEach(n=>known.push(n.toLowerCase().replace(/[^a-z0-9]+/g,'_')+'_id')); [w.col].concat((w.joins||[]).map(j=>j.weightCol)).filter(Boolean).forEach(c=>{if(!known.includes(c))known.push(c);}); return known; }
+function admWeightTableSet(k,v){ const w=adm.draft.weights[k]; w.table=v; w.col=''; w.joins.forEach(j=>j.weightCol=''); adm.dirty=true; renderONB(); }
+function admWeightColSet(k,v){ adm.draft.weights[k].col=v; adm.dirty=true; admSavePaint(); }
+function admWeightDimColSet(k,ji,v){ adm.draft.weights[k].joins[ji].weightCol=v; adm.dirty=true; admSavePaint(); }
+function admWeightDims(w,d){ const names=d.dims.map(x=>x.name.trim()).filter(Boolean), old=w.joins||[]; w.joins=names.map(name=>old.find(j=>j.dim===name)||{id:admId(),dim:name,hierTable:'',hierCol:'',weightCol:''}); return w.joins; }
 function admStep4(){ const d=adm.draft;
-  return `<div class="onb-dshead"><h2 class="onb-h" style="margin:0">Weight table information</h2><div class="onb-dssub">The weight table(s) used to score sufficiency, and how hierarchy tables join to the dimension columns in each weight table.</div></div>
-  <datalist id="admTables">${admKnownTables().map(t=>`<option value="${t}">`).join('')}</datalist>
+  return `<div class="onb-dshead"><h2 class="onb-h" style="margin:0">Weight / NTS table information</h2><div class="onb-dssub">Select the table and weight column used to score sufficiency, then map every dimension created in Step 3 to its column in that table.</div></div>
   ${admAddNew('weight table','admWAdd')}
   ${admGrouped(d.weights,(w,k)=>`<div class="onb-jcard adm-entry ${w._new?'adm-new':''}">
     <div class="onb-jhead"><div class="onb-jtitle"><span class="onb-jdim ${w.table.trim()?'mono':''}">${onbEsc(w.table.trim()||'New weight table')}</span>${w._new?'<span class="onb-jtag">New</span>':''}</div><span class="adm-card-actions"><button class="adm-collapse" title="${w._collapsed?'Expand':'Collapse'} weight table" aria-expanded="${!w._collapsed}" onclick="admWToggle(${k})"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></button><button class="onb-tsrow-del" title="Remove weight table" onclick="admWDel(${k})">${ONB_TRASH}</button></span></div>
     ${w._collapsed?'<div class="adm-collapsed">Collapsed · expand to view or edit this weight table.</div>':`
-    ${admGuide([['req','Table name, weight column and at least one join mapping']])}
+    ${admGuide([['req','Table name, weight column and a column mapping for every dimension']])}
     <div class="onb-jgrid">
-      ${admField(`weights.${k}.table`,'Full table name',{req:1, list:'admTables', ph:'catalog.schema.table', guide:[['req','catalog.schema.table or catalog.table']]})}
-      ${admField(`weights.${k}.col`,'Weight column',{req:1, ph:'e.g. sales_weight', guide:[['req','Weight column name']]})}
+      <div class="adm-f"><label class="onb-flabel">Full table name<span class="adm-req">*</span></label>${onbSel(admWeightTables(w),w.table,`admWeightTableSet(${k},this.value)`,'Select weight / NTS table')}${admGuide([['req','Select a Weight / NTS table from Tables']])}</div>
+      <div class="adm-f"><label class="onb-flabel">Weight column<span class="adm-req">*</span></label>${w.table?onbSel(admWeightColumns(w),w.col,`admWeightColSet(${k},this.value)`,'Select weight column'):'<span class="onb-select-wrap"><select class="onb-select sm" disabled><option>Select a table first</option></select></span>'}${admGuide([['req','Weight column name']])}</div>
       ${admField(`weights.${k}.colDef`,'Weight definition',{req:1, area:1, wide:1, ph:'e.g. The proportion of total sales represented by a given market, customer, product and time combination (0–1)…', guide:[['rec','Describe how the weight is calculated and its range']]})}
     </div>
-    <label class="onb-flabel" style="margin-top:14px">Dimensions · hierarchy table → weight table</label>
-    ${admGuide([['req','Dimension, hierarchy table and column for each mapping']])}
-    ${w.joins.map((j,ji)=>`<div class="adm-join" style="grid-template-columns:1fr 1.5fr 1fr 42px"><div class="adm-f"><label class="onb-flabel">Dimension<span class="adm-opt">optional</span></label>${onbSel(d.dims.map(x=>x.name).filter(Boolean).concat(j.dim&&!d.dims.some(x=>x.name===j.dim)?[j.dim]:[]),j.dim,`admSet('weights.${k}.joins.${ji}.dim',this.value,this)`,'Select dimension')}</div>${admField(`weights.${k}.joins.${ji}.hierTable`,'Hierarchy table',{list:'admTables', ph:'catalog.schema.table'})}${admField(`weights.${k}.joins.${ji}.weightCol`,'Column',{ph:'e.g. product_id'})}<button class="onb-tsrow-del adm-del" title="Remove dimension" onclick="admJDel(${k},${ji})">${ONB_TRASH}</button></div>`).join('')}
-    <button class="onb-btn onb-addrow adm-add" onclick="admJAdd(${k})">＋ Add dimension</button>
+    <label class="onb-flabel" style="margin-top:14px">Dimension columns in the weight table</label>
+    ${admGuide([['req','A column for every dimension created in Dimensions']])}
+    ${d.dims.some(x=>x.name.trim())?admWeightDims(w,d).map((j,ji)=>`<div class="adm-maprow" style="grid-template-columns:1fr 1.5fr"><div class="adm-f"><label class="onb-flabel">Dimension</label><div class="adm-static">${onbEsc(j.dim)}</div></div><div class="adm-f"><label class="onb-flabel">Column</label>${w.table?onbSel(admWeightColumns(w),j.weightCol,`admWeightDimColSet(${k},${ji},this.value)`,'Select column'):'<span class="onb-select-wrap"><select class="onb-select sm" disabled><option>Select a table first</option></select></span>'}</div></div>`).join(''):'<div class="onb-proc-empty">Create dimensions in Step 3 to map their weight-table columns here.</div>'}
     `}
   </div>`,'weight tables')}`; }
 
@@ -6115,9 +6132,9 @@ function admValidate(d){ const cats=[], decl=new Set(d.info.catalogs.map(c=>c.to
     hi.push(it(`hier:${v.id}:${k}`, `${v.name||'Vertical '+(vi+1)} · ${h.name}`, [h.levels.length<2&&'Fewer than 2 levels', new Set(lv).size!==lv.length&&'Duplicate level names', !h.levels.includes(h.lowest)&&'Lowest usable grain is not one of its levels'].filter(Boolean), 3, {t:'hier',vi,hi:k}, `${h.levels.length} levels · lowest usable grain ${h.lowest}`)); }));
   cats.push({key:'hiers', label:'Hierarchies', items:hi.length?hi:[it('hiers:none','Hierarchies',['No hierarchies defined on any vertical'],3,null)]});
   const wm=[], jn=[]; d.weights.forEach((w,i)=>{
-    wm.push(it('w:'+w.id, w.table||`Weight table ${i+1}`, [!ADM_RX.table.test(w.table.trim())&&'Table name is not catalog.schema.table or catalog.table', ADM_RX.table.test(w.table.trim())&&!decl.has(cat(w.table.trim()))&&`Catalogue “${w.table.trim().split('.')[0]}” is not declared in Domain information`, !(w.col||'').trim()&&'Weight column is missing', !w.colDef.trim()&&'Weight definition is missing', !w.joins.length&&'No joins defined'].filter(Boolean), 4, {t:'w',i}, 'Table, definition and joins provided'));
-    w.joins.forEach((j,ji)=>jn.push(it('j:'+j.id, `${j.dim?j.dim+' · ':''}${j.hierTable||'?'} → ${onbShortTable(w.table||'weight table')}`, [!ADM_RX.table.test(j.hierTable.trim())&&'Hierarchy table is not catalog.schema.table or catalog.table', ADM_RX.table.test(j.hierTable.trim())&&!decl.has(cat(j.hierTable.trim()))&&`Catalogue “${j.hierTable.trim().split('.')[0]}” is not declared in Domain information`, !(j.weightCol||'').trim()&&'Column is missing'].filter(Boolean), 4, {t:'j',i,ji}, 'Dimension, hierarchy table and column provided'))); });
-  cats.push({key:'joins', label:'Joins', items:jn.length?jn:[it('joins:none','Joins',['No joins defined'],4,null)]});
+    wm.push(it('w:'+w.id, w.table||`Weight table ${i+1}`, [!ADM_RX.table.test(w.table.trim())&&'Table name is not catalog.schema.table or catalog.table', ADM_RX.table.test(w.table.trim())&&!decl.has(cat(w.table.trim()))&&`Catalogue “${w.table.trim().split('.')[0]}” is not declared in Domain information`, !(w.col||'').trim()&&'Weight column is missing', !w.colDef.trim()&&'Weight definition is missing', !w.joins.length&&'No dimension columns mapped'].filter(Boolean), 4, {t:'w',i}, 'Table, definition and dimension columns provided'));
+    w.joins.forEach((j,ji)=>jn.push(it('j:'+j.id, `${j.dim||'Dimension'} → ${onbShortTable(w.table||'weight table')}.${j.weightCol||'?'}`, [!(j.weightCol||'').trim()&&'Column is missing'].filter(Boolean), 4, {t:'j',i,ji}, 'Dimension column provided'))); });
+  cats.push({key:'joins', label:'Dimension columns', items:jn.length?jn:[it('joins:none','Dimension columns',['No dimension columns mapped'],4,null)]});
   cats.push({key:'weights', label:'Weight table mappings', items:wm.length?wm:[it('weights:none','Weight table mappings',['No weight tables defined'],4,null)]});
   const none=(id,label,what)=>({id, label, check:'none', msg:`Not validated — no ${what} have been captured for this domain.`, step:null, ref:null, conf:null});
   const defs=(arr,pre,what,t)=>arr.length?arr.map((x,i)=>it(`${pre}:${x.id}`, x.name||`${what} ${i+1}`, [!x.name.trim()&&'Name is missing', x.def.trim().length<10&&'Definition missing or under 10 characters'].filter(Boolean), null, {t,i}, 'Name and definition provided')):null;
@@ -6173,10 +6190,10 @@ function admSummary(d,mode){ const view=mode==='view', i=d.info;
   const sec=(n,title,body)=>`<div class="onb-sec adm-sum"><div class="adm-sum-h"><span class="onb-sec-h" style="margin:0">${title}</span>${view||!n?'':`<button class="onb-editbtn" onclick="admGo(${n})">Edit</button>`}</div>${body}</div>`;
   const kv=(k,v)=>`<div class="adm-kv"><span>${k}</span><div>${v||'<span class="adm-help" style="margin:0">Not provided</span>'}</div></div>`;
   const v=d.validation, c=admCounts(v);
-  return sec(1,'Domain information', kv('Domain name',onbEsc(i.name))+kv('Description', onbEsc(i.specText))+kv('Specification document (BRD)', i.specFile?`<span class="mono">${onbEsc(i.specFile.name)}</span>${i.specFile.sample?' <span class="adm-ph">sample filename</span>':''}`:'')+kv('Databricks workspace',onbEsc(i.workspace||ADM_WORKSPACE))+kv('Databricks AD groups', i.adGroups.filter(g=>g.name.trim()).map(g=>`<span class="mono">${onbEsc(g.name)}</span>`).join('<br>'))+kv('GitHub', i.gitUrl?`<span class="mono">${onbEsc(i.gitUrl)}</span>${i.gitAd?` · AD group <span class="mono">${onbEsc(i.gitAd)}</span>`:''}`:'')+kv('Catalogues', i.catalogs.length?`<div class="nuc-chips">${i.catalogs.map(x=>`<span class="onb-hf-chip mono">${onbEsc(x)}</span>`).join('')}</div>`:''))
+  return sec(1,'Domain information', kv('Domain name',onbEsc(i.name))+kv('Description', onbEsc(i.specText))+kv('Specification documents (BRD)', (i.specFiles||[]).map(f=>`<span class="mono">${onbEsc(f.name)}</span>${f.sample?' <span class="adm-ph">sample filename</span>':''}`).join('<br>'))+kv('Databricks workspace',onbEsc(i.workspace||ADM_WORKSPACE))+kv('Databricks AD groups', i.adGroups.filter(g=>g.name.trim()).map(g=>`<span class="mono">${onbEsc(g.name)}</span>`).join('<br>'))+kv('GitHub', (i.gitRepos||[]).filter(g=>g.url.trim()).map(g=>`<span class="mono">${onbEsc(g.url)}</span>${g.ad?` · AD group <span class="mono">${onbEsc(g.ad)}</span>`:''}`).join('<br>'))+kv('Catalogues', i.catalogs.length?`<div class="nuc-chips">${i.catalogs.map(x=>`<span class="onb-hf-chip mono">${onbEsc(x)}</span>`).join('')}</div>`:''))
    +sec(2,`Dimensions · ${d.dims.length}`, d.dims.length?d.dims.map(x=>`<div class="adm-item"><b>${onbEsc(x.name||'(unnamed)')}</b><div class="${x.def?'':'adm-help'}">${x.def?onbEsc(x.def):'No definition yet'}</div>${x.diff?`<div class="adm-help">Differs: ${onbEsc(x.diff)}</div>`:''}${(x.maps||[]).filter(mp=>mp.table).length?`<div class="adm-help">Mapped to: ${(x.maps||[]).filter(mp=>mp.table).map(mp=>`<span class="mono">${onbEsc(mp.table)}.${onbEsc(mp.col||'?')}</span>`).join(', ')}</div>`:''}</div>`).join(''):'<div class="adm-help">No dimensions yet.</div>')
    +sec(3,`Verticals / hierarchies · ${d.verts.length}`, d.verts.length?d.verts.map((x,vi)=>`<div class="adm-item"><b>${onbEsc(x.name||'(unnamed)')}</b><div class="${x.def?'':'adm-help'}">${x.def?onbEsc(x.def):'No definition yet'}</div>${x.diff?`<div class="adm-help">Differs: ${onbEsc(x.diff)}</div>`:''}${admHierList(x,vi,view?'add':true)}</div>`).join(''):'<div class="adm-help">No verticals yet.</div>')
-   +sec(4,`Weight tables · ${d.weights.length}`, d.weights.length?d.weights.map(w=>`<div class="adm-item"><b class="mono">${onbEsc(w.table||'(no table)')}</b>${w.col?` · weight column <span class="mono">${onbEsc(w.col)}</span>`:''}<div>${onbEsc(w.colDef)||'<span class="adm-help">No weight definition</span>'}</div>${w.joins.length?`<table class="adm-vtab adm-jtab"><thead><tr><th>Dimension</th><th>Hierarchy table</th><th>Column</th></tr></thead><tbody>${w.joins.map(j=>`<tr><td>${onbEsc(j.dim||'—')}</td><td class="mono">${onbEsc(j.hierTable)}</td><td class="mono">${onbEsc(j.weightCol||'—')}</td></tr>`).join('')}</tbody></table>`:''}</div>`).join(''):'<div class="adm-help">No weight tables yet.</div>')
+   +sec(4,`Weight tables · ${d.weights.length}`, d.weights.length?d.weights.map(w=>`<div class="adm-item"><b class="mono">${onbEsc(w.table||'(no table)')}</b>${w.col?` · weight column <span class="mono">${onbEsc(w.col)}</span>`:''}<div>${onbEsc(w.colDef)||'<span class="adm-help">No weight definition</span>'}</div>${w.joins.length?`<table class="adm-vtab adm-jtab"><thead><tr><th>Dimension</th><th>Column</th></tr></thead><tbody>${w.joins.map(j=>`<tr><td>${onbEsc(j.dim||'—')}</td><td class="mono">${onbEsc(j.weightCol||'—')}</td></tr>`).join('')}</tbody></table>`:''}</div>`).join(''):'<div class="adm-help">No weight tables yet.</div>')
    +(view&&d.tables.some(r=>r.sel.length)?sec(0,`Tables · ${d.tables.reduce((n,r)=>n+r.sel.length,0)}`, d.tables.filter(r=>r.sel.length).map(r=>`<div class="adm-item"><b class="mono">${onbEsc(r.cat)}.${onbEsc(r.schema)}</b><div class="nuc-chips" style="margin-top:6px">${r.sel.map(t=>`<span class="onb-hf-chip mono">${onbEsc(onbShortTable(t))}</span>`).join('')}</div></div>`).join('')):'')
    +sec(5,'Validation', v?`<div class="adm-counts">${['failed','low','pending','passed','success'].filter(k=>c[k]).map(k=>`${admStateChip(k)}<b>${c[k]}</b>`).join('')}</div><div class="adm-help">Last run ${admWhen(v.ranAt)}${admValFresh(d)?'':' · out of date'}${v.sample?' · sample confidence scores':''}</div>`:'<div class="adm-help">Not run yet.</div>'); }
 function admStep7(){ const d=adm.draft;
@@ -6381,7 +6398,7 @@ renderFlow6();
 (function(){
 const E = s => onbEsc(s==null?'':String(s));
 const O = {
-  admWizard: window.admWizard, admStepper: window.admStepper, admDetail: window.admDetail, admEdit: window.admEdit,
+  admWizard: window.admWizard, admStepper: window.admStepper, admDetail: window.admDetail, admEdit: window.admEdit, admNew: window.admNew,
   admTablesOpen: window.admTablesOpen, admSummary: window.admSummary, admValidateGo: window.admValidateGo,
   onbFormBody: window.onbFormBody, onbFormStepper: window.onbFormStepper, onbHeatStep: window.onbHeatStep,
   onbNext: window.onbNext, nucList: window.nucList
@@ -6398,7 +6415,7 @@ const USER_V21 = [['v21facts','Facts','changed'],['v21kpis','KPIs & time','chang
 
 const V = window.V21 = {
   on: true,
-  t: { removed:false, accepted:false, reason:'', selected:[], pickerOpen:false, query:'', roles:{
+  t: { removed:false, accepted:false, reason:'', selected:[], pickerOpen:false, query:'', fetched:false, sources:[{catalog:'',schemas:[],open:false}], roles:{
       'uc_dc_prd.delv.otif_d_cnsmr_attr_detl_fm_detl':'fact', 'uc_dc_prd.delv.otif_fact_shipment':'fact', 'uc_dc_prd.delv.otif_fact_order_line':'fact',
       'uc_dc_prd.delv.otif_d_cnsmr_attr_detl':'dim',
       'uc_dmp_data_sufficiency_01_dev.dev.soldto_customer_master':'dim', 'uc_dmp_data_sufficiency_01_dev.dev.gmc_prod_master':'dim',
@@ -6431,7 +6448,9 @@ function applyMode(){
 }
 
 /* ═════════ ADMIN · DOMAIN ONBOARDING ═════════ */
-window.admEdit = function(step, mut){ return O.admEdit(V.on ? (ADM_MAP[step]||step) : step, mut); };
+function v21ResetTableSetup(){ Object.assign(V.t,{removed:false,accepted:false,reason:'',selected:[],pickerOpen:false,query:'',fetched:false,sources:[{catalog:'',schemas:[],open:false}]}); }
+window.admEdit = function(step, mut){ if(adm.view!=='edit')v21ResetTableSetup(); return O.admEdit(V.on ? (ADM_MAP[step]||step) : step, mut); };
+window.admNew = function(){ v21ResetTableSetup(); return O.admNew(); };
 window.admTablesOpen = function(){ if(!V.on) return O.admTablesOpen(); return O.admEdit(2); };
 window.admValidateGo = function(){ if(!V.on) return O.admValidateGo(); admSoftCommit(); adm.step=7; adm.max=Math.max(adm.max,7); renderONB(); window.scrollTo(0,0); };
 window.admSummary = function(d, mode){ const h=O.admSummary(d, mode); return V.on ? h.replace(/admGo\((\d)\)/g, (m,n)=>`admGo(${ADM_MAP[n]||n})`) : h; };
@@ -6479,9 +6498,19 @@ window.v21TAccept = () => { const el=document.getElementById('v21Reason'); V.t.r
 window.v21TPicker = () => { V.t.pickerOpen=!V.t.pickerOpen; renderONB(); };
 window.v21TSelect = (t,on) => { const a=V.t.selected||(V.t.selected=[]), i=a.indexOf(t); if(on&&i<0)a.push(t); if(!on&&i>=0)a.splice(i,1); if(on&&t==='uc_dc_prd.delv.otif_fact_order_line')V.t.removed=false; renderONB(); };
 window.v21TSearch = el => { const q=el.value.trim().toLowerCase(); V.t.query=el.value; const host=el.closest('.adm-ms-panel'); if(host) host.querySelectorAll('.v21-table-option').forEach(x=>x.hidden=!x.dataset.search.includes(q)); };
+function v21CatalogOptions(k){ const declared=(adm.draft&&adm.draft.info.catalogs)||[], known=T_LIST.map(r=>r[0].split('.')[0]), used=new Set(v21SourceRows().map((r,i)=>i===k?'':r.catalog).filter(Boolean)); return [...new Set(declared.concat(known))].filter(c=>!used.has(c)).sort(); }
+function v21SchemaOptions(catalog){ const out=[]; T_LIST.forEach(r=>{ const p=r[0].split('.'); if(p[0]===catalog&&p.length>2&&!out.includes(p[1]))out.push(p[1]); }); return out.length?out:['default']; }
+function v21SourceRows(){ if(!Array.isArray(V.t.sources)||!V.t.sources.length)V.t.sources=[{catalog:'',schemas:[],open:false}]; return V.t.sources; }
+window.v21SourceCatalog=(k,v)=>{ const r=v21SourceRows()[k]; r.catalog=v; r.schemas=[]; r.open=false; V.t.fetched=false; V.t.selected=[]; renderONB(); };
+window.v21SourceToggle=k=>{ const rows=v21SourceRows(); rows.forEach((r,i)=>{if(i!==k)r.open=false;}); rows[k].open=!rows[k].open; renderONB(); };
+window.v21SourceSchema=(k,v,on)=>{ const r=v21SourceRows()[k], i=r.schemas.indexOf(v); if(on&&i<0)r.schemas.push(v); if(!on&&i>=0)r.schemas.splice(i,1); V.t.fetched=false; V.t.selected=[]; renderONB(); };
+window.v21SourceAdd=()=>{ v21SourceRows().push({catalog:'',schemas:[],open:false}); V.t.fetched=false; renderONB(); };
+window.v21SourceDel=k=>{ const rows=v21SourceRows(); rows.splice(k,1); if(!rows.length)rows.push({catalog:'',schemas:[],open:false}); V.t.fetched=false; V.t.selected=[]; renderONB(); };
+function v21AvailableTables(){ const pairs=v21SourceRows().flatMap(r=>r.schemas.map(s=>r.catalog+'|'+s)); return T_LIST.filter(r=>{ const p=r[0].split('.'), schema=p.length>2?p[1]:'default'; return pairs.includes(p[0]+'|'+schema); }); }
+window.v21TFetch=()=>{ const valid=v21SourceRows().some(r=>r.catalog&&r.schemas.length); if(!valid){f6Toast('Select a catalogue and at least one schema first.');return;} V.t.fetched=true; const allowed=new Set(v21AvailableTables().map(r=>r[0])); V.t.selected=V.t.selected.filter(t=>allowed.has(t)); renderONB(); };
 function stepTables(){
   if(!V.t.selected) V.t.selected=[];
-  const picked=T_LIST.filter(r=>V.t.selected.includes(r[0]));
+  const available=V.t.fetched?v21AvailableTables():[], picked=available.filter(r=>V.t.selected.includes(r[0]));
   const sel=picked.filter(r=>!(r[6]==='block'&&V.t.removed));
   const roleSel=t=>`<span class="onb-select-wrap" style="display:inline-block;min-width:150px"><select class="onb-select sm" onchange="v21TRole('${t}',this.value)">${[['fact','Fact'],['dim','Dimension'],['nts','Weight (NTS)'],['none','Not used']].map(([k,l])=>`<option value="${k}" ${V.t.roles[t]===k?'selected':''}>${l}</option>`).join('')}</select></span>`;
   const res=r=>{ if(r[6]==='pass') return `<span class="adm-state success">Pass</span>`;
@@ -6493,17 +6522,18 @@ function stepTables(){
   <div class="onb-dshead"><h2 class="onb-h" style="margin:0">Tables</h2><div class="onb-dssub">Pick the tables this domain is built from. Only tables you can read are listed.</div></div>
   <div class="onb-sec">
     <div class="onb-sec-h">Unity Catalog sources</div>
-    <div class="onb-sec-note">Catalogue + schema to browse. Catalogues declared in Domain information are pre-filled.</div>
-    <div class="onb-srcgrid multi"><div class="onb-srccol-h">Catalogue name</div><div class="onb-srccol-h">Schema name</div><div class="onb-srccol-h"></div>
-      <input class="onb-input" value="uc_dc_prd"><input class="onb-input" value="delv"><span class="v21-pill ok" style="align-self:center">4 tables</span>
-      <input class="onb-input" value="uc_dmp_data_sufficiency_01_dev"><input class="onb-input" value="dev"><span class="v21-pill ok" style="align-self:center">6 tables</span></div>
-    <div class="onb-srcbtns"><button class="onb-btn onb-addrow">＋ Add source</button><button class="onb-btn primary onb-fetch">Fetch tables</button></div>
+    <div class="onb-sec-note">Select a catalogue first, then choose one or more schemas from that catalogue.</div>
+    ${v21SourceRows().map((r,k)=>{ const schemas=r.catalog?v21SchemaOptions(r.catalog):[], label=r.schemas.length?`${r.schemas.length} schema${r.schemas.length===1?'':'s'} selected`:'Select schemas'; return `<div class="v21-source-row">
+      <div class="adm-f"><label class="onb-flabel">Catalogue name</label>${onbSel(v21CatalogOptions(k).concat(r.catalog&&!v21CatalogOptions(k).includes(r.catalog)?[r.catalog]:[]),r.catalog,`v21SourceCatalog(${k},this.value)`,'Select catalogue')}</div>
+      <div class="adm-f"><label class="onb-flabel">Schema name</label><div class="adm-ms"><button class="onb-select sm adm-ms-btn" ${r.catalog?'':'disabled'} aria-expanded="${r.open}" onclick="v21SourceToggle(${k})"><span class="v21-selected-summary"><span>${label}</span><span>⌄</span></span></button>${r.open?`<div class="adm-ms-panel">${schemas.map(s=>{const on=r.schemas.includes(s);return `<label class="onb-check ${on?'on':''}"><input type="checkbox" ${on?'checked':''} onchange="v21SourceSchema(${k},'${E(s)}',this.checked)"><span class="onb-check-box"></span><span class="onb-check-lbl mono">${E(s)}</span></label>`;}).join('')}</div>`:''}</div></div>
+      <button class="v21-source-remove" title="Remove catalogue row" aria-label="Remove catalogue row" onclick="v21SourceDel(${k})">×</button></div>`; }).join('')}
+    <div class="onb-srcbtns"><button class="onb-btn onb-addrow" onclick="v21SourceAdd()">＋ Add catalogue</button><button class="onb-btn primary onb-fetch" onclick="v21TFetch()">Fetch tables</button></div>
   </div>
   <div class="onb-sec">
     <div class="v21-sec-h"><div class="onb-sec-h" style="margin:0">Select tables</div>${pill('info', sel.length+' selected')}</div>
     <div class="onb-sec-note" style="margin-top:4px">Search the available tables and select one or more. The detail list below updates from this selection.</div>
     <div class="adm-ms v21-table-picker"><button class="onb-select sm adm-ms-btn" aria-expanded="${V.t.pickerOpen}" onclick="v21TPicker()"><span class="v21-selected-summary"><span>${sel.length?`${sel.length} table${sel.length===1?'':'s'} selected`:'Select tables'}</span><span>⌄</span></span></button>
-      ${V.t.pickerOpen?`<div class="adm-ms-panel"><div class="v21-table-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input class="onb-input" type="search" placeholder="Search tables..." value="${E(V.t.query)}" oninput="v21TSearch(this)"></div>${T_LIST.map(r=>{const on=V.t.selected.includes(r[0]), search=(r[0]+' '+r[1]).toLowerCase();return `<label class="onb-check v21-table-option ${on?'on':''}" data-search="${E(search)}" ${V.t.query&&!search.includes(V.t.query.toLowerCase())?'hidden':''}><input type="checkbox" ${on?'checked':''} onchange="v21TSelect('${r[0]}',this.checked)"><span class="onb-check-box"></span><span class="onb-check-lbl"><b>${E(r[1])}</b><br><span class="mono">${E(r[0])}</span></span></label>`;}).join('')}</div>`:''}
+      ${V.t.pickerOpen?`<div class="adm-ms-panel"><div class="v21-table-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input class="onb-input" type="search" placeholder="Search tables..." value="${E(V.t.query)}" oninput="v21TSearch(this)"></div>${available.length?available.map(r=>{const on=V.t.selected.includes(r[0]), search=(r[0]+' '+r[1]).toLowerCase();return `<label class="onb-check v21-table-option ${on?'on':''}" data-search="${E(search)}" ${V.t.query&&!search.includes(V.t.query.toLowerCase())?'hidden':''}><input type="checkbox" ${on?'checked':''} onchange="v21TSelect('${r[0]}',this.checked)"><span class="onb-check-box"></span><span class="onb-check-lbl"><b>${E(r[1])}</b><br><span class="mono">${E(r[0])}</span></span></label>`;}).join(''):'<div class="adm-help">Select a catalogue and schema, then fetch tables.</div>'}</div>`:''}
     </div>
     ${sel.length?`<div class="v21-sec-h" style="margin-top:20px"><div class="onb-sec-h" style="margin:0">Selected tables · roles</div>${pill('info', sel.length+' tables')}</div><div class="onb-sec-note" style="margin-top:4px">Choose the role for each selected table.</div>
     <div class="v21-tw"><table class="adm-vtab v21-tab"><thead><tr><th>Table</th><th>Comment</th><th>Role</th></tr></thead><tbody>

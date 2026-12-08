@@ -5791,7 +5791,7 @@ let admNameTimer=null, admNameAbort=null;
 let admSeq=0;
 function admId(){ return 'a'+Date.now().toString(36)+(++admSeq); }
 function admClone(o){ return JSON.parse(JSON.stringify(o)); }
-function admBlank(name){ return {tables:[], info:{name:name||'', specText:'', specFile:null, specFiles:[], adGroups:[{name:'', purpose:''}], gitUrl:'', gitRepos:[{url:''}], catalogs:[]}, dims:[], verts:[], weights:[], kpis:[], metadata:[], validation:null, reviewed:{}, enrich:[], publish:null}; }
+function admBlank(name){ return {tables:[], info:{name:name||'', specText:'', specFile:null, specFiles:[], adGroups:[{name:'', purpose:''}], gitUrl:'', gitRepos:[{url:''}], catalogs:[]}, dims:[], verts:[], weights:[], dimensionWeights:{}, kpis:[], metadata:[], validation:null, reviewed:{}, enrich:[], publish:null}; }
 /* older saved records may predate some fields */
 function admNorm(d){ const b=admBlank(''); Object.keys(b).forEach(k=>{ if(d[k]===undefined) d[k]=b[k]; }); const i=d.info;
   if(!Array.isArray(i.specFiles)) i.specFiles=i.specFile?[i.specFile]:[]; i.specFiles=i.specFiles.slice(0,10);
@@ -5909,7 +5909,7 @@ function admPersist(){ try{ localStorage.setItem(ADM_STORE, JSON.stringify(ADM_D
 function admDom(){ return ADM_DOMAINS.find(d=>d.id===adm.id)||null; }
 function admData(){ return adm.view==='edit'?adm.draft:(admDom()||{data:admBlank('')}).data; }
 function admWhen(ts){ try{ return new Date(ts).toLocaleString([], {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}); }catch(e){ return ''; } }
-function admSig(d){ return JSON.stringify({i:d.info, dm:d.dims, v:d.verts, w:d.weights, k:d.kpis, m:d.metadata},(key,value)=>key.startsWith('_')?undefined:value); }
+function admSig(d){ return JSON.stringify({i:d.info, dm:d.dims, v:d.verts, w:d.weights, dw:d.dimensionWeights, k:d.kpis, m:d.metadata},(key,value)=>key.startsWith('_')?undefined:value); }
 function admGet(o,path){ return path.split('.').reduce((a,k)=>a==null?a:a[k], o); }
 function admPut(o,path,v){ const k=path.split('.'), last=k.pop(); const t=k.reduce((a,x)=>a[x], o); t[last]=v; }
 function admPristine(){ return JSON.stringify(adm.draft)===JSON.stringify(admBlank('')); }
@@ -6130,23 +6130,54 @@ function admWeightTableSet(k,v){ const w=adm.draft.weights[k]; w.table=v; w.col=
 function admWeightColSet(k,v){ adm.draft.weights[k].col=v; adm.dirty=true; admSavePaint(); }
 function admWeightDimColSet(k,ji,v){ adm.draft.weights[k].joins[ji].weightCol=v; adm.dirty=true; admSavePaint(); }
 function admWeightDims(w,d){ const names=d.dims.map(x=>x.name.trim()).filter(Boolean), old=w.joins||[]; w.joins=names.map(name=>old.find(j=>j.dim===name)||{id:admId(),dim:name,hierTable:'',hierCol:'',weightCol:''}); return w.joins; }
+function admSelectedWeightTable(){ return window.V21&&V21.t ? (V21.t.selected||[]).find(t=>V21.t.roles[t]==='nts')||'' : ''; }
+function admSyncSingleWeight(d){
+  const table=admSelectedWeightTable();
+  if(!table){ d.weights=[]; return null; }
+  let w=d.weights[0];
+  if(!w) w={id:admId(),table,col:'',colDef:'',joins:[],_new:true};
+  if(w.table!==table){ w.table=table; w.col=''; w.joins=[]; }
+  d.weights=[w];
+  return w;
+}
+function admDimensionWeightValues(d){
+  const store=d.dimensionWeights||(d.dimensionWeights={});
+  return d.dims.filter(x=>x.name.trim()).map(x=>({dim:x,id:x.id,value:store[x.id]==null?'':String(store[x.id])}));
+}
+function admDimensionWeightState(d){
+  const rows=admDimensionWeightValues(d), nums=rows.map(x=>Number(x.value)), complete=rows.length>0&&rows.every((x,i)=>x.value.trim()!==''&&Number.isFinite(nums[i])), inRange=complete&&nums.every(n=>n>=0&&n<=1), sum=nums.reduce((n,v)=>n+(Number.isFinite(v)?v:0),0);
+  return {rows,complete,inRange,sum,valid:complete&&inRange&&Math.abs(sum-1)<0.000001};
+}
+function admDimensionWeightPaint(){
+  const s=admDimensionWeightState(adm.draft), el=document.getElementById('v21WeightTotal');
+  if(!el)return;
+  el.classList.toggle('bad',!s.valid);
+  el.querySelector('b').textContent=s.sum.toFixed(2);
+  el.querySelector('span').textContent=!s.complete?'Enter a weight for every dimension':!s.inRange?'Every weight must be between 0 and 1':s.sum<1?'Total is less than 1':s.sum>1?'Total is greater than 1':'Weights total 1';
+}
+window.admDimensionWeightSet=(id,v)=>{ const d=adm.draft; (d.dimensionWeights||(d.dimensionWeights={}))[id]=v; adm.dirty=true; admSavePaint(); admDimensionWeightPaint(); };
 function admStep4(){ const d=adm.draft;
-  return `<div class="onb-dshead"><h2 class="onb-h" style="margin:0">Weight / NTS table information</h2><div class="onb-dssub">Select the table and weight column used to score sufficiency, then map every dimension created in Step 3 to its column in that table.</div></div>
-  ${admAddNew('weight table','admWAdd')}
-  ${admGrouped(d.weights,(w,k)=>`<div class="onb-jcard adm-entry ${w._new?'adm-new':''}">
-    <div class="onb-jhead"><div class="onb-jtitle"><span class="onb-jdim ${w.table.trim()?'mono':''}">${onbEsc(w.table.trim()||'New weight table')}</span>${w._new?'<span class="onb-jtag">New</span>':''}</div><span class="adm-card-actions"><button class="adm-collapse" title="${w._collapsed?'Expand':'Collapse'} weight table" aria-expanded="${!w._collapsed}" onclick="admWToggle(${k})"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></button><button class="onb-tsrow-del" title="Remove weight table" onclick="admWDel(${k})">${ONB_TRASH}</button></span></div>
+  const w=admSyncSingleWeight(d), dimWeights=admDimensionWeightState(d);
+  if(!w) return `<div class="onb-dshead"><h2 class="onb-h" style="margin:0">Weight / NTS information</h2><div class="onb-dssub">No Weight (NTS) table was selected. Assign a weight from 0 to 1 to every dimension; all dimension weights must total exactly 1.</div></div>
+    <div class="onb-sec"><div class="onb-sec-h">Dimension weights</div><div class="onb-sec-note">These values are used because this domain does not have a Weight (NTS) table.</div>
+      ${dimWeights.rows.length?`<div class="v21-dim-weights">${dimWeights.rows.map(x=>`<div class="v21-dim-weight-row"><div class="v21-dim-weight-name">${onbEsc(x.dim.name)}</div><div class="adm-f"><label class="onb-flabel">Weight (0 to 1)<span class="adm-req">*</span></label><input class="onb-input sm" type="number" min="0" max="1" step="0.01" inputmode="decimal" value="${onbEsc(x.value)}" placeholder="0.00" oninput="admDimensionWeightSet('${x.id}',this.value)"></div></div>`).join('')}</div>
+      <div id="v21WeightTotal" class="v21-weight-total ${dimWeights.valid?'':'bad'}"><span>${!dimWeights.complete?'Enter a weight for every dimension':!dimWeights.inRange?'Every weight must be between 0 and 1':dimWeights.sum<1?'Total is less than 1':dimWeights.sum>1?'Total is greater than 1':'Weights total 1'}</span><b>${dimWeights.sum.toFixed(2)}</b></div>`:'<div class="onb-proc-empty">Create at least one dimension before assigning dimension weights.</div>'}
+    </div>`;
+  return `<div class="onb-dshead"><h2 class="onb-h" style="margin:0">Weight / NTS table information</h2><div class="onb-dssub">Provide the weight column, then map every dimension to its column in the single Weight (NTS) table selected in Tables.</div></div>
+  <div class="onb-jcard adm-entry ${w._new?'adm-new':''}">
+    <div class="onb-jhead"><div class="onb-jtitle"><span class="onb-jdim mono">${onbEsc(w.table)}</span>${w._new?'<span class="onb-jtag">New</span>':''}</div><span class="adm-card-actions"><button class="adm-collapse" title="${w._collapsed?'Expand':'Collapse'} weight table" aria-expanded="${!w._collapsed}" onclick="admWToggle(0)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></button></span></div>
     ${w._collapsed?'<div class="adm-collapsed">Collapsed · expand to view or edit this weight table.</div>':`
     ${admGuide([['req','Table name, weight column and a column mapping for every dimension']])}
     <div class="onb-jgrid">
-      <div class="adm-f"><label class="onb-flabel">Full table name<span class="adm-req">*</span></label>${onbSel(admWeightTables(w),w.table,`admWeightTableSet(${k},this.value)`,'Select weight / NTS table')}${admGuide([['req','Select a Weight / NTS table from Tables']])}</div>
-      <div class="adm-f"><label class="onb-flabel">Weight column<span class="adm-req">*</span></label>${w.table?onbSel(admWeightColumns(w),w.col,`admWeightColSet(${k},this.value)`,'Select weight column'):'<span class="onb-select-wrap"><select class="onb-select sm" disabled><option>Select a table first</option></select></span>'}${admGuide([['req','Weight column name']])}</div>
-      ${admField(`weights.${k}.colDef`,'Weight definition',{req:1, area:1, wide:1, ph:'e.g. The proportion of total sales represented by a given market, customer, product and time combination (0–1)…', guide:[['rec','Describe how the weight is calculated and its range']]})}
+      <div class="adm-f"><label class="onb-flabel">Full table name</label><div class="adm-static mono">${onbEsc(w.table)}</div></div>
+      <div class="adm-f"><label class="onb-flabel">Weight column<span class="adm-req">*</span></label>${onbSel(admWeightColumns(w),w.col,`admWeightColSet(0,this.value)`,'Select weight column')}${admGuide([['req','Weight column name']])}</div>
+      ${admField('weights.0.colDef','Weight definition',{req:1, area:1, wide:1, ph:'e.g. The proportion of total sales represented by a given market, customer, product and time combination (0–1)…', guide:[['rec','Describe how the weight is calculated and its range']]})}
     </div>
     <label class="onb-flabel" style="margin-top:14px">Dimension columns in the weight table</label>
     ${admGuide([['req','A column for every dimension created in Dimensions']])}
-    ${d.dims.some(x=>x.name.trim())?admWeightDims(w,d).map((j,ji)=>`<div class="adm-maprow" style="grid-template-columns:1fr 1.5fr"><div class="adm-f"><label class="onb-flabel">Dimension</label><div class="adm-static">${onbEsc(j.dim)}</div></div><div class="adm-f"><label class="onb-flabel">Column</label>${w.table?onbSel(admWeightColumns(w),j.weightCol,`admWeightDimColSet(${k},${ji},this.value)`,'Select column'):'<span class="onb-select-wrap"><select class="onb-select sm" disabled><option>Select a table first</option></select></span>'}</div></div>`).join(''):'<div class="onb-proc-empty">Create dimensions in Step 3 to map their weight-table columns here.</div>'}
+    ${d.dims.some(x=>x.name.trim())?admWeightDims(w,d).map((j,ji)=>`<div class="adm-maprow" style="grid-template-columns:1fr 1.5fr"><div class="adm-f"><label class="onb-flabel">Dimension</label><div class="adm-static">${onbEsc(j.dim)}</div></div><div class="adm-f"><label class="onb-flabel">Column</label>${onbSel(admWeightColumns(w),j.weightCol,`admWeightDimColSet(0,${ji},this.value)`,'Select column')}</div></div>`).join(''):'<div class="onb-proc-empty">Create dimensions in Step 3 to map their weight-table columns here.</div>'}
     `}
-  </div>`,'weight tables')}`; }
+  </div>`; }
 
 /* ── Validation engine: real structural checks run locally; AI confidence comes only from ADM_AI ── */
 function admValidate(d,seeding){ const cats=[], decl=new Set(d.info.catalogs.map(c=>c.toLowerCase()));
@@ -6163,10 +6194,17 @@ function admValidate(d,seeding){ const cats=[], decl=new Set(d.info.catalogs.map
     hi.push(it(`hier:${v.id}:${k}`, `${v.name||'Vertical '+(vi+1)} · ${h.name}`, [h.levels.length<2&&'Fewer than 2 levels', new Set(lv).size!==lv.length&&'Duplicate level names', !h.levels.includes(h.lowest)&&'Lowest usable grain is not one of its levels'].filter(Boolean), 3, {t:'hier',vi,hi:k}, `${h.levels.length} levels · lowest usable grain ${h.lowest}`)); }));
   cats.push({key:'hiers', label:'Hierarchies', items:hi.length?hi:[it('hiers:none','Hierarchies',['No hierarchies defined on any vertical'],3,null)]});
   const wm=[], jn=[]; d.weights.forEach((w,i)=>{
-    wm.push(it('w:'+w.id, w.table||`Weight table ${i+1}`, [!ADM_RX.table.test(w.table.trim())&&'Table name is not catalog.schema.table or catalog.table', ADM_RX.table.test(w.table.trim())&&!decl.has(cat(w.table.trim()))&&`Catalogue “${w.table.trim().split('.')[0]}” is not declared in Domain information`, !(w.col||'').trim()&&'Weight column is missing', !w.colDef.trim()&&'Weight definition is missing', !w.joins.length&&'No dimension columns mapped'].filter(Boolean), 4, {t:'w',i}, 'Table, definition and dimension columns provided'));
+    wm.push(it('w:'+w.id, w.table||`Weight table ${i+1}`, [!ADM_RX.table.test(w.table.trim())&&'Table name is not catalog.schema.table or catalog.table', ADM_RX.table.test(w.table.trim())&&!decl.has(cat(w.table.trim()))&&`Catalogue “${w.table.trim().split('.')[0]}” is not declared in Domain information`, !(w.col||'').trim()&&'Weight column is missing', !(w.colDef||'').trim()&&'Weight definition is missing', !w.joins.length&&'No dimension columns mapped'].filter(Boolean), 5, {t:'w',i}, 'Table, definition and dimension columns provided'));
     w.joins.forEach((j,ji)=>jn.push(it('j:'+j.id, `${j.dim||'Dimension'} → ${onbShortTable(w.table||'weight table')}.${j.weightCol||'?'}`, [!(j.weightCol||'').trim()&&'Column is missing'].filter(Boolean), 4, {t:'j',i,ji}, 'Dimension column provided'))); });
-  cats.push({key:'joins', label:'Dimension columns', items:jn.length?jn:[it('joins:none','Dimension columns',['No dimension columns mapped'],4,null)]});
-  cats.push({key:'weights', label:'Weight table mappings', items:wm.length?wm:[it('weights:none','Weight table mappings',['No weight tables defined'],4,null)]});
+  if(d.weights.length){
+    cats.push({key:'joins', label:'Dimension columns', items:jn.length?jn:[it('joins:none','Dimension columns',['No dimension columns mapped'],5,null)]});
+    cats.push({key:'weights', label:'Weight table mapping', items:wm});
+  } else {
+    const ds=admDimensionWeightState(d), probs=[!ds.rows.length&&'No dimensions defined',!ds.complete&&'A weight is required for every dimension',ds.complete&&!ds.inRange&&'Every dimension weight must be between 0 and 1',ds.complete&&ds.inRange&&ds.sum<1&&'Dimension weights total less than 1',ds.complete&&ds.inRange&&ds.sum>1&&'Dimension weights total greater than 1'].filter(Boolean);
+    const item=it('weights:dimensions','Per-dimension weights',probs,5,null,`${ds.rows.length} dimension weights total 1`);
+    cats.push({key:'joins', label:'Dimension weights', items:[item]});
+    cats.push({key:'weights', label:'Weight configuration', items:[item]});
+  }
   const none=(id,label,what)=>({id, label, check:'none', msg:`Not validated — no ${what} have been captured for this domain.`, step:null, ref:null, conf:null});
   const defs=(arr,pre,what,t)=>arr.length?arr.map((x,i)=>it(`${pre}:${x.id}`, x.name||`${what} ${i+1}`, [!x.name.trim()&&'Name is missing', x.def.trim().length<10&&'Definition missing or under 10 characters'].filter(Boolean), null, {t,i}, 'Name and definition provided')):null;
   cats.push({key:'kpis', label:'KPI definitions', items:defs(d.kpis,'kpi','KPI','kpi')||[none('kpis','KPI definitions','KPI definitions')]});
@@ -6220,11 +6258,11 @@ function admPublishCard(d){ const p=d.publish, why=admGate(d);
 function admSummary(d,mode){ const view=mode==='view', i=d.info;
   const sec=(n,title,body)=>`<div class="onb-sec adm-sum"><div class="adm-sum-h"><span class="onb-sec-h" style="margin:0">${title}</span>${view||!n?'':`<button class="onb-editbtn" onclick="admGo(${n})">Edit</button>`}</div>${body}</div>`;
   const kv=(k,v)=>`<div class="adm-kv"><span>${k}</span><div>${v||'<span class="adm-help" style="margin:0">Not provided</span>'}</div></div>`;
-  const v=d.validation, c=admCounts(v);
+  const v=d.validation, c=admCounts(v), dw=admDimensionWeightState(d);
   return sec(1,'Domain information', kv('Domain name',onbEsc(i.name))+kv('Description', onbEsc(i.specText))+kv('Specification documents (BRD)', (i.specFiles||[]).map(f=>`<span class="mono">${onbEsc(f.name)}</span>${f.sample?' <span class="adm-ph">sample filename</span>':''}`).join('<br>'))+kv('Databricks AD groups', i.adGroups.filter(g=>g.name.trim()).map(g=>`<span class="mono">${onbEsc(g.name)}</span>`).join('<br>'))+kv('GitHub', (i.gitRepos||[]).filter(g=>g.url.trim()).map(g=>`<span class="mono">${onbEsc(g.url)}</span>`).join('<br>'))+kv('Catalogue', i.catalogs.length?`<div class="nuc-chips">${i.catalogs.map(x=>`<span class="onb-hf-chip mono">${onbEsc(x)}</span>`).join('')}</div>`:''))
    +sec(2,`Dimensions · ${d.dims.length}`, d.dims.length?d.dims.map(x=>`<div class="adm-item"><b>${onbEsc(x.name||'(unnamed)')}</b><div class="${x.def?'':'adm-help'}">${x.def?onbEsc(x.def):'No definition yet'}</div>${x.diff?`<div class="adm-help">Differs: ${onbEsc(x.diff)}</div>`:''}${(x.maps||[]).filter(mp=>mp.table).length?`<div class="adm-help">Mapped to: ${(x.maps||[]).filter(mp=>mp.table).map(mp=>`<span class="mono">${onbEsc(mp.table)}.${onbEsc(mp.col||'?')}</span>`).join(', ')}</div>`:''}</div>`).join(''):'<div class="adm-help">No dimensions yet.</div>')
    +sec(3,`Verticals / hierarchies · ${d.verts.length}`, d.verts.length?d.verts.map((x,vi)=>`<div class="adm-item"><b>${onbEsc(x.name||'(unnamed)')}</b><div class="${x.def?'':'adm-help'}">${x.def?onbEsc(x.def):'No definition yet'}</div>${x.diff?`<div class="adm-help">Differs: ${onbEsc(x.diff)}</div>`:''}${admHierList(x,vi,view?'add':true)}</div>`).join(''):'<div class="adm-help">No verticals yet.</div>')
-   +sec(4,`Weight tables · ${d.weights.length}`, d.weights.length?d.weights.map(w=>`<div class="adm-item"><b class="mono">${onbEsc(w.table||'(no table)')}</b>${w.col?` · weight column <span class="mono">${onbEsc(w.col)}</span>`:''}<div>${onbEsc(w.colDef)||'<span class="adm-help">No weight definition</span>'}</div>${w.joins.length?`<table class="adm-vtab adm-jtab"><thead><tr><th>Dimension</th><th>Column</th></tr></thead><tbody>${w.joins.map(j=>`<tr><td>${onbEsc(j.dim||'—')}</td><td class="mono">${onbEsc(j.weightCol||'—')}</td></tr>`).join('')}</tbody></table>`:''}</div>`).join(''):'<div class="adm-help">No weight tables yet.</div>')
+   +sec(4,d.weights.length?'Weight / NTS table':'Dimension weights', d.weights.length?d.weights.map(w=>`<div class="adm-item"><b class="mono">${onbEsc(w.table||'(no table)')}</b>${w.col?` · weight column <span class="mono">${onbEsc(w.col)}</span>`:''}<div>${onbEsc(w.colDef)||'<span class="adm-help">No weight definition</span>'}</div>${w.joins.length?`<table class="adm-vtab adm-jtab"><thead><tr><th>Dimension</th><th>Column</th></tr></thead><tbody>${w.joins.map(j=>`<tr><td>${onbEsc(j.dim||'—')}</td><td class="mono">${onbEsc(j.weightCol||'—')}</td></tr>`).join('')}</tbody></table>`:''}</div>`).join(''):dw.rows.length?`<table class="adm-vtab adm-jtab"><thead><tr><th>Dimension</th><th>Weight</th></tr></thead><tbody>${dw.rows.map(x=>`<tr><td>${onbEsc(x.dim.name)}</td><td>${onbEsc(x.value||'—')}</td></tr>`).join('')}</tbody></table><div class="adm-help" style="margin-top:8px">Total: ${dw.sum.toFixed(2)}</div>`:'<div class="adm-help">No dimension weights yet.</div>')
    +(view&&d.tables.some(r=>r.sel.length)?sec(0,`Tables · ${d.tables.reduce((n,r)=>n+r.sel.length,0)}`, d.tables.filter(r=>r.sel.length).map(r=>`<div class="adm-item"><b class="mono">${onbEsc(r.cat)}.${onbEsc(r.schema)}</b><div class="nuc-chips" style="margin-top:6px">${r.sel.map(t=>`<span class="onb-hf-chip mono">${onbEsc(onbShortTable(t))}</span>`).join('')}</div></div>`).join('')):'')
    +sec(5,'Validation', v?`<div class="adm-counts">${['failed','low','pending','passed','success'].filter(k=>c[k]).map(k=>`${admStateChip(k)}<b>${c[k]}</b>`).join('')}</div><div class="adm-help">Last run ${admWhen(v.ranAt)}${admValFresh(d)?'':' · out of date'}${v.sample?' · sample confidence scores':''}</div>`:'<div class="adm-help">Not run yet.</div>'); }
 function admStep7(){ const d=adm.draft;
@@ -6418,6 +6456,18 @@ renderFlow6();
 .v21-edge i{display:block;width:30px;height:2px;background:#98A2B3}
 .v21-mini{font-size:11.5px;color:#98A2B3}
 .v21-sec-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.v21-dim-weights{display:grid;gap:12px;margin-top:14px}
+.v21-dim-weight-row{display:grid;grid-template-columns:minmax(180px,1fr) minmax(180px,260px);gap:18px;align-items:center;padding:13px 15px;border:1px solid #E7E9EE;border-radius:12px;background:#FCFDFE}
+.v21-dim-weight-name{font-size:13.5px;font-weight:750;color:#101828}
+.v21-weight-total{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;padding:12px 15px;border:1px solid #B7DECD;border-radius:11px;background:#F6FBF9;color:#1E6B4E;font-size:13px;font-weight:700}
+.v21-weight-total.bad{border-color:#E7C0BC;background:#FDF7F6;color:#B4362F}
+.v21-hydration-static{min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:42px 28px}
+.v21-hydration-icon{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin-bottom:18px;background:#EAF0FE;color:#001DCA;font-size:24px;font-weight:800}
+.v21-hydration-static.done .v21-hydration-icon{background:#E5F3EE;color:#248169}
+.v21-hydration-static h3{margin:0 0 9px;color:#101828;font-size:18px}
+.v21-hydration-static p{max-width:560px;margin:0 0 24px;color:#667085;font-size:14px;line-height:1.6}
+.onb-btn:disabled{cursor:not-allowed;opacity:.45;pointer-events:none}
+@media(max-width:640px){.v21-dim-weight-row{grid-template-columns:1fr}}
 
 </style>
 <script>
@@ -6430,7 +6480,7 @@ renderFlow6();
 const E = s => onbEsc(s==null?'':String(s));
 const O = {
   admWizard: window.admWizard, admStepper: window.admStepper, admDetail: window.admDetail, admEdit: window.admEdit, admNew: window.admNew,
-  admTablesOpen: window.admTablesOpen, admSummary: window.admSummary, admValidateGo: window.admValidateGo,
+  admTablesOpen: window.admTablesOpen, admSummary: window.admSummary, admValidateGo: window.admValidateGo, admNext: window.admNext,
   onbFormBody: window.onbFormBody, onbFormStepper: window.onbFormStepper, onbHeatStep: window.onbHeatStep,
   onbNext: window.onbNext, nucList: window.nucList
 };
@@ -6479,7 +6529,11 @@ function applyMode(){
 }
 
 /* ═════════ ADMIN · DOMAIN ONBOARDING ═════════ */
-function v21ResetTableSetup(){ Object.assign(V.t,{removed:false,accepted:false,reason:'',selected:[],pickerOpen:false,query:'',fetched:false,sources:[{catalog:'',schemas:[],open:false}]}); }
+function v21ResetTableSetup(){
+  Object.assign(V.t,{removed:false,accepted:false,reason:'',selected:[],pickerOpen:false,query:'',fetched:false,sources:[{catalog:'',schemas:[],open:false}]});
+  if(V.h.timer) clearTimeout(V.h.timer);
+  Object.assign(V.h,{status:'idle',stage:0,prog:0,log:[],timer:null});
+}
 window.admEdit = function(step, mut){ if(adm.view!=='edit')v21ResetTableSetup(); return O.admEdit(V.on ? (ADM_MAP[step]||step) : step, mut); };
 window.admNew = function(){ v21ResetTableSetup(); return O.admNew(); };
 window.admTablesOpen = function(){ if(!V.on) return O.admTablesOpen(); return O.admEdit(2); };
@@ -6508,7 +6562,7 @@ window.admWizard = function(){ if(!V.on) return O.admWizard();
   ${editable?`<div class="adm-demo"><b>Demo mode:</b> every field is optional and you can move between steps freely. ${admGuide([['req','business rule to enforce later'],['rec','best practice']]).replace('adm-guide','adm-guide adm-guide-inline')}</div>`:''}
   ${body}
   <div class="onb-footer"><button class="onb-btn" onclick="${adm.step>1?'admBack()':'admExit()'}">${BACK} ${adm.step>1?'Back':'Cancel'}</button>
-    <div class="onb-footer-right">${adm.step<ADM_STEPS.length?`<button class="onb-btn primary" onclick="admNext()">${adm.step===7?'Publish':adm.step===5?'Next: AI hydration':adm.step===6?'Validate':'Next'}</button>`:''}</div></div>`; };
+    <div class="onb-footer-right">${adm.step<ADM_STEPS.length&&adm.step!==6?`<button class="onb-btn primary" onclick="admNext()">${adm.step===7?'Publish':adm.step===5?'Next: AI hydration':'Next'}</button>`:''}</div></div>`; };
 
 /* Step 2 · Tables (NEW) */
 const T_LIST = [
@@ -6525,11 +6579,16 @@ const T_LIST = [
 ];
 Object.keys(admTableCols()).forEach(t=>{ if(!T_LIST.some(r=>r[0]===t))T_LIST.push([t,onbShortTable(t).replace(/_/g,' '),'—','—','—','—','pass']); });
 function v21DefaultRole(t){ const s=onbShortTable(t).toLowerCase(); return /weight|nts/.test(s)?'nts':/^dim_|master|calendar/.test(s)?'dim':'fact'; }
-window.v21TRole = (t,v) => { V.t.roles[t]=v; renderONB(); };
+function v21SelectedWeight(except){ return (V.t.selected||[]).find(t=>t!==except&&V.t.roles[t]==='nts'); }
+window.v21TRole = (t,v) => {
+  if(v==='nts'&&v21SelectedWeight(t)){ f6Toast('Only one Weight (NTS) table is allowed per domain.'); renderONB(); return; }
+  V.t.roles[t]=v;
+  renderONB();
+};
 window.v21TRemove = () => { V.t.removed=true; V.t.selected=V.t.selected.filter(t=>t!=='uc_dc_prd.delv.otif_fact_order_line'); renderONB(); };
 window.v21TAccept = () => { const el=document.getElementById('v21Reason'); V.t.reason=(el&&el.value.trim())||'Known duplicates in the archive partition; table owner is fixing.'; V.t.accepted=true; renderONB(); };
 window.v21TPicker = () => { V.t.pickerOpen=!V.t.pickerOpen; renderONB(); };
-window.v21TSelect = (t,on) => { const a=V.t.selected||(V.t.selected=[]), i=a.indexOf(t); if(on&&i<0)a.push(t); if(on&&!['fact','dim','nts'].includes(V.t.roles[t]))V.t.roles[t]=v21DefaultRole(t); if(!on&&i>=0)a.splice(i,1); if(on&&t==='uc_dc_prd.delv.otif_fact_order_line')V.t.removed=false; renderONB(); };
+window.v21TSelect = (t,on) => { const a=V.t.selected||(V.t.selected=[]), i=a.indexOf(t); if(on&&i<0)a.push(t); if(on&&!['fact','dim','nts'].includes(V.t.roles[t]))V.t.roles[t]=v21DefaultRole(t); if(on&&V.t.roles[t]==='nts'&&v21SelectedWeight(t))V.t.roles[t]='dim'; if(!on&&i>=0)a.splice(i,1); if(on&&t==='uc_dc_prd.delv.otif_fact_order_line')V.t.removed=false; renderONB(); };
 window.v21TSearch = el => { const q=el.value.trim().toLowerCase(); V.t.query=el.value; const host=el.closest('.adm-ms-panel'); if(host) host.querySelectorAll('.v21-table-option').forEach(x=>x.hidden=!x.dataset.search.includes(q)); };
 function v21CatalogOptions(){ return ((adm.draft&&adm.draft.info.catalogs)||[]).slice(); }
 function v21SchemaOptions(catalog){ const out=[]; T_LIST.forEach(r=>{ const p=r[0].split('.'); if(p[0]===catalog&&p.length>2&&!out.includes(p[1]))out.push(p[1]); }); return out.length?out:['default']; }
@@ -6544,7 +6603,7 @@ function stepTables(){
   if(!V.t.selected) V.t.selected=[];
   const available=V.t.fetched?v21AvailableTables():[], picked=available.filter(r=>V.t.selected.includes(r[0]));
   const sel=picked.filter(r=>!(r[6]==='block'&&V.t.removed));
-  const roleSel=t=>{ if(!['fact','dim','nts'].includes(V.t.roles[t]))V.t.roles[t]=v21DefaultRole(t); return `<span class="onb-select-wrap" style="display:inline-block;min-width:150px"><select class="onb-select sm" onchange="v21TRole('${t}',this.value)">${[['fact','Fact'],['dim','Dimension'],['nts','Weight (NTS)']].map(([k,l])=>`<option value="${k}" ${V.t.roles[t]===k?'selected':''}>${l}</option>`).join('')}</select></span>`; };
+  const roleSel=t=>{ if(!['fact','dim','nts'].includes(V.t.roles[t]))V.t.roles[t]=v21DefaultRole(t); if(V.t.roles[t]==='nts'&&v21SelectedWeight(t))V.t.roles[t]='dim'; const roles=[['fact','Fact'],['dim','Dimension']]; if(!v21SelectedWeight(t))roles.push(['nts','Weight (NTS)']); return `<span class="onb-select-wrap" style="display:inline-block;min-width:150px"><select class="onb-select sm" onchange="v21TRole('${t}',this.value)">${roles.map(([k,l])=>`<option value="${k}" ${V.t.roles[t]===k?'selected':''}>${l}</option>`).join('')}</select></span>`; };
   const res=r=>{ if(r[6]==='pass') return `<span class="adm-state success">Pass</span>`;
     if(r[6]==='warn') return V.t.accepted?`<span class="adm-state low">Warn · accepted</span><div class="adm-help">Reason: “${E(V.t.reason)}” · Mike Smith</div>`
       :`<span class="adm-state low">Warn</span><div class="adm-help" style="max-width:300px">Key not fully unique (99.7%).</div><div style="display:flex;gap:6px;margin-top:6px"><input id="v21Reason" class="onb-input" style="padding:7px 12px;border-radius:10px;font-size:12px" placeholder="Reason to accept"><button class="onb-editbtn" onclick="v21TAccept()">Accept</button></div>`;
@@ -6568,12 +6627,57 @@ function stepTables(){
     <div class="adm-ms v21-table-picker"><button class="onb-select sm adm-ms-btn" aria-expanded="${V.t.pickerOpen}" onclick="v21TPicker()"><span class="v21-selected-summary"><span>${sel.length?`${sel.length} table${sel.length===1?'':'s'} selected`:'Select tables'}</span><span>⌄</span></span></button>
       ${V.t.pickerOpen?`<div class="adm-ms-panel"><div class="v21-table-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input class="onb-input" type="search" placeholder="Search tables..." value="${E(V.t.query)}" oninput="v21TSearch(this)"></div>${available.length?available.map(r=>{const on=V.t.selected.includes(r[0]), search=(r[0]+' '+r[1]).toLowerCase();return `<label class="onb-check v21-table-option ${on?'on':''}" data-search="${E(search)}" ${V.t.query&&!search.includes(V.t.query.toLowerCase())?'hidden':''}><input type="checkbox" ${on?'checked':''} onchange="v21TSelect('${r[0]}',this.checked)"><span class="onb-check-box"></span><span class="onb-check-lbl"><b>${E(r[1])}</b><br><span class="mono">${E(r[0])}</span></span></label>`;}).join(''):'<div class="adm-help">Select a catalogue and schema, then fetch tables.</div>'}</div>`:''}
     </div>
-    ${sel.length?`<div class="v21-sec-h" style="margin-top:20px"><div class="onb-sec-h" style="margin:0">Selected tables · roles</div>${pill('info', sel.length+' tables')}</div><div class="onb-sec-note" style="margin-top:4px">Choose the role for each selected table.</div>
+    ${sel.length?`<div class="v21-sec-h" style="margin-top:20px"><div class="onb-sec-h" style="margin:0">Selected tables · roles</div>${pill('info', sel.length+' tables')}</div><div class="onb-sec-note" style="margin-top:4px">Choose the role for each selected table. At least one Fact and one Dimension are required. A Weight (NTS) table is optional, and only one can be selected.</div>
     <div class="v21-tw"><table class="adm-vtab v21-tab"><thead><tr><th>Table</th><th>Comment</th><th>Role</th></tr></thead><tbody>
     ${sel.map(r=>`<tr><td class="mono">${E(r[0])}</td><td>${E(r[1])}</td><td>${roleSel(r[0])}</td></tr>`).join('')}
     </tbody></table></div>`:'<div class="onb-proc-empty" style="margin-top:14px">Select at least one table to see its comment and role.</div>'}
   </div>
 `; }
+function v21ValidateTableStep(){
+  const selected=(V.t.selected||[]).filter(t=>{ const r=T_LIST.find(x=>x[0]===t); return !(r&&r[6]==='block'&&V.t.removed); });
+  const hasFact=selected.some(t=>V.t.roles[t]==='fact'), hasDimension=selected.some(t=>V.t.roles[t]==='dim');
+  if(!hasFact&&!hasDimension){ f6Toast('Select at least one Fact table and one Dimension table to continue.'); return false; }
+  if(!hasFact){ f6Toast('Select at least one table with the Fact role to continue.'); return false; }
+  if(!hasDimension){ f6Toast('Select at least one table with the Dimension role to continue.'); return false; }
+  return true;
+}
+function v21ValidateWeightStep(){
+  const d=adm.draft, table=admSelectedWeightTable();
+  if(table){
+    const w=admSyncSingleWeight(d), dims=d.dims.filter(x=>x.name.trim());
+    admWeightDims(w,d);
+    if(!(w.col||'').trim()){ f6Toast('Select the weight column to continue.'); return false; }
+    if(!dims.length){ f6Toast('Create at least one dimension before configuring the Weight (NTS) table.'); return false; }
+    if(w.joins.some(j=>!(j.weightCol||'').trim())){ f6Toast('Select a Weight (NTS) table column for every dimension.'); return false; }
+    return true;
+  }
+  const s=admDimensionWeightState(d);
+  if(!s.rows.length){ f6Toast('Create at least one dimension before assigning dimension weights.'); return false; }
+  if(!s.complete){ f6Toast('Enter a weight for every dimension.'); return false; }
+  if(!s.inRange){ f6Toast('Each dimension weight must be between 0 and 1.'); return false; }
+  if(s.sum<1-0.000001){ f6Toast(`Dimension weights total ${s.sum.toFixed(2)}. The total must be 1.`); return false; }
+  if(s.sum>1+0.000001){ f6Toast(`Dimension weights total ${s.sum.toFixed(2)}. The total cannot be above 1.`); return false; }
+  return true;
+}
+function v21BeginHydration(reset){
+  const h=V.h;
+  if(reset&&h.timer) clearTimeout(h.timer);
+  if(reset) Object.assign(h,{status:'idle',stage:0,prog:0,log:[],timer:null});
+  if(h.status!=='idle'||h.timer)return;
+  h.status='running';
+  h.timer=setTimeout(()=>{
+    h.timer=null;
+    h.status='done';
+    if(adm.view==='edit'&&adm.step===6) renderONB();
+  },10000);
+}
+window.admNext=function(){
+  if(!V.on) return O.admNext();
+  if(adm.step===2&&!v21ValidateTableStep())return;
+  if(adm.step===5){ if(!v21ValidateWeightStep())return; v21BeginHydration(true); }
+  if(adm.step===6&&V.h.status!=='done'){ f6Toast('Hydration is still processing. Validate will be available when it completes.'); return; }
+  return O.admNext();
+};
 function stepAccess(){
   const sel=T_LIST.filter(r=>V.t.selected.includes(r[0])&&!(r[6]==='block'&&V.t.removed));
   const res=r=>{ if(r[6]==='pass') return `<span class="adm-state success">Pass</span>`;
@@ -6591,42 +6695,17 @@ function stepAccess(){
     </tbody></table></div>
   </div>`; }
 
-/* Step 3 · AI hydration (NEW) */
-const H_STAGES = [
-  {t:'Extract joins and keys', d:'Parser and LLM read the notebooks, code and documents of the selected tables; Unity Catalog adds columns, keys and lineage; today’s tool output is read as a prior.'},
-  {t:'Map dimensions and vertical levels', d:'Resolves each dimension and each hierarchy level you defined to a column per fact (business attribute and value form).'},
-  {t:'Compute join paths', d:'One route per attribute, value form and role; tables reached twice get their own instance; ties flagged.'},
-  {t:'Generate view definitions', d:'SQL for one flattened view per fact, built from the paths; NTS conditions derived per fact.'},
-  {t:'Validate on sampled data', d:'Join validation tool: match rate, fan-out, cardinality; then checks V1–V14.'}
-];
-const H_LOG = [
-  ['Started hydration · 9 tables, 4 dimensions, 4 verticals, 2 NTS tables','info'],
-  ['Parsed 12 notebooks · 9 joins, 3 cleaned keys (CASE on SRC_SYS_CD), 6 KPI formulas','info'],
-  ['Mapped 4 dimensions and 18 vertical levels to columns on 2 facts','ok'],
-  ['Computed 18 join paths · 1 tie (country on OTIF)','warn'],
-  ['Generated 2 view definitions','ok'],
-  ['Tested on 50,000 sampled rows per fact · 2 failures, 2 conflicts, 4 warnings to review in Validation','warn']
-];
-window.v21HRun = function(){ const h=V.h; if(h.timer) return; Object.assign(h,{status:'running',stage:0,prog:0,log:[]}); let tick=0;
-  h.timer=setInterval(()=>{ tick++; h.prog+=0.5; if(tick%2===0&&h.log.length<H_LOG.length) h.log.push(H_LOG[h.log.length]);
-    if(h.prog>=1){ h.prog=0; h.stage++; }
-    if(h.stage>=H_STAGES.length){ clearInterval(h.timer); h.timer=null; h.status='done'; h.log=H_LOG.slice(); }
-    if(adm.view==='edit'&&adm.step===3) renderONB(); }, 380); renderONB(); };
+/* Step 6 · AI hydration */
 function stepHydration(){
-  const h=V.h, N=H_STAGES.length, pct=h.status==='done'?100:h.status==='idle'?0:Math.round(((h.stage+h.prog)/N)*100);
-  const st=H_STAGES[Math.min(h.stage,N-1)];
-  const head = h.status==='idle' ? `<div class="onb-proc-status"><div><div class="onb-appr-t">Ready to hydrate</div><div class="onb-appr-s">The agent takes the tables, dimensions, verticals and NTS tables you defined, finds the joins, maps every dimension and level to a column per fact, builds the paths and view definitions, and tests them on sampled data. Each step runs as a Databricks job; a failed step can be re-run on its own.</div></div><button class="onb-btn primary" onclick="v21HRun()">Run AI hydration</button></div>`
-    : h.status==='running' ? `<div class="onb-proc-status running"><span class="onb-proc-spin"></span><div class="onb-proc-grow"><div class="onb-appr-t">Running · ${st.t}</div><div class="onb-appr-s">${st.d}</div></div><span class="onb-proc-pct">${pct}%</span></div>`
-    : `<div class="onb-proc-status done"><div><div class="onb-appr-t">✓ Hydration complete · run R-0418</div><div class="onb-appr-s">182 items passed every check above the confidence threshold. The rest are waiting in Validation.</div></div><button class="onb-btn" onclick="v21HRun()">Re-run on changed parts</button></div>`;
-  const stages=`<ul class="nuc-calc-steps">${H_STAGES.map((s,i)=>{ const cls=(h.status==='done'||i<h.stage)?'done':(i===h.stage&&h.status==='running')?'active':''; return `<li class="nuc-calc-step ${cls}"><span class="nuc-calc-ic"></span><div><div>${s.t}</div><div class="adm-help" style="margin:2px 0 0;font-weight:500">${s.d}</div></div></li>`; }).join('')}</ul>`;
-  const stats = h.status==='done' ? `<div class="v21-stat"><div><div class="k">Joins</div><div class="v">9</div></div><div><div class="k">Dimensions mapped</div><div class="v">4</div></div><div><div class="k">Levels mapped</div><div class="v">18</div></div><div><div class="k">Join paths</div><div class="v">18</div></div><div><div class="k">View definitions</div><div class="v">2</div></div><div><div class="k">Failing checks</div><div class="v bad">2</div></div><div><div class="k">Conflicts</div><div class="v warn">2</div></div></div>
-    <div class="onb-sec" style="margin-top:14px"><div class="onb-sec-h">Sources the agent used</div><div class="nuc-chips" style="margin-top:8px">${['Notebooks · 12 (otif_build, ship_build …)','Unity Catalog lineage','BRD · SupplyChain_Operations_Data_Domain_BRD_v1.0.pdf','Existing tool output (prior)','GitHub · supply-chain-data-domain'].map(x=>`<span class="onb-hf-chip">${E(x)}</span>`).join('')}</div></div>` : '';
-  return `${banner('new', `<b>Hydration runs after you have selected the tables and defined dimensions, verticals and NTS tables.</b> The agent uses them as input: it finds the joins, maps each dimension and level to a column per fact, computes the paths and generates one view definition per fact, then tests everything on sampled data. People only validate and correct what is uncertain, in the next step. Today’s <b>AI validation</b> (User mode) ran joins per use case; in v0.21 this happens once per domain.`)}
-  <div class="onb-dshead"><h2 class="onb-h" style="margin:0">AI hydration</h2><div class="onb-dssub">Input: 9 tables · 4 dimensions · 4 verticals · 2 NTS tables. Output feeds Validation.</div></div>
-  ${head}<div class="onb-proc-bar ${h.status}"><i style="width:${pct}%"></i></div>
-  <div class="onb-proc-grid"><div class="onb-proc-stages">${stages}</div><div class="onb-proc-main">
-    ${h.log.length?`<div class="onb-proc-log"><div class="onb-proc-log-h">Activity log</div>${h.log.slice().reverse().map(([m,k])=>`<div class="onb-proc-log-r ${k}"><span class="mono">16:${String(18+H_LOG.findIndex(x=>x[0]===m)).padStart(2,'0')}:0${H_LOG.findIndex(x=>x[0]===m)}</span><span>${E(m)}</span></div>`).join('')}</div>`:`<div class="onb-proc-empty">Run AI hydration to extract the metadata from the selected tables.</div>`}
-  </div></div>${stats}`; }
+  if(V.h.status==='idle')v21BeginHydration(false);
+  const done=V.h.status==='done';
+  return `<div class="onb-dshead"><h2 class="onb-h" style="margin:0">AI hydration</h2></div>
+    <div class="onb-sec v21-hydration-static ${done?'done':''}">
+      <div class="v21-hydration-icon">${done?'✓':'⋯'}</div>
+      <h3>${done?'Hydration is complete':'The hydration is under processing'}</h3>
+      <p>${done?'The hydrated domain is ready for validation.':'It will take a few hours to complete. The Validate button will become available when processing finishes.'}</p>
+      <button class="onb-btn primary" ${done?'':'disabled'} onclick="admNext()">Validate</button>
+    </div>`; }
 
 /* Step 4 · Dimensions proposals (CHANGED) */
 function dimProposals(){

@@ -6379,7 +6379,7 @@ renderFlow6();
 .v21-banner{display:flex;gap:11px;align-items:flex-start;border:1px dashed #C4B5FD;background:#FAF7FF;border-radius:12px;padding:12px 15px;margin:0 0 18px;font-size:13px;color:#3B1F78;line-height:1.5}
 .v21-banner .v21-tag{margin:2px 0 0;flex:none}
 .v21-banner b{color:#2E1065}
-.v21-cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.v21-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
 @media (max-width:1150px){.v21-cols{grid-template-columns:minmax(0,1fr)}}
 .v21-aside{border:1px solid #E7E9EE;border-radius:16px;padding:16px 18px;background:#fff;position:sticky;top:12px}
 .v21-aside-h{font-size:13.5px;font-weight:800;color:#101828}
@@ -6514,8 +6514,8 @@ const ADM_V21 = [
   ['AI hydration','new'], ['Validation','changed'], ['Publish','changed']
 ];
 const ADM_MAP = {1:1, 2:3, 3:4, 4:5, 5:7, 6:8};      // today's step number → v0.21 step number
-const USER_V21 = [['v21facts','Facts','changed'],['v21kpis','KPIs & time','changed'],
-  ['v21grain','Expected grain','changed'],['v21group','Group-by','new'],['v21pub','Publish','changed'],['heat','Heat map','changed']];
+const USER_V21 = [['v21facts','Fact Tables',''],['v21kpis','KPIs & time',''],
+  ['v21grain','Expected grain',''],['v21group','Group-by',''],['v21pub','Publish',''],['heat','Heat map','']];
 
 const V = window.V21 = {
   on: true,
@@ -6529,7 +6529,7 @@ const V = window.V21 = {
   h: { status:'idle', stage:0, prog:0, log:[], timer:null },
   j: { fact:'otif', pop:false, pinned:{} },
   r: { pick:'j1', dec:{}, signed:false },
-  b: { facts:{otif:true, ship:true}, role:'sold_to', product:true, geo:true,
+  b: { facts:{otif:true, ship:true, order:false}, kpis:{}, times:{}, role:'sold_to', product:true, geo:true,
        exp:{Product:'Brand', Customer:'Banner', Geography:'Country', Time:'Daily'},
        hist:'2 years', fresh:'Weekly', dims:{market:true, brand:true, category:false, country:false, banner:false}, published:false }
 };
@@ -7163,31 +7163,91 @@ window.onbFormStepper = function(){ if(!V.on||onbIsAdmin()) return O.onbFormStep
     return `${idx?`<div class="onb-sline ${n<=onb.formStep?'on':''}"></div>`:''}<div class="onb-s clickable ${n===onb.formStep?'current':''} ${n<=onb.formStep?'active':''}" onclick="onbGoStep(${n})" title="Go to ${s}"><span class="onb-sd">${n<onb.formStep?'✓':n}</span><span class="onb-sl">${s}${tag(t)}</span></div>`; }).join('')}</div>`; };
 
 const B = V.b;
-const FACTS = [
-  {k:'otif', n:'OTIF order lines', a:'Asset OTIF · one row per order line (consumer attributes, FM detail)'},
-  {k:'ship', n:'Shipment lines', a:'Asset Shipments · one row per shipment line'}
-];
+const USER_DOMAIN_FACTS = {
+  Operations:[
+    {k:'otif', n:'OTIF order lines', table:'uc_dc_prd.delv.otif_d_cnsmr_attr_detl_fm_detl', a:'One row per order line (consumer attributes, FM detail)', kpis:['On-time in-full flag','Units delivered by requested date','Final confirmed quantity'], times:['Expected requested delivery date','First planned delivery date'], grain:{Product:'SKU',Customer:'Customer',Geography:'Country',Time:'Daily'}},
+    {k:'ship', n:'Shipment lines', table:'uc_dc_prd.delv.otif_fact_shipment', a:'One row per shipment line', kpis:['Ordered quantity','Confirmed quantity'], times:['Ship date'], grain:{Product:'SKU',Customer:'Customer',Geography:'Country',Time:'Daily'}},
+    {k:'order', n:'Order lines', table:'uc_dc_prd.delv.otif_fact_order_line', a:'One row per sales order line', kpis:['Order fill rate','Ordered quantity','Cancelled quantity'], times:['Order creation date','Requested delivery date'], grain:{Product:'SKU',Customer:'Customer',Geography:'Country',Time:'Daily'}}
+  ],
+  Commercial:[
+    {k:'sellout', n:'Sell-out transactions', table:'commercial_gold.fact_sell_out', a:'Retail sales by customer, product and period', kpis:['Sell-out units','Net revenue','Gross sales'], times:['Transaction date','Reporting week'], grain:{Product:'SKU',Customer:'Store',Geography:'Country',Time:'Daily'}},
+    {k:'sellin', n:'Sell-in transactions', table:'commercial_gold.fact_sell_in', a:'Customer shipments and invoiced sales', kpis:['Sell-in units','Net invoice value','Fill rate'], times:['Invoice date','Shipment date'], grain:{Product:'SKU',Customer:'Customer',Geography:'Country',Time:'Daily'}},
+    {k:'promo', n:'Promotion performance', table:'commercial_gold.fact_promotion', a:'Promotion events, spend and incremental performance', kpis:['Promo spend','Incremental units','Promo ROI'], times:['Promotion start date','Promotion end date'], grain:{Product:'Brand',Customer:'Banner',Geography:'Country',Time:'Weekly'}}
+  ],
+  Marketing:[
+    {k:'media', n:'Media performance', table:'marketing_gold.fact_media_performance', a:'Paid media delivery and spend by placement', kpis:['Media spend','Impressions','Reach'], times:['Activity date','Reporting week'], grain:{Product:'Brand',Customer:'Banner',Geography:'Country',Time:'Daily'}},
+    {k:'campaign', n:'Campaign performance', table:'marketing_gold.fact_campaign_performance', a:'Campaign outcomes and attributed conversions', kpis:['Conversions','Attributed revenue','ROAS'], times:['Campaign date','Conversion date'], grain:{Product:'Brand',Customer:'Banner',Geography:'Country',Time:'Daily'}},
+    {k:'engagement', n:'Consumer engagement', table:'marketing_gold.fact_consumer_engagement', a:'Consumer interactions across owned channels', kpis:['Engaged consumers','Click-through rate','Conversion rate'], times:['Engagement date'], grain:{Product:'Brand',Customer:'Customer',Geography:'Country',Time:'Daily'}}
+  ],
+  Finance:[
+    {k:'ledger', n:'General ledger', table:'finance_gold.fact_general_ledger', a:'Posted financial transactions by account and period', kpis:['Actual amount','Budget variance','Operating expense'], times:['Posting date','Fiscal period'], grain:{Product:'Brand',Customer:'Banner',Geography:'Country',Time:'Monthly'}},
+    {k:'profit', n:'Profitability', table:'finance_gold.fact_profitability', a:'Revenue, cost and margin by business segment', kpis:['Net revenue','Gross profit','Gross margin'], times:['Accounting date'], grain:{Product:'Brand',Customer:'Banner',Geography:'Country',Time:'Monthly'}},
+    {k:'capital', n:'Working capital', table:'finance_gold.fact_working_capital', a:'Receivables, payables and inventory balances', kpis:['Days sales outstanding','Days payable outstanding','Inventory days'], times:['Snapshot date'], grain:{Product:'Brand',Customer:'Customer',Geography:'Country',Time:'Monthly'}}
+  ],
+  'R&D':[
+    {k:'development', n:'Product development', table:'rd_gold.fact_product_development', a:'Development milestones and portfolio progress', kpis:['Cycle time','Milestones completed','Projects on track'], times:['Milestone date'], grain:{Product:'SKU',Customer:'Global',Geography:'Global',Time:'Daily'}},
+    {k:'claims', n:'Claims evidence', table:'rd_gold.fact_claims_evidence', a:'Consumer claims and supporting studies', kpis:['Claims approved','Evidence coverage','Approval cycle time'], times:['Submission date','Approval date'], grain:{Product:'Brand',Customer:'Global',Geography:'Country',Time:'Daily'}},
+    {k:'regulatory', n:'Regulatory submissions', table:'rd_gold.fact_regulatory_submission', a:'Submission status and approval outcomes', kpis:['Submissions approved','Approval rate','Days to approval'], times:['Submission date','Decision date'], grain:{Product:'SKU',Customer:'Global',Geography:'Country',Time:'Daily'}}
+  ],
+  HR:[
+    {k:'headcount', n:'Workforce snapshot', table:'hr_gold.fact_headcount', a:'Employee and FTE snapshot by organisation', kpis:['Headcount','FTE','Vacancy rate'], times:['Snapshot date'], grain:{Product:'Global',Customer:'Global',Geography:'Country',Time:'Monthly'}},
+    {k:'talent', n:'Talent acquisition', table:'hr_gold.fact_talent_acquisition', a:'Requisitions, candidates and hiring outcomes', kpis:['Time to hire','Offers accepted','Open requisitions'], times:['Requisition date','Hire date'], grain:{Product:'Global',Customer:'Global',Geography:'Country',Time:'Daily'}},
+    {k:'absence', n:'Time and absence', table:'hr_gold.fact_time_absence', a:'Employee absence and leave events', kpis:['Absence days','Absence rate','Leave cases'], times:['Absence date'], grain:{Product:'Global',Customer:'Global',Geography:'Country',Time:'Daily'}}
+  ],
+  Legal:[
+    {k:'matter', n:'Matter and spend', table:'legal_gold.fact_matter_spend', a:'Legal matters, invoices and external counsel spend', kpis:['External legal spend','Open matters','Average matter cost'], times:['Invoice date','Matter open date'], grain:{Product:'Global',Customer:'Global',Geography:'Country',Time:'Monthly'}},
+    {k:'hold', n:'Legal holds', table:'legal_gold.fact_legal_hold', a:'Legal hold activity and custodian responses', kpis:['Active holds','Response rate','Days to acknowledge'], times:['Hold issue date','Response date'], grain:{Product:'Global',Customer:'Global',Geography:'Country',Time:'Daily'}},
+    {k:'benchmark', n:'External benchmarking', table:'legal_gold.fact_external_benchmark', a:'External legal cost and performance benchmarks', kpis:['Spend variance','Rate variance','Cycle-time benchmark'], times:['Benchmark period'], grain:{Product:'Global',Customer:'Global',Geography:'Country',Time:'Monthly'}}
+  ]
+};
+function userDomains(){ return (onb.domains||[]).filter(d=>USER_DOMAIN_FACTS[d]); }
+function availableFacts(){ return userDomains().flatMap(domain=>(USER_DOMAIN_FACTS[domain]||[]).map(f=>Object.assign({domain},f))); }
+function selectedFacts(){ return availableFacts().filter(f=>!!B.facts[f.k]); }
+function ensureFactChoices(){
+  selectedFacts().forEach(f=>{
+    if(!Array.isArray(B.kpis[f.k])) B.kpis[f.k]=f.kpis.slice();
+    if(!B.times[f.k]) B.times[f.k]=f.times[0]||'';
+  });
+}
+window.v21Domain = d => {
+  const domains=onb.domains||(onb.domains=[]), i=domains.indexOf(d);
+  if(i>=0){ domains.splice(i,1); (USER_DOMAIN_FACTS[d]||[]).forEach(f=>delete B.facts[f.k]); }
+  else domains.push(d);
+  B.published=false;
+  renderONB();
+};
+window.v21FactToggle = k => { B.facts[k]=!B.facts[k]; B.published=false; ensureFactChoices(); renderONB(); };
+window.v21KpiToggle = (fact,kpi) => { const f=availableFacts().find(x=>x.k===fact); if(!f)return; if(!Array.isArray(B.kpis[fact]))B.kpis[fact]=f.kpis.slice(); const i=B.kpis[fact].indexOf(kpi); if(i>=0)B.kpis[fact].splice(i,1); else B.kpis[fact].push(kpi); renderONB(); };
+window.v21Time = (fact,value) => { B.times[fact]=value; };
 function matchNts(){ const on=Object.keys(B.dims).filter(k=>B.dims[k]);
   const eq=(a)=>on.length===a.length&&a.every(x=>on.includes(x));
   if(eq(['market','brand'])) return {ok:true, t:'Weights · Market × Brand'};
   if(eq(['country','category'])) return {ok:true, t:'Weights · Country × Category'};
   const names={market:'Market',brand:'Brand',category:'Category',country:'Country',banner:'Banner'};
   return {ok:false, t: on.length? `No weight (NTS) table covers ${on.map(k=>names[k]).join(' + ')}. Nearest: Market + Brand.` : 'Pick at least one dimension.'}; }
-function aside(notes){ return `<aside class="v21-aside"><div class="v21-aside-h">What’s still valid ${tag('new')}</div><div class="v21-aside-s">Worked out from the published catalog for what you picked so far.</div>${notes.map(n=>`<div class="v21-note">${pill(n[0],n[1])}<span>${n[2]}</span></div>`).join('')}</aside>`; }
 window.v21B = (k,v) => { const p=k.split('.'); if(p.length===2) B[p[0]][p[1]]=v; else B[k]=v; renderONB(); };
 window.v21BTog = (grp,k) => { B[grp][k]=!B[grp][k]; renderONB(); };
 const EXP_LEVELS = { Product:['SKU','Sub Brand','Brand','Sub Category','C4 Category'], Customer:['Store','Customer','Banner','Inc','Channel'], Geography:['City','State','Country','Region'], Time:['Daily','Weekly','Monthly','Yearly'] };
-const ACTUAL = { Product:{otif:'SKU',ship:'SKU'}, Customer:{otif:'Customer',ship:'Customer'}, Geography:{otif:'Country',ship:'Country'}, Time:{otif:'Daily',ship:'Daily'} };
 
 function uFacts(){
-  return `${banner('changed', `<b>Use cases are built from the published domain catalog only.</b> No catalogue/schema fetching, no notebook access and no table picking here — the domain owner did that once in Admin. You pick the business facts you need; facts from other domains are greyed out with the reason. Replaces <b>Table selection</b>. <b>There is no table step either:</b> the dimensions and levels you can choose later come from what each fact’s view can reach.`)}
-  <div class="v21-cols"><div>
-  <h2 class="onb-h">Facts</h2>
-  ${onbDescribeCard()}
-  <div class="onb-sec"><div class="v21-sec-h"><div class="onb-sec-h" style="margin:0">Pick facts</div>${pill('info','Supply Chain & Operations · catalog v5')}</div><div class="onb-sec-note" style="margin-top:4px">Published facts, by business name. A use case uses one domain.</div>
-    <div class="v21-grid2">${FACTS.map(f=>`<div class="v21-opt ${B.facts[f.k]?'on':''}" onclick="v21BTog('facts','${f.k}')"><span class="onb-check-box"></span><div><div class="v21-opt-t">${f.n}</div><div class="v21-opt-s">${f.a}</div></div></div>`).join('')}
-      <div class="v21-opt dis"><span class="onb-check-box"></span><div><div class="v21-opt-t">Sell-out weekly ${pill('mut','Commercial')}</div><div class="v21-opt-s">Not offered: facts must come from one domain.</div></div></div></div></div>
-  </div>${aside([['ok','Offered','Facts published in Supply Chain &amp; Operations'],['bad','Blocked','Commercial and Marketing facts — one domain per use case'],['info','Info','Owner and domain are pre-filled from your profile'],['vio','Removed','Tables &amp; roles step — options come from each fact’s view; roles are chosen only where a fact has two routes']])}</div>
+  const domains=userDomains(), facts=availableFacts(), domainLabel=domains.length?domains.join(', '):'No domain selected';
+  return `<div class="v21-cols"><div>
+  <h2 class="onb-h">Fact Tables</h2>
+  <div class="onb-sec">
+    <div class="onb-sec-h">Use case</div>
+    <div class="onb-sec-note">Name the use case, select one or more domains and add a short description.</div>
+    <label class="onb-flabel">Use case name</label>
+    <input class="onb-input" placeholder="e.g. OTIF — On-time in-full" value="${E(onb.ucName)}" oninput="onbSetUcName(this.value)">
+    <label class="onb-flabel" style="margin-top:16px">Domain</label>
+    <div class="nuc-chips">${Object.keys(USER_DOMAIN_FACTS).map(d=>{const c=nucDomColor(d),on=domains.includes(d);return `<span class="nuc-chip ${on?'on':''}" ${on?`style="background:${c};border-color:${c};color:#fff"`:''} onclick="v21Domain('${d.replace(/'/g,"\\'")}')"><span class="nuc-cdot" style="background:${on?'#fff':c}"></span>${E(d)}</span>`;}).join('')}</div>
+    <div class="onb-sec-note" style="margin:8px 0 0">Fact tables from every selected domain are shown below.</div>
+    <label class="onb-flabel" style="margin-top:16px">Description</label>
+    <textarea class="nuc-textarea" placeholder="Describe what this use case measures and how it will be used…" oninput="onbSetDesc(this.value)">${E(onb.desc)}</textarea>
+  </div>
+  <div class="onb-sec"><div class="v21-sec-h"><div class="onb-sec-h" style="margin:0">Fact Tables</div>${pill('info',`${E(domainLabel)} · ${facts.length} available`)}</div><div class="onb-sec-note" style="margin-top:4px">Select any fact tables required for this use case.</div>
+    ${facts.length?`<div class="v21-grid2">${facts.map(f=>`<div class="v21-opt ${B.facts[f.k]?'on':''}" onclick="v21FactToggle('${f.k}')"><span class="onb-check-box"></span><div><div class="v21-opt-t">${E(f.n)} ${pill('mut',E(f.domain))}</div><div class="v21-opt-s mono">${E(f.table)}</div><div class="v21-opt-s">${E(f.a)}</div></div></div>`).join('')}</div>`:'<div class="v22-empty">Select at least one domain to see its fact tables.</div>'}
+    <div class="onb-kpi-count">${selectedFacts().length} of ${facts.length} fact table${facts.length===1?'':'s'} selected</div>
+  </div></div>
   ${onbFooter()}`; }
 function uTables(){
   const both=B.facts.otif&&B.facts.ship;
@@ -7204,40 +7264,36 @@ function uTables(){
     <div class="v21-opt on" style="cursor:default"><span class="onb-check-box"></span><div><div class="v21-opt-t">Calendar ${pill('mut','Required for time')}</div><div class="v21-opt-s">Day, week, month, year</div></div></div>
     <div class="v21-opt dis"><span class="onb-check-box"></span><div><div class="v21-opt-t">Order attributes ${pill('bad','Not offered')}</div><div class="v21-opt-s">Not reachable from Shipment lines.</div></div></div>
    </div></div>
-  </div>${aside([['ok','Offered','Product hierarchy, Customer, Country, Calendar — '+(both?'both facts reach them':'your fact reaches them')],['bad','Blocked','Order attributes: not reachable from Shipment lines'],['info','Role','Customer is reached as Sold-to and Ship-to on OTIF']])}</div>
+  </div></div>
   ${onbFooter()}`; }
 function uKpis(){
   const sel=(opts,cur,k)=>`<span class="onb-select-wrap"><select class="onb-select" onchange="v21B('${k}',this.value)">${opts.map(o=>`<option ${o===cur?'selected':''}>${o}</option>`).join('')}</select></span>`;
-  return `${banner('changed', `<b>KPIs and time columns come from the published catalog</b> (columns the steward marked as KPI or time), per fact — no ticking raw columns. History and Freshness targets are set here per use case.`)}
-  <div class="v21-cols"><div>
+  const facts=selectedFacts(); ensureFactChoices();
+  return `<div class="v21-cols"><div>
   <h2 class="onb-h">KPIs &amp; time</h2>
-  <div class="v21-grid2">
-   <div class="onb-sec" style="margin:0"><div class="onb-sec-h">OTIF order lines</div><div class="onb-sec-note">KPIs</div>
-    <div class="onb-tablelist">${['On-time in-full flag','Units delivered by requested date','Final confirmed quantity'].map((x,i)=>`<label class="onb-check ${i<2?'on':''}" style="font-family:inherit"><input type="checkbox" ${i<2?'checked':''}><span class="onb-check-box"></span><span class="onb-check-lbl">${x}</span></label>`).join('')}</div>
-    <label class="onb-flabel" style="margin-top:14px">Time column</label><span class="onb-select-wrap"><select class="onb-select"><option>Expected requested delivery date</option><option>First planned delivery date</option></select></span></div>
-   <div class="onb-sec" style="margin:0"><div class="onb-sec-h">Shipment lines</div><div class="onb-sec-note">KPIs</div>
-    <div class="onb-tablelist">${['Ordered quantity','Confirmed quantity'].map((x,i)=>`<label class="onb-check ${i<2?'on':''}" style="font-family:inherit"><input type="checkbox" checked><span class="onb-check-box"></span><span class="onb-check-lbl">${x}</span></label>`).join('')}</div>
-    <label class="onb-flabel" style="margin-top:14px">Time column</label><span class="onb-select-wrap"><select class="onb-select"><option>Ship date</option></select></span></div>
-  </div>
+  ${facts.length?`<div class="v21-grid2">${facts.map(f=>`<div class="onb-sec" style="margin:0"><div class="onb-sec-h">${E(f.n)} ${pill('mut',E(f.domain))}</div><div class="onb-sec-note mono">${E(f.table)}</div><div class="onb-sec-note">KPIs</div>
+    <div class="onb-tablelist">${f.kpis.map(k=>{const on=B.kpis[f.k].includes(k);return `<label class="onb-check ${on?'on':''}" style="font-family:inherit"><input type="checkbox" ${on?'checked':''} onchange="v21KpiToggle('${f.k}','${k.replace(/'/g,"\\'")}')"><span class="onb-check-box"></span><span class="onb-check-lbl">${E(k)}</span></label>`;}).join('')}</div>
+    <label class="onb-flabel" style="margin-top:14px">Time column</label><span class="onb-select-wrap"><select class="onb-select" onchange="v21Time('${f.k}',this.value)">${f.times.map(t=>`<option ${t===B.times[f.k]?'selected':''}>${E(t)}</option>`).join('')}</select></span></div>`).join('')}</div>`:`<div class="v22-empty">No fact tables selected. Go back and select at least one fact table.</div>`}
   <div class="onb-sec" style="margin-top:18px"><div class="onb-sec-h">Targets</div><div class="v21-grid2">
     <div><label class="onb-flabel">History · required at</label>${sel(['1 year','2 years','3 years','5+ years'],B.hist,'hist')}</div>
     <div><label class="onb-flabel">Freshness · required at</label>${sel(['Real-time','Daily','Weekly','Monthly'],B.fresh,'fresh')}</div></div></div>
-  </div>${aside([['ok','Offered','KPI and time columns per fact'],['info','Info','Each fact applies the time window to its own date']])}</div>
+  </div></div>
   ${onbFooter()}`; }
 function roleCell(){ return `<div style="margin-top:6px"><span class="onb-select-wrap" style="display:inline-block;min-width:190px"><select class="onb-select sm" onchange="v21B('role',this.value)"><option value="sold_to" ${B.role==='sold_to'?'selected':''}>Sold-to (default)</option><option value="ship_to" ${B.role==='ship_to'?'selected':''}>Ship-to on OTIF · Sold-to on Shipments</option></select></span><div class="adm-help" style="margin:4px 0 0">Asked only because OTIF reaches Customer two ways.</div></div>`; }
 function uGrain(){
   const rank=(v,l)=>EXP_LEVELS[v].indexOf(l);
-  const rows=Object.keys(EXP_LEVELS).filter(v=>v!=='Geography'||B.geo).map(v=>{ const exp=B.exp[v], ao=ACTUAL[v].otif, as=ACTUAL[v].ship, met=rank(v,exp)>=Math.max(rank(v,ao),rank(v,as));
-    return `<tr><td><b>${v}</b>${v==='Customer'?roleCell():''}</td>
+  const facts=selectedFacts();
+  const rows=Object.keys(EXP_LEVELS).filter(v=>v!=='Geography'||B.geo).map(v=>{ const exp=B.exp[v], actual=facts.map(f=>(f.grain||{})[v]||'Not mapped'), actualRanks=actual.map(a=>rank(v,a)).filter(x=>x>=0), met=!actualRanks.length||rank(v,exp)>=Math.max(...actualRanks);
+    return `<tr><td><b>${v}</b>${v==='Customer'&&userDomains().includes('Operations')?roleCell():''}</td>
       <td><span class="onb-select-wrap" style="display:inline-block;min-width:160px"><select class="onb-select sm" onchange="v21B('exp.${v}',this.value)">${EXP_LEVELS[v].map(l=>`<option ${l===exp?'selected':''}>${l}</option>`).join('')}</select></span></td>
-      <td>${B.facts.otif?'available down to '+ao:'—'}</td><td>${B.facts.ship?'available down to '+as:'—'}</td>
+      ${actual.map(a=>`<td>available down to ${E(a)}</td>`).join('')}
       <td>${met?'<span class="adm-state success">Met</span>':'<span class="adm-state low">Not met</span><div class="adm-help" style="margin:4px 0 0">No fact reaches this level. Kept, with a warning.</div>'}</td></tr>`; }).join('');
   return `${banner('changed', `<b>Grain and Expected grain merge into one step.</b> Each fact’s actual grain is worked out from the published catalog (the finest level it reaches), so you only state the grain you need. An unmet level is allowed with a warning. Replaces today’s per-table <b>Grain</b> and <b>Expected grain</b> steps. Where a fact reaches a vertical through two roles (Customer as sold-to or ship-to on OTIF), the role is chosen right here, with the steward’s default pre-selected.`)}
   <div class="v21-cols"><div>
   <h2 class="onb-h">Expected grain</h2>
   <div class="onb-sec"><div class="onb-sec-h">Verticals every chosen fact has a level for</div><div class="onb-sec-note">Expected grain defaults to the coarsest of the facts' actual grains.</div>
-  <div class="v21-tw"><table class="adm-vtab"><thead><tr><th>Vertical</th><th>Expected grain</th><th>OTIF order lines</th><th>Shipment lines</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div>
-  </div>${aside([['ok','Offered','Product, Customer, Geography, Time — every fact has a level'],['bad','Blocked','Other · Order type: not on Shipment lines'],['info','Role','Customer: Sold-to (default) or Ship-to on OTIF'],['info','Info','Pick a finer level than any fact has and you keep it, with a warning']])}</div>
+  <div class="v21-tw"><table class="adm-vtab"><thead><tr><th>Vertical</th><th>Expected grain</th>${facts.map(f=>`<th>${E(f.n)}</th>`).join('')}<th></th></tr></thead><tbody>${rows}</tbody></table></div></div>
+  </div></div>
   ${onbFooter()}`; }
 function uGroup(){
   const m=matchNts(), names={market:'Market',brand:'Brand',category:'Category',country:'Country',banner:'Banner'};
@@ -7251,46 +7307,37 @@ function uGroup(){
      <span class="nuc-chip" style="opacity:.55;cursor:not-allowed;border-style:dashed" title="Not on Shipment lines">Order type · not on Shipment lines</span></div>
    <div class="adm-help">Roles are shown only where a fact reaches an attribute two ways. <a class="adm-link" onclick="v21B('role','${B.role==='ship_to'?'sold_to':'ship_to'}')">${B.role==='ship_to'?'Use sold-to on every fact':'Set a role per fact (OTIF ship-to, Shipments sold-to)'}</a></div>
    <div style="margin-top:14px">${m.ok?`<div class="onb-appr approved"><div><div class="onb-appr-t">✓ Matched · ${m.t}</div><div class="onb-appr-s">Both facts reach these dimensions in the value form the table uses.</div></div></div>`:`<div class="onb-appr pending"><div><div class="onb-appr-t">Blocked</div><div class="onb-appr-s">${m.t}</div></div><button class="onb-btn" onclick="V21.b.dims={market:true,brand:true,category:false,country:false,banner:false};v21Re()">Use Market + Brand</button></div>`}</div></div>
-  </div>${aside([m.ok?['ok','Matched',E(m.t)]:['bad','Blocked',E(m.t)],['info','NTS tables','Market × Brand, Country × Category'],['bad','Blocked','Order type: not on Shipment lines']])}</div>
+  </div></div>
   ${onbFooter()}`; }
-window.v21Publish = function(){ B.published=true; onb.heatmap.generated=true; try{ onbHmTreeStore=nucHmBuildTree(); }catch(e){} onb.formStep=6; renderONB(); window.scrollTo(0,0); f6Toast('Published · scoring started. It now appears on the Heatmap.'); };
+window.v21Publish = function(){ B.published=true; onb.heatmap.generated=true; try{ onbHmTreeStore=nucHmBuildTree(); }catch(e){} onb.formStep=6; renderONB(); window.scrollTo(0,0); f6Toast('Heat map generated.'); };
 function uPublish(){
   const m=matchNts(), names={market:'Market',brand:'Brand',category:'Category',country:'Country',banner:'Banner'};
   const gb=Object.keys(B.dims).filter(k=>B.dims[k]).map(k=>names[k]).join(' + ')||'None';
-  const facts=FACTS.filter(f=>B.facts[f.k]).map(f=>f.n).join(', ');
+  const selected=selectedFacts(), facts=selected.map(f=>`<b>${E(f.n)}</b> ${pill('mut',E(f.domain))}<div class="adm-help mono" style="margin:2px 0 8px">${E(f.table)}</div>`).join('');
+  ensureFactChoices();
+  const kpiTime=selected.map(f=>`<b>${E(f.n)}</b> ${pill('mut',E(f.domain))}<div class="adm-help" style="margin:2px 0 8px">${(B.kpis[f.k]||[]).map(E).join(', ')||'No KPIs selected'} · Time column: ${E(B.times[f.k]||'No time column')}</div>`).join('');
   const kv=(k,v)=>`<div class="adm-kv"><span>${k}</span><div>${v}</div></div>`;
-  return `${banner('changed', `<b>No joins or pipelines run at this step any more.</b> Today’s <b>AI validation</b> executed joins per use case; in v0.21 every join was confirmed once per domain and each fact already has its flattened view. Publishing re-checks the choices, pins the catalog and view versions, and hands the use case to the existing scoring engine. <b>No admin approval</b> is needed to publish a use case. How scores are calculated stays in the existing engine.`)}
-  <div class="v21-cols"><div>
+  return `<div class="v21-cols"><div>
   <h2 class="onb-h">Publish</h2>
-  ${m.ok?`<div class="onb-appr approved" style="margin-bottom:16px"><div><div class="onb-appr-t">✓ Valid · ready to publish</div><div class="onb-appr-s">Every choice still holds against catalog v5.</div></div></div>`:`<div class="onb-appr pending" style="margin-bottom:16px"><div><div class="onb-appr-t">Not valid</div><div class="onb-appr-s">Group-by doesn't match a weight (NTS) table. Go back to Group-by.</div></div><button class="onb-btn" onclick="onbGoStep(4)">Fix group-by</button></div>`}
+  <div class="onb-dssub" style="margin-bottom:18px">Review all selected use-case data before generating the heat map.</div>
   <div class="onb-sec">
-    ${kv('Use case', E(onb.ucName||'OTIF readiness by market and brand'))}${kv('Facts', facts)}
-    ${kv('Roles', B.role==='ship_to'?'Customer: Ship-to on OTIF order lines, Sold-to on Shipment lines (set per fact)':'Customer: Sold-to on both facts (steward default)')}
-    ${kv('KPIs &amp; time','On-time in-full flag, Units delivered by requested date · Expected requested delivery date | Ordered quantity, Confirmed quantity · Ship date')}
+    ${kv('Use case', E(onb.ucName||'OTIF readiness by market and brand'))}
+    ${kv('Description', E(onb.desc||'No description provided'))}
+    ${kv('Domains', userDomains().map(E).join(', '))}
+    ${kv('Fact Tables', facts)}
+    ${userDomains().includes('Operations')?kv('Roles', B.role==='ship_to'?'Customer: Ship-to on OTIF order lines, Sold-to on Shipment lines (set per fact)':'Customer: Sold-to on selected Operations fact tables (steward default)'):''}
+    ${kv('KPIs &amp; time',kpiTime)}
     ${kv('Expected grain', Object.keys(B.exp).filter(v=>v!=='Geography'||B.geo).map(v=>`${v} at ${B.exp[v]}`).join(' · '))}
     ${kv('Group-by', `${gb} ${m.ok?pill('ok','NTS matched'):pill('bad','No NTS match')}`)}
     ${kv('Targets', `History ${B.hist} · Freshness ${B.fresh}`)}
-    ${kv('Pinned on publish','Supply Chain &amp; Operations catalog v5 · the two facts’ current views')}
   </div>
-  <div class="onb-sec"><div class="onb-sec-h">What happens next</div>
-    <div class="v21-flow"><span class="b">Publish</span><span class="a">→</span><span class="b">Scoring request built</span><span class="a">→</span><span class="b">Existing scoring engine scores each fact on its own view</span><span class="a">→</span><span class="b">Fact results unioned · use case takes the lowest fact score</span><span class="a">→</span><span class="b">Shown on Heatmap</span></div>
-    <div class="adm-help">Re-scored after each refresh of a table its views read. A failed run retries and alerts; the last good result stays visible.</div>
-    <details style="margin-top:10px"><summary class="adm-link" style="text-decoration:none;cursor:pointer">Details · scoring request (DS engineer only)</summary>
-<pre class="v21-code">{ "usecase": "OTIF readiness by market and brand", "version": 1, "combine": "lowest",
-  "group_by": ["market", "brand"],
-  "nts": { "table": "uc_dmp_data_sufficiency_01_dev.dev.dimension_weights", "keys": { "market": "market_code", "brand": "brand_code" } },
-  "facts": [
-    { "view": "uc_dmp.views.supply_chain__otif_fm_detl__v5", "market": "${B.role==='ship_to'?'ship_to':'sold_to'}__market_code", "brand": "product__brand_code", "time": "EXPTD_RQST_DELV_DTTM" },
-    { "view": "uc_dmp.views.supply_chain__otif_fact_shipment__v2", "market": "sold_to__market_code", "brand": "product__brand_code", "time": "SHIP_DT" } ],
-  "history": "${B.hist}", "freshness": "${B.fresh}" }</pre>
-    <div class="adm-help">Field names to be aligned with what the existing scoring engine takes.</div></details>
-  </div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="onb-btn">Save draft</button><button class="onb-btn">Test run</button><button class="onb-btn primary" ${m.ok?'':'disabled style="opacity:.5"'} onclick="v21Publish()">Publish</button></div>
-  </div>${aside([m.ok?['ok','Valid','Every choice still holds']:['bad','Invalid','Group-by needs fixing'],['info','On publish','Versions are pinned, scoring starts, the use case appears on the Heatmap'],['vio','Removed','Admin approval of use cases']])}</div>
-  ${onbFooter()}`; }
+  </div></div>
+  <div class="onb-footer"><button class="onb-btn" onclick="onbPrev()">${BACK} Previous</button><div class="onb-footer-right"><button class="onb-btn primary" ${m.ok?'':'disabled'} onclick="v21Publish()">Generate Heat map</button></div></div>`; }
 window.onbFormBody = function(){ if(!V.on) return O.onbFormBody();
   switch(onbKey()){ case 'v21facts': return uFacts(); case 'v21tables': return uTables(); case 'v21kpis': return uKpis(); case 'v21grain': return uGrain(); case 'v21group': return uGroup(); case 'v21pub': return uPublish(); case 'heat': return onbHeatStep(); default: return O.onbFormBody(); } };
 window.onbNext = function(){ if(!V.on||onbIsAdmin()||onb.phase!=='form') return O.onbNext();
+  if(onbKey()==='v21facts'&&!userDomains().length){ f6Toast('Select at least one domain to continue.'); return; }
+  if(onbKey()==='v21facts'&&!selectedFacts().length){ f6Toast('Select at least one fact table to continue.'); return; }
   if(onbKey()==='v21group'&&!matchNts().ok){ f6Toast('Pick a group-by that matches a weight (NTS) table first.'); return; }
   if(onbKey()==='v21pub'&&!B.published){ f6Toast('Publish the use case first.'); return; }
   return O.onbNext(); };

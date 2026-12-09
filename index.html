@@ -6469,6 +6469,27 @@ renderFlow6();
 .onb-btn:disabled{cursor:not-allowed;opacity:.45;pointer-events:none}
 @media(max-width:640px){.v21-dim-weight-row{grid-template-columns:1fr}}
 
+/* Domain validation v0.22 — KPI, mapping and view-definition workflow */
+.v22-val-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #E0E4EA;border-radius:12px;overflow:hidden;background:#F7F8FA;margin-bottom:18px}
+.v22-val-tab{border:0;border-right:1px solid #E0E4EA;background:transparent;padding:13px 16px;color:#667085;font:inherit;font-size:13px;font-weight:700;cursor:pointer;text-align:center}
+.v22-val-tab:last-child{border-right:0}.v22-val-tab:hover{color:#001DCA;background:#F3F6FF}.v22-val-tab.on{color:#001DCA;background:#fff;box-shadow:inset 0 -3px 0 #001DCA}
+.v22-fact-card{border:1px solid #E1E5EA;border-radius:16px;background:#fff;margin-bottom:16px;overflow:hidden}
+.v22-fact-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:16px 18px;background:#F8FAFC;border-bottom:1px solid #E7E9EE;flex-wrap:wrap}
+.v22-fact-title{font-size:15px;font-weight:800;color:#101828}.v22-fact-sub{font-size:11.5px;color:#667085;margin-top:3px;font-family:'Menlo',ui-monospace,monospace;word-break:break-all}
+.v22-card-body{padding:16px 18px}.v22-empty{padding:20px;text-align:center;color:#667085;border:1px dashed #CDD3DD;border-radius:12px;background:#FAFBFC}
+.v22-edit-row{display:grid;grid-template-columns:minmax(150px,1fr) minmax(240px,2fr) auto;gap:9px;align-items:start;padding:12px;background:#F8FAFF;border-top:1px solid #E4EAFB}
+.v22-textarea{width:100%;min-height:116px;resize:vertical;border:1px solid #D9DDE3;border-radius:10px;padding:11px 12px;font:12px/1.55 'Menlo',ui-monospace,monospace;color:#101828;background:#fff;outline:none}
+.v22-textarea:focus{border-color:#001DCA;box-shadow:0 0 0 3px rgba(0,29,202,.1)}
+.v22-inline-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.v22-inline-actions .onb-btn{padding:7px 14px;font-size:12px}
+.v22-next{display:flex;justify-content:flex-end;margin-top:20px}.v22-next .onb-btn{min-width:120px;justify-content:center}
+.v22-section-title{font-size:16px;font-weight:800;color:#101828;margin:24px 0 5px}.v22-section-note{font-size:12.5px;color:#667085;margin-bottom:14px}
+.v22-status{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:11px 13px;border-radius:10px;font-size:12.5px;line-height:1.45}
+.v22-status.success{background:#F1FAF4;border:1px solid #B7DECD;color:#1E6B4E}.v22-status.failed{background:#FFF5F4;border:1px solid #E7C0BC;color:#9C312A}.v22-status.pending{background:#F7F8FA;border:1px solid #E1E5EA;color:#667085}
+.v22-view-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.v22-view-actions .onb-btn{padding:8px 17px}
+.v22-summary-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:19px 22px;border:1px solid #B7DECD;border-radius:14px;background:#F1FAF4;margin-bottom:18px;flex-wrap:wrap}.v22-summary-hero h3{font-size:17px;color:#175C42;margin-bottom:4px}.v22-summary-hero p{font-size:12.5px;color:#3D7561}
+.v22-readonly .adm-sum-h{margin-bottom:10px}.v22-readonly .adm-item{padding:10px 0}.v22-readonly a{color:#001DCA;text-decoration:underline}
+@media(max-width:760px){.v22-val-tabs{grid-template-columns:1fr}.v22-val-tab{border-right:0;border-bottom:1px solid #E0E4EA}.v22-edit-row{grid-template-columns:1fr}}
+
 </style>
 <script>
 /* ═══════════ DESIGN v0.21 OVERLAY ═══════════
@@ -6541,7 +6562,8 @@ window.admValidateGo = function(){ if(!V.on) return O.admValidateGo(); admSoftCo
 window.admSummary = function(d, mode){ const h=O.admSummary(d, mode); return V.on ? h.replace(/admGo\((\d)\)/g, (m,n)=>`admGo(${ADM_MAP[n]||n})`) : h; };
 window.admStepper = function(){ if(!V.on) return O.admStepper();
   return `<div class="onb-steps onb-fsteps adm-steps">${ADM_V21.map(([s,k],idx)=>{ const n=idx+1;
-    return `${idx?`<div class="onb-sline ${n<=adm.step?'on':''}"></div>`:''}<div class="onb-s clickable ${n===adm.step?'current':''} ${n<=adm.step?'active':''}" onclick="admGo(${n})" title="${s}"><span class="onb-sd">${n<adm.step?'✓':n}</span><span class="onb-sl">${s}${tag(k)}</span></div>`; }).join('')}</div>`; };
+    const can=n!==8||V.v.published||((admDom()||{}).status==='published');
+    return `${idx?`<div class="onb-sline ${n<=adm.step?'on':''}"></div>`:''}<div class="onb-s ${can?'clickable':''} ${n===adm.step?'current':''} ${n<=adm.step?'active':''}" ${can?`onclick="admGo(${n})"`:''} title="${can?s:'Publish after all view definitions pass validation'}"><span class="onb-sd">${n<adm.step?'✓':n}</span><span class="onb-sl">${s}${tag(k)}</span></div>`; }).join('')}</div>`; };
 
 const ADM_BODY = [
   () => admStep1(),
@@ -6551,7 +6573,7 @@ const ADM_BODY = [
   () => admStep4(),
   () => stepHydration(),
   () => stepValidation(),
-  () => publishExtra() + admStep7()
+  () => v21PublishSummary()
 ];
 window.admWizard = function(){ if(!V.on) return O.admWizard();
   const d=adm.draft, body=ADM_BODY[adm.step-1](), editable=[1,2,3,4,5].includes(adm.step);
@@ -6562,7 +6584,7 @@ window.admWizard = function(){ if(!V.on) return O.admWizard();
   ${editable?`<div class="adm-demo"><b>Demo mode:</b> every field is optional and you can move between steps freely. ${admGuide([['req','business rule to enforce later'],['rec','best practice']]).replace('adm-guide','adm-guide adm-guide-inline')}</div>`:''}
   ${body}
   <div class="onb-footer"><button class="onb-btn" onclick="${adm.step>1?'admBack()':'admExit()'}">${BACK} ${adm.step>1?'Back':'Cancel'}</button>
-    <div class="onb-footer-right">${adm.step<ADM_STEPS.length&&adm.step!==6?`<button class="onb-btn primary" onclick="admNext()">${adm.step===7?'Publish':adm.step===5?'Next: AI hydration':'Next'}</button>`:''}</div></div>`; };
+    <div class="onb-footer-right">${adm.step<ADM_STEPS.length&&adm.step!==6&&adm.step!==7?`<button class="onb-btn primary" onclick="admNext()">${adm.step===5?'Next: AI hydration':'Next'}</button>`:''}</div></div>`; };
 
 /* Step 2 · Tables (NEW) */
 const T_LIST = [
@@ -6592,9 +6614,10 @@ window.v21TSelect = (t,on) => { const a=V.t.selected||(V.t.selected=[]), i=a.ind
 window.v21TSearch = el => { const q=el.value.trim().toLowerCase(); V.t.query=el.value; const host=el.closest('.adm-ms-panel'); if(host) host.querySelectorAll('.v21-table-option').forEach(x=>x.hidden=!x.dataset.search.includes(q)); };
 function v21CatalogOptions(){ return ((adm.draft&&adm.draft.info.catalogs)||[]).slice(); }
 function v21SchemaOptions(catalog){ const out=[]; T_LIST.forEach(r=>{ const p=r[0].split('.'); if(p[0]===catalog&&p.length>2&&!out.includes(p[1]))out.push(p[1]); }); return out.length?out:['default']; }
-function v21SourceRows(){ const declared=v21CatalogOptions(); if(!Array.isArray(V.t.sources)||!V.t.sources.length)V.t.sources=[{catalog:declared[0]||'',schemas:[],open:false}]; V.t.sources.forEach(r=>{ if(!Array.isArray(r.schemas))r.schemas=r.schema?[r.schema]:[]; if(r.schemas.length>1)r.schemas=r.schemas.slice(0,1); if(r.catalog&&!declared.includes(r.catalog)){r.catalog='';r.schemas=[];} r.open=false; }); return V.t.sources; }
+function v21SourceRows(){ const declared=v21CatalogOptions(); if(!Array.isArray(V.t.sources)||!V.t.sources.length)V.t.sources=[{catalog:declared[0]||'',schemas:[],open:false}]; V.t.sources.forEach(r=>{ if(!Array.isArray(r.schemas))r.schemas=r.schema?[r.schema]:[]; if(r.catalog&&!declared.includes(r.catalog)){r.catalog='';r.schemas=[];} if(typeof r.open!=='boolean')r.open=false; }); return V.t.sources; }
 window.v21SourceCatalog=(k,v)=>{ const r=v21SourceRows()[k]; r.catalog=v; r.schemas=[]; r.open=false; V.t.fetched=false; V.t.selected=[]; renderONB(); };
-window.v21SourceSchema=(k,v)=>{ const r=v21SourceRows()[k]; r.schemas=v?[v]:[]; V.t.fetched=false; V.t.selected=[]; renderONB(); };
+window.v21SourceSchemaToggle=k=>{ const rows=v21SourceRows(), r=rows[k]; rows.forEach((x,i)=>{if(i!==k)x.open=false;}); r.open=!r.open; renderONB(); };
+window.v21SourceSchemaPick=(k,v,on)=>{ const r=v21SourceRows()[k], a=r.schemas, i=a.indexOf(v); if(on&&i<0)a.push(v); if(!on&&i>=0)a.splice(i,1); r.open=true; V.t.fetched=false; V.t.selected=[]; renderONB(); };
 window.v21SourceAdd=()=>{ v21SourceRows().push({catalog:'',schemas:[],open:false}); V.t.fetched=false; renderONB(); };
 window.v21SourceDel=k=>{ const rows=v21SourceRows(); rows.splice(k,1); if(!rows.length)rows.push({catalog:'',schemas:[],open:false}); V.t.fetched=false; V.t.selected=[]; renderONB(); };
 function v21AvailableTables(){ const pairs=v21SourceRows().flatMap(r=>r.schemas.map(s=>r.catalog+'|'+s)); return T_LIST.filter(r=>{ const p=r[0].split('.'), schema=p.length>2?p[1]:'default'; return pairs.includes(p[0]+'|'+schema); }); }
@@ -6613,10 +6636,10 @@ function stepTables(){
   <div class="onb-dshead"><h2 class="onb-h" style="margin:0">Tables</h2><div class="onb-dssub">Pick the tables this domain is built from. Only tables you can read are listed.</div></div>
   <div class="onb-sec">
     <div class="onb-sec-h">Unity Catalog sources</div>
-    <div class="onb-sec-note">Add catalogue and schema rows as needed. Each row supports a single schema.</div>
+    <div class="onb-sec-note">Add catalogue rows as needed. Select one or more schemas for each catalogue.</div>
     ${v21SourceRows().map((r,k,rows)=>{ const schemas=r.catalog?v21SchemaOptions(r.catalog):[]; return `<div class="v21-source-row">
       <div class="adm-f"><label class="onb-flabel">Catalogue name</label>${onbSel(v21CatalogOptions(),r.catalog,`v21SourceCatalog(${k},this.value)`,'Select catalogue')}</div>
-      <div class="adm-f"><label class="onb-flabel">Schema name</label>${r.catalog?onbSel(schemas,r.schemas[0]||'',`v21SourceSchema(${k},this.value)`,'Select schema'):`<span class="onb-select-wrap"><select class="onb-select sm" disabled><option>Select catalogue first</option></select></span>`}</div>
+      <div class="adm-f"><label class="onb-flabel">Schema name</label>${r.catalog?`<div class="adm-ms"><button type="button" class="onb-select sm adm-ms-btn" aria-expanded="${r.open}" onclick="v21SourceSchemaToggle(${k})"><span class="v21-selected-summary"><span>${r.schemas.length?`${r.schemas.length} schema${r.schemas.length===1?'':'s'} selected`:'Select schemas'}</span><span>⌄</span></span></button>${r.open?`<div class="adm-ms-panel">${schemas.map(s=>{const on=r.schemas.includes(s);return `<label class="onb-check ${on?'on':''}"><input type="checkbox" ${on?'checked':''} onchange="v21SourceSchemaPick(${k},'${E(s)}',this.checked)"><span class="onb-check-box"></span><span class="onb-check-lbl mono">${E(s)}</span></label>`;}).join('')}</div>`:''}</div>`:`<span class="onb-select-wrap"><select class="onb-select sm" disabled><option>Select catalogue first</option></select></span>`}</div>
       ${rows.length>1?`<button class="v21-source-remove" type="button" aria-label="Remove catalogue and schema" title="Remove" onclick="v21SourceDel(${k})">×</button>`:'<span></span>'}
       </div>`; }).join('')}
     <div class="onb-srcbtns"><button class="onb-btn onb-addrow" onclick="v21SourceAdd()">＋ Add catalogue</button><button class="onb-btn primary onb-fetch" onclick="v21TFetch()">Fetch tables</button></div>
@@ -6957,6 +6980,137 @@ function stepValidation(){
     <div><span class="n ok">1</span><div><div class="onb-appr-t" style="font-size:13.5px">Technical · DS engineer <span class="adm-status ok">Signed</span></div><div class="onb-appr-s">K. Das · joins, paths and view definitions</div></div></div>
     <div><span class="n ${V.v.signed?'ok':'cur'}">2</span><div style="flex:1"><div class="onb-appr-t" style="font-size:13.5px">Business · Data steward ${V.v.signed?'<span class="adm-status ok">Signed</span>':'<span class="adm-status info">Your turn</span>'}</div><div class="onb-appr-s">Dimension and level mapping, labels, default roles, population flags</div>${V.v.signed?'':`<button class="onb-btn primary" style="margin-top:10px;padding:8px 18px" onclick="v21VSign()">Sign off business meaning</button>`}</div></div>
   </div>`; }
+
+/* Domain Validation refresh — the written product brief supersedes the four-part reference screen. */
+V.v = {
+  tab:'kpis', kpis:{}, kpiEdit:null, kpiAdd:null,
+  dimSql:{}, sqlOpen:null, sqlEdit:null, verticalDetail:{}, verticalEdit:null,
+  viewSql:{}, viewEdit:null, viewStatus:{}, published:false
+};
+function v22Facts(){
+  const chosen=T_LIST.filter(r=>(V.t.selected||[]).includes(r[0])&&V.t.roles[r[0]]==='fact'&&!(r[6]==='block'&&V.t.removed));
+  return (chosen.length?chosen:T_LIST.slice(0,2)).map(r=>r[0]);
+}
+function v22FactName(t){ const r=T_LIST.find(x=>x[0]===t); return r?r[1]:short(t).replace(/_/g,' '); }
+function v22Dimensions(){
+  const rows=(adm.draft&&adm.draft.dims||[]).filter(x=>(x.name||'').trim());
+  return rows.length?rows:[
+    {id:'sample-market',name:'Market',def:'Country and market grouping used to compare delivery performance.'},
+    {id:'sample-customer',name:'Banner / Customer',def:'Retail banner and sold-to customer attributes.'},
+    {id:'sample-brand',name:'Brand',def:'Brand of the delivered product.'},
+    {id:'sample-category',name:'Category',def:'Product category of the delivered product.'}
+  ];
+}
+function v22VerticalRows(){
+  const out=[];
+  (adm.draft&&adm.draft.verts||[]).forEach((v,vi)=>(v.hiers||[]).forEach((h,hi)=>(h.levels||[]).forEach((l,li)=>out.push({
+    id:`v-${vi}-${hi}-${li}`,vertical:v.name||'Vertical',level:l,rank:li+1,
+    detail:`${(v.name||'vertical').replace(/\W+/g,'_').toLowerCase()}.${String(l).replace(/\W+/g,'_').toLowerCase()}`
+  }))));
+  return out.length?out:[
+    {id:'v-product-1',vertical:'Product',level:'SKU',rank:1,detail:'product.GMC_SKU_Code'},
+    {id:'v-product-2',vertical:'Product',level:'Brand',rank:2,detail:'product.B1_Brand_Code'},
+    {id:'v-customer-1',vertical:'Customer',level:'Customer',rank:1,detail:'sold_to.Sold_To_Unique_ID'},
+    {id:'v-time-1',vertical:'Time',level:'Daily',rank:1,detail:'CAST(f.EXPTD_RQST_DELV_DTTM AS DATE)'}
+  ];
+}
+function v22DefaultViewSql(t,idx){
+  const date=idx?'SHIP_DT':'EXPTD_RQST_DELV_DTTM';
+  return `CREATE OR REPLACE VIEW uc_dmp.views.${short(t)}_validated AS
+SELECT
+  f.*,
+  product.B1_Brand_Code AS product__brand_code,
+  sold_to.AG_Code AS sold_to__market_code,
+  CAST(f.${date} AS DATE) AS event_date
+FROM ${t} f
+LEFT JOIN uc_dmp_data_sufficiency_01_dev.dev.gmc_prod_master product
+  ON f.GMC_SKU_CODE = product.GMC_SKU_Code
+LEFT JOIN uc_dmp_data_sufficiency_01_dev.dev.soldto_customer_master sold_to
+  ON f.SOLD_TO_UNIQUE_ID = sold_to.Sold_To_Unique_ID${idx===1?'\n-- VALIDATION_ERROR: customer key is not unique and increases the fact row count':''};`;
+}
+function v22Ensure(){
+  const facts=v22Facts(), dims=v22Dimensions(), seed=[
+    [['OTIF %','Share of order lines delivered on time and in full.'],['On-Time %','Share delivered by the requested delivery date.'],['In-Full %','Share of ordered units delivered in full.']],
+    [['Shipment Completion %','Share of shipment lines completed successfully.'],['Average Transit Days','Average days between shipment and delivery.']]
+  ];
+  facts.forEach((f,fi)=>{
+    if(!V.v.kpis[f])V.v.kpis[f]=(seed[fi]||[['Record Count','Number of fact records in the reporting period.']]).map((x,i)=>({id:`k-${fi}-${i}`,name:x[0],def:x[1]}));
+    dims.forEach((d,di)=>{const key=f+'|'+d.id,col=String(d.name).replace(/\W+/g,'_');if(V.v.dimSql[key]===undefined)V.v.dimSql[key]=(fi===1&&di===1)?'':`SELECT DISTINCT f.${col.toUpperCase()} AS ${col.toLowerCase()}\nFROM ${f} f\nWHERE f.${col.toUpperCase()} IS NOT NULL;`;});
+    if(V.v.viewSql[f]===undefined)V.v.viewSql[f]=v22DefaultViewSql(f,fi);
+    if(!V.v.viewStatus[f])V.v.viewStatus[f]=fi===1?'failed':'success';
+  });
+  v22VerticalRows().forEach(r=>{if(V.v.verticalDetail[r.id]===undefined)V.v.verticalDetail[r.id]=r.detail;});
+}
+window.v21VTab=t=>{V.v.tab=t;V.v.kpiEdit=null;V.v.sqlEdit=null;V.v.verticalEdit=null;V.v.viewEdit=null;renderONB();window.scrollTo(0,0);};
+window.v22KpiEdit=(f,id)=>{V.v.kpiEdit=V.v.kpiEdit&&V.v.kpiEdit.f===f&&V.v.kpiEdit.id===id?null:{f,id};renderONB();};
+window.v22KpiSave=(f,id)=>{const row=(V.v.kpis[f]||[]).find(x=>x.id===id),el=document.getElementById('v22-kpi-'+id);if(row&&el&&el.value.trim()){row.def=el.value.trim();V.v.kpiEdit=null;renderONB();f6Toast('KPI definition updated.');}};
+window.v22KpiDelete=(f,id)=>{V.v.kpis[f]=(V.v.kpis[f]||[]).filter(x=>x.id!==id);renderONB();};
+window.v22KpiAdd=f=>{V.v.kpiAdd=V.v.kpiAdd===f?null:f;renderONB();};
+window.v22KpiCreate=f=>{const n=document.getElementById('v22-kpi-name'),d=document.getElementById('v22-kpi-def');if(!n||!n.value.trim()||!d||!d.value.trim()){f6Toast('Enter both the KPI name and definition.');return;}V.v.kpis[f].push({id:'k-'+Date.now().toString(36),name:n.value.trim(),def:d.value.trim()});V.v.kpiAdd=null;renderONB();f6Toast('KPI added.');};
+function v22KpiTab(){
+  return `${v22Facts().map(f=>`<section class="v22-fact-card"><div class="v22-fact-head"><div><div class="v22-fact-title">${E(v22FactName(f))}</div><div class="v22-fact-sub">${E(f)}</div></div><button class="onb-btn" style="padding:8px 16px" onclick="v22KpiAdd('${E(f)}')">＋ Add KPI</button></div>
+  <div class="v22-card-body"><div class="v21-tw"><table class="adm-vtab v21-tab"><thead><tr><th>KPI</th><th>Definition</th><th>Actions</th></tr></thead><tbody>
+  ${V.v.kpis[f].map(k=>`<tr><td><b>${E(k.name)}</b></td><td class="wrap">${E(k.def)}</td><td><div class="v22-inline-actions"><button class="onb-editbtn" onclick="v22KpiEdit('${E(f)}','${k.id}')">Edit</button><button class="onb-editbtn" onclick="v22KpiDelete('${E(f)}','${k.id}')">Delete</button></div></td></tr>
+  ${V.v.kpiEdit&&V.v.kpiEdit.f===f&&V.v.kpiEdit.id===k.id?`<tr><td colspan="3"><div class="v22-edit-row" style="grid-template-columns:1fr auto"><textarea id="v22-kpi-${k.id}" class="v22-textarea">${E(k.def)}</textarea><div class="v22-inline-actions"><button class="onb-btn primary" onclick="v22KpiSave('${E(f)}','${k.id}')">Save</button><button class="onb-btn" onclick="v22KpiEdit('${E(f)}','${k.id}')">Cancel</button></div></div></td></tr>`:''}`).join('')}
+  </tbody></table></div>${V.v.kpiAdd===f?`<div class="v22-edit-row"><input id="v22-kpi-name" class="onb-input sm" placeholder="KPI name"><textarea id="v22-kpi-def" class="v22-textarea" placeholder="KPI definition"></textarea><div class="v22-inline-actions"><button class="onb-btn primary" onclick="v22KpiCreate('${E(f)}')">Add</button><button class="onb-btn" onclick="v22KpiAdd('${E(f)}')">Cancel</button></div></div>`:''}</div></section>`).join('')}<div class="v22-next"><button class="onb-btn primary" onclick="v21VTab('mapping')">Next</button></div>`;
+}
+window.v22SqlView=key=>{V.v.sqlOpen=V.v.sqlOpen===key?null:key;V.v.sqlEdit=null;renderONB();};
+window.v22SqlEdit=key=>{V.v.sqlEdit=V.v.sqlEdit===key?null:key;V.v.sqlOpen=null;renderONB();};
+window.v22SqlSave=key=>{const el=document.getElementById('v22-sql-edit');if(el)V.v.dimSql[key]=el.value.trim();V.v.sqlEdit=null;V.v.sqlOpen=key;renderONB();f6Toast('Dimension SQL updated.');};
+window.v22VerticalEdit=id=>{V.v.verticalEdit=V.v.verticalEdit===id?null:id;renderONB();};
+window.v22VerticalSave=id=>{const el=document.getElementById('v22-vertical-'+id);if(el&&el.value.trim())V.v.verticalDetail[id]=el.value.trim();V.v.verticalEdit=null;renderONB();f6Toast('Vertical mapping updated.');};
+function v22MappingTab(){
+  const dims=v22Dimensions();
+  const blocks=v22Facts().map(f=>`<section class="v22-fact-card"><div class="v22-fact-head"><div><div class="v22-fact-title">Dimensions</div><div class="v22-fact-sub">Fact table · ${E(v22FactName(f))} · ${E(f)}</div></div></div><div class="v22-card-body"><div class="v21-tw"><table class="adm-vtab v21-tab"><thead><tr><th>Dimension</th><th>SQL Query</th><th>Edit</th></tr></thead><tbody>
+  ${dims.map(d=>{const key=f+'|'+d.id,sql=V.v.dimSql[key],editing=V.v.sqlEdit===key,viewing=V.v.sqlOpen===key;return `<tr><td><b>${E(d.name)}</b><div class="adm-help">${E(d.def||'')}</div></td><td>${sql?`<button class="onb-editbtn" onclick="v22SqlView('${E(key)}')">${viewing?'Hide':'View'} query</button>`:`<span class="adm-state failed">Extraction failed</span><div class="adm-help">Enter SQL manually below.</div>`}</td><td><button class="onb-editbtn ${!sql?'on':''}" onclick="v22SqlEdit('${E(key)}')">Edit</button></td></tr>
+  ${viewing&&sql?`<tr><td colspan="3"><pre class="v21-code">${E(sql)}</pre></td></tr>`:''}
+  ${editing||!sql?`<tr><td colspan="3"><div class="v22-edit-row" style="grid-template-columns:1fr auto"><textarea id="v22-sql-edit" class="v22-textarea" placeholder="Enter SQL query">${E(sql)}</textarea><div class="v22-inline-actions"><button class="onb-btn primary" onclick="v22SqlSave('${E(key)}')">Save SQL</button>${sql?`<button class="onb-btn" onclick="v22SqlEdit('${E(key)}')">Cancel</button>`:''}</div></div></td></tr>`:''}`;}).join('')}</tbody></table></div></div></section>`).join('');
+  const verticals=v22VerticalRows();
+  return `${blocks}<div class="v22-section-title">Vertical Level Mapping</div><div class="v22-section-note">Review the level rank and source-column detail generated for every vertical.</div><section class="v22-fact-card"><div class="v22-card-body"><div class="v21-tw"><table class="adm-vtab v21-tab"><thead><tr><th>Vertical</th><th>Level Rank</th><th>Vertical Column Detail</th><th>Edit</th></tr></thead><tbody>
+  ${verticals.map(r=>`<tr><td><b>${E(r.vertical)}</b></td><td>${r.rank} · ${E(r.level)}</td><td class="mono">${E(V.v.verticalDetail[r.id])}</td><td><button class="onb-editbtn" onclick="v22VerticalEdit('${r.id}')">Edit</button></td></tr>
+  ${V.v.verticalEdit===r.id?`<tr><td colspan="4"><div class="v22-edit-row" style="grid-template-columns:1fr auto"><input id="v22-vertical-${r.id}" class="onb-input sm" value="${E(V.v.verticalDetail[r.id])}"><div class="v22-inline-actions"><button class="onb-btn primary" onclick="v22VerticalSave('${r.id}')">Save</button><button class="onb-btn" onclick="v22VerticalEdit('${r.id}')">Cancel</button></div></div></td></tr>`:''}`).join('')}</tbody></table></div></div></section><div class="v22-next"><button class="onb-btn primary" onclick="v21VTab('views')">Next</button></div>`;
+}
+window.v22ViewEdit=f=>{V.v.viewEdit=V.v.viewEdit===f?null:f;renderONB();};
+window.v22ViewInput=(f,v)=>{V.v.viewSql[f]=v;V.v.viewStatus[f]='pending';};
+window.v22ViewSave=f=>{V.v.viewEdit=null;V.v.viewStatus[f]='pending';renderONB();f6Toast('View SQL saved. Run validation to check it.');};
+window.v22ViewValidate=f=>{const q=(V.v.viewSql[f]||'').trim(),ok=/\bselect\b/i.test(q)&&/\bfrom\b/i.test(q)&&!q.includes('VALIDATION_ERROR');V.v.viewStatus[f]=ok?'success':'failed';renderONB();f6Toast(ok?'View validation succeeded.':'View validation failed. Review the reason shown.');};
+function v22Ready(){const facts=v22Facts();return facts.length>0&&facts.every(f=>V.v.viewStatus[f]==='success');}
+window.v22Publish=()=>{if(!v22Ready()){f6Toast('All fact-table view definitions must pass validation before publishing.');return;}V.v.published=true;admSoftCommit();adm.step=8;adm.max=Math.max(adm.max,8);renderONB();window.scrollTo(0,0);f6Toast('Domain published. Summary is read-only.');};
+function v22ViewsTab(){
+  const cards=v22Facts().map(f=>{const st=V.v.viewStatus[f],editing=V.v.viewEdit===f;return `<section class="v22-fact-card"><div class="v22-fact-head"><div><div class="v22-fact-title">${E(v22FactName(f))}</div><div class="v22-fact-sub">One view query for ${E(f)}</div></div>${st==='success'?pill('ok','Validation passed'):st==='failed'?pill('bad','Validation failed'):pill('mut','Not validated')}</div><div class="v22-card-body">
+  ${editing?`<textarea class="v22-textarea" style="min-height:260px" oninput="v22ViewInput('${E(f)}',this.value)">${E(V.v.viewSql[f])}</textarea>`:`<pre class="v21-code" style="max-height:330px;overflow:auto">${E(V.v.viewSql[f])}</pre>`}
+  <div class="v22-view-actions">${editing?`<button class="onb-btn primary" onclick="v22ViewSave('${E(f)}')">Save query</button>`:`<button class="onb-btn" onclick="v22ViewEdit('${E(f)}')">Edit SQL</button>`}<button class="onb-btn primary" onclick="v22ViewValidate('${E(f)}')">Run validation</button></div>
+  ${st==='success'?'<div class="v22-status success"><b>✓ Success</b><span>The query compiled and the view row count matches the fact table.</span></div>':st==='failed'?'<div class="v22-status failed"><b>Validation failed</b><span>The customer join is not one-to-one and increases the fact row count. Deduplicate the key, remove the VALIDATION_ERROR marker, and run validation again.</span></div>':'<div class="v22-status pending"><b>Pending</b><span>Run validation after saving your SQL changes.</span></div>'}</div></section>`;}).join('');
+  return `${cards}<div class="v22-next"><button class="onb-btn primary" ${v22Ready()?'':'disabled'} onclick="v22Publish()">Publish</button></div>${v22Ready()?'':'<div class="adm-help" style="text-align:right;margin-top:8px">Publish is enabled after every fact-table query passes validation.</div>'}`;
+}
+stepValidation=function(){
+  v22Ensure();
+  const tabs=[['kpis','KPI Definitions'],['mapping','Dimensions & Vertical Mapping'],['views','View Definitions']];
+  const body={kpis:v22KpiTab,mapping:v22MappingTab,views:v22ViewsTab}[V.v.tab]();
+  return `<div class="onb-dshead"><h2 class="onb-h" style="margin:0">Validation</h2><div class="onb-dssub">Define KPIs, confirm dimension and vertical mappings, then validate one view query per fact table.</div></div><div class="v22-val-tabs" role="tablist">${tabs.map(([k,l],i)=>`<button class="v22-val-tab ${V.v.tab===k?'on':''}" role="tab" aria-selected="${V.v.tab===k}" onclick="v21VTab('${k}')">${i+1}. ${l}</button>`).join('')}</div>${body}`;
+};
+function v22SummaryKv(k,v){return `<div class="adm-kv"><span>${k}</span><div>${v||'<span class="adm-help" style="margin:0">Not provided</span>'}</div></div>`;}
+function v21PublishSummary(){
+  v22Ensure();
+  const d=adm.draft,i=d.info||{},facts=v22Facts(),dims=v22Dimensions(),verts=d.verts||[],sources=v21SourceRows();
+  const selected=(V.t.selected||[]).length?V.t.selected:facts.concat(T_LIST.filter(x=>['dim','nts'].includes(V.t.roles[x[0]])).slice(0,4).map(x=>x[0]));
+  const docs=(i.specFiles||[]).map(f=>`<a href="#" onclick="return false">${E(f.name)}</a>`).join('<br>');
+  const groups=(i.adGroups||[]).filter(g=>(g.name||'').trim()).map(g=>`<span class="mono">${E(g.name)}</span>`).join('<br>');
+  const git=(i.gitRepos||[]).filter(g=>(g.url||'').trim()).map(g=>`<a href="${E(g.url)}" target="_blank" rel="noreferrer">${E(g.url)}</a>`).join('<br>');
+  const sourceRows=sources.filter(s=>s.catalog).map(s=>`<div class="adm-item"><b class="mono">${E(s.catalog)}</b><div class="adm-help">Schemas: ${s.schemas.length?s.schemas.map(E).join(', '):'Not selected'}</div></div>`).join('');
+  const tableRows=selected.map(t=>`<tr><td class="mono">${E(t)}</td><td>${E(v22FactName(t))}</td><td>${E(({fact:'Fact',dim:'Dimension',nts:'Weight / NTS'})[V.t.roles[t]]||'Fact')}</td></tr>`).join('');
+  const dimRows=dims.map(x=>`<div class="adm-item"><b>${E(x.name)}</b><div>${E(x.def||'No definition provided.')}</div></div>`).join('');
+  const vertRows=verts.length?verts.map(v=>`<div class="adm-item"><b>${E(v.name||'Unnamed vertical')}</b><div>${E(v.def||'No definition provided.')}</div>${(v.hiers||[]).map(h=>`<div class="adm-help"><b>${E(h.name||'Hierarchy')}</b>: ${(h.levels||[]).map(E).join(' → ')}</div>`).join('')}</div>`).join(''):v22VerticalRows().map(r=>`<div class="adm-item"><b>${E(r.vertical)}</b><div class="adm-help">${r.rank}. ${E(r.level)} · <span class="mono">${E(V.v.verticalDetail[r.id])}</span></div></div>`).join('');
+  const weights=(d.weights||[]).length?d.weights.map(w=>`<div class="adm-item"><b class="mono">${E(w.table||'Weight / NTS table')}</b><div>Weight column: <span class="mono">${E(w.col||'Not provided')}</span></div><div class="adm-help">${E(w.colDef||'No definition provided.')}</div></div>`).join(''):`<div class="adm-item"><b>Dimension weights</b><div class="adm-help">${Object.keys(d.dimensionWeights||{}).length?Object.values(d.dimensionWeights).map(E).join(', '):'No Weight / NTS table selected.'}</div></div>`;
+  const kpis=facts.map(f=>`<div class="adm-item"><b>${E(v22FactName(f))}</b>${(V.v.kpis[f]||[]).map(k=>`<div class="adm-help"><b>${E(k.name)}</b> — ${E(k.def)}</div>`).join('')}</div>`).join('');
+  return `<div class="onb-dshead"><h2 class="onb-h" style="margin:0">Published Domain Summary</h2><div class="onb-dssub">A read-only record of the domain configuration that was published.</div></div><div class="v22-summary-hero"><div><h3>✓ Published successfully</h3><p>All fact view definitions passed validation. Editing is disabled on this summary.</p></div><span class="adm-status ok">Published</span></div><div class="v22-readonly">
+  <section class="onb-sec adm-sum"><div class="adm-sum-h"><span class="onb-sec-h" style="margin:0">Domain information</span></div>${v22SummaryKv('Domain name',E(i.name))}${v22SummaryKv('Definition',E(i.specText))}${v22SummaryKv('BRD link',docs)}${v22SummaryKv('AD group names',groups)}${v22SummaryKv('GitHub link',git)}</section>
+  <section class="onb-sec adm-sum"><div class="adm-sum-h"><span class="onb-sec-h" style="margin:0">Catalogues, schemas and tables</span></div>${sourceRows}<div class="v21-tw"><table class="adm-vtab v21-tab"><thead><tr><th>Table</th><th>Name</th><th>Role</th></tr></thead><tbody>${tableRows}</tbody></table></div></section>
+  <section class="onb-sec adm-sum"><div class="adm-sum-h"><span class="onb-sec-h" style="margin:0">Dimensions and definitions</span></div>${dimRows}</section>
+  <section class="onb-sec adm-sum"><div class="adm-sum-h"><span class="onb-sec-h" style="margin:0">Verticals, definitions and hierarchy</span></div>${vertRows}</section>
+  <section class="onb-sec adm-sum"><div class="adm-sum-h"><span class="onb-sec-h" style="margin:0">Weight / NTS table</span></div>${weights}</section>
+  <section class="onb-sec adm-sum"><div class="adm-sum-h"><span class="onb-sec-h" style="margin:0">KPI definitions by fact table</span></div>${kpis}</section></div>`;
+}
 
 /* Step 9 · Publish additions (CHANGED) */
 function publishExtra(){

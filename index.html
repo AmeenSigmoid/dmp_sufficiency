@@ -6478,7 +6478,7 @@ renderFlow6();
 .v22-fact-title{font-size:15px;font-weight:800;color:#101828}.v22-fact-sub{font-size:11.5px;color:#667085;margin-top:3px;font-family:'Menlo',ui-monospace,monospace;word-break:break-all}
 .v22-card-body{padding:16px 18px}.v22-empty{padding:20px;text-align:center;color:#667085;border:1px dashed #CDD3DD;border-radius:12px;background:#FAFBFC}
 .v22-edit-row{display:grid;grid-template-columns:minmax(150px,1fr) minmax(240px,2fr) auto;gap:9px;align-items:start;padding:12px;background:#F8FAFF;border-top:1px solid #E4EAFB}
-.v22-vertical-edit{grid-template-columns:minmax(150px,1fr) minmax(150px,1fr) minmax(240px,2fr) auto}
+.v22-vertical-edit{grid-template-columns:minmax(240px,2fr) minmax(150px,1fr) minmax(150px,1fr) auto}
 .v22-edit-field{min-width:0}.v22-edit-field .onb-flabel{margin-bottom:6px}.v22-edit-field .onb-select-wrap,.v22-edit-field .onb-select,.v22-edit-field .onb-input{display:block;width:100%}
 .v22-textarea{width:100%;min-height:116px;resize:vertical;border:1px solid #D9DDE3;border-radius:10px;padding:11px 12px;font:12px/1.55 'Menlo',ui-monospace,monospace;color:#101828;background:#fff;outline:none}
 .v22-textarea:focus{border-color:#001DCA;box-shadow:0 0 0 3px rgba(0,29,202,.1)}
@@ -7007,10 +7007,16 @@ function v22LeastLevel(h){
   const levels=h&&Array.isArray(h.levels)?h.levels:[];
   return h&&h.lowest&&levels.includes(h.lowest)?h.lowest:(levels[levels.length-1]||'Least level');
 }
-function v22VerticalColumn(vertical,level){
-  return `${String(vertical||'vertical').replace(/\W+/g,'_').replace(/^_+|_+$/g,'').toLowerCase()}.${String(level||'level').replace(/\W+/g,'_').replace(/^_+|_+$/g,'').toLowerCase()}`;
+function v22VerticalKey(fact,id){return `${fact}|${id}`;}
+function v22VerticalDomId(kind,fact,id){return `v22-${kind}-${String(fact+'-'+id).replace(/\W+/g,'_')}`;}
+function v22FactColumns(fact){return (admTableCols()[fact]||[]).slice();}
+function v22DefaultVerticalColumn(fact,vertical){
+  const columns=v22FactColumns(fact), name=String(vertical||'').toLowerCase();
+  const pattern=/product/.test(name)?/(matl|sku|gmc|prod)/i:/customer/.test(name)?/(cust|sold|ship|banner)/i:/time/.test(name)?/(date|dttm|time|_dt$)/i:/geograph/.test(name)?/(geo|country|ctry|region)/i:null;
+  return (pattern&&columns.find(column=>pattern.test(column)))||columns[0]||'';
 }
-function v22VerticalRows(){
+function v22VerticalRows(fact){
+  fact=fact||v22Facts()[0]||'';
   const verts=(adm.draft&&adm.draft.verts||[]).filter(v=>(v.name||'').trim()&&(v.hiers||[]).some(h=>(h.name||'').trim()&&(h.levels||[]).length));
   const source=verts.length?verts:[
     {name:'Product Vertical',hiers:[{name:'Hierarchy 1',levels:['Category','Subcategory','Brand','Sub-brand','SKU / GMC Code'],lowest:'SKU / GMC Code'},{name:'Hierarchy 2',levels:['Category','Sub Category','Brand','EAN'],lowest:'EAN'}]},
@@ -7019,11 +7025,12 @@ function v22VerticalRows(){
   ];
   return source.map((v,vi)=>{
     const id=`v-${v.id||vi}`, hiers=(v.hiers||[]).filter(h=>(h.name||'').trim()&&(h.levels||[]).length);
-    const saved=V.v.verticalMap[id]||{}, selected=hiers.find(h=>h.name===saved.hierarchy), hierarchy=selected||hiers[0];
-    const defaultLevel=v22LeastLevel(hierarchy), level=selected&&saved.level?saved.level:defaultLevel;
-    return {id,vertical:v.name||'Vertical',hierarchy:hierarchy.name,hiers,level,
+    const key=v22VerticalKey(fact,id), saved=V.v.verticalMap[key]||V.v.verticalMap[id]||{}, selected=hiers.find(h=>h.name===saved.hierarchy), hierarchy=selected||hiers[0];
+    const defaultLevel=v22LeastLevel(hierarchy), level=(hierarchy.levels||[]).includes(saved.level)?saved.level:defaultLevel;
+    const columns=v22FactColumns(fact), savedColumn=saved.column||saved.detail, column=columns.includes(savedColumn)?savedColumn:v22DefaultVerticalColumn(fact,v.name);
+    return {id,key,fact,vertical:v.name||'Vertical',hierarchy:hierarchy.name,hiers,level,columns,column,
       rank:Math.max(1,(hierarchy.levels||[]).indexOf(defaultLevel)+1),
-      detail:selected&&saved.detail?saved.detail:v22VerticalColumn(v.name,level)};
+      detail:column};
   });
 }
 function v22DefaultViewSql(t,idx){
@@ -7051,7 +7058,7 @@ function v22Ensure(){
     if(V.v.viewSql[f]===undefined)V.v.viewSql[f]=v22DefaultViewSql(f,fi);
     if(!V.v.viewStatus[f])V.v.viewStatus[f]=fi===1?'failed':'success';
   });
-  v22VerticalRows().forEach(r=>{if(!V.v.verticalMap[r.id])V.v.verticalMap[r.id]={hierarchy:r.hierarchy,level:r.level,detail:r.detail};});
+  facts.forEach(f=>v22VerticalRows(f).forEach(r=>{if(!V.v.verticalMap[r.key])V.v.verticalMap[r.key]={column:r.column,hierarchy:r.hierarchy,level:r.level};}));
 }
 window.v21VTab=t=>{V.v.tab=t;V.v.kpiEdit=null;V.v.sqlEdit=null;V.v.verticalEdit=null;V.v.viewEdit=null;renderONB();window.scrollTo(0,0);};
 window.v22KpiEdit=(f,id)=>{V.v.kpiEdit=V.v.kpiEdit&&V.v.kpiEdit.f===f&&V.v.kpiEdit.id===id?null:{f,id};renderONB();};
@@ -7069,19 +7076,19 @@ function v22KpiTab(){
 window.v22SqlView=key=>{V.v.sqlOpen=V.v.sqlOpen===key?null:key;V.v.sqlEdit=null;renderONB();};
 window.v22SqlEdit=key=>{V.v.sqlEdit=V.v.sqlEdit===key?null:key;V.v.sqlOpen=null;renderONB();};
 window.v22SqlSave=key=>{const el=document.getElementById('v22-sql-edit');if(el)V.v.dimSql[key]=el.value.trim();V.v.sqlEdit=null;V.v.sqlOpen=key;renderONB();f6Toast('Dimension SQL updated.');};
-window.v22VerticalEdit=id=>{V.v.verticalEdit=V.v.verticalEdit===id?null:id;renderONB();};
-window.v22VerticalHierarchy=(id,index)=>{const r=v22VerticalRows().find(x=>x.id===id),h=r&&r.hiers[Number(index)];if(!h)return;const level=v22LeastLevel(h),levelEl=document.getElementById('v22-level-'+id),detailEl=document.getElementById('v22-vertical-'+id);if(levelEl)levelEl.value=level;if(detailEl)detailEl.value=v22VerticalColumn(r.vertical,level);};
-window.v22VerticalSave=id=>{const r=v22VerticalRows().find(x=>x.id===id),hierEl=document.getElementById('v22-hierarchy-'+id),levelEl=document.getElementById('v22-level-'+id),detailEl=document.getElementById('v22-vertical-'+id);if(!r||!hierEl||!levelEl||!detailEl||!levelEl.value.trim()||!detailEl.value.trim()){f6Toast('Enter both the least level and its vertical column.');return;}const h=r.hiers[hierEl.selectedIndex]||r.hiers[0];V.v.verticalMap[id]={hierarchy:h.name,level:levelEl.value.trim(),detail:detailEl.value.trim()};V.v.verticalEdit=null;renderONB();f6Toast('Vertical mapping updated.');};
+window.v22VerticalEdit=(fact,id)=>{const key=v22VerticalKey(fact,id);V.v.verticalEdit=V.v.verticalEdit===key?null:key;renderONB();};
+window.v22VerticalHierarchy=(fact,id,index)=>{const r=v22VerticalRows(fact).find(x=>x.id===id),h=r&&r.hiers[Number(index)],levelEl=document.getElementById(v22VerticalDomId('level',fact,id));if(!h||!levelEl)return;levelEl.replaceChildren(...h.levels.map(level=>new Option(level,level)));levelEl.value=v22LeastLevel(h);};
+window.v22VerticalSave=(fact,id)=>{const r=v22VerticalRows(fact).find(x=>x.id===id),hierEl=document.getElementById(v22VerticalDomId('hierarchy',fact,id)),levelEl=document.getElementById(v22VerticalDomId('level',fact,id)),columnEl=document.getElementById(v22VerticalDomId('column',fact,id));if(!r||!hierEl||!levelEl||!columnEl||!columnEl.value){f6Toast('Select a fact-table column, hierarchy and level.');return;}const h=r.hiers[hierEl.selectedIndex]||r.hiers[0];if(!h.levels.includes(levelEl.value)||!r.columns.includes(columnEl.value)){f6Toast('Select values from the available dropdowns.');return;}V.v.verticalMap[r.key]={column:columnEl.value,hierarchy:h.name,level:levelEl.value};V.v.verticalEdit=null;renderONB();f6Toast('Vertical mapping updated.');};
 function v22MappingTab(){
   const dims=v22Dimensions();
   const blocks=v22Facts().map(f=>`<section class="v22-fact-card"><div class="v22-fact-head"><div><div class="v22-fact-title">Dimensions</div><div class="v22-fact-sub">Fact table · ${E(v22FactName(f))} · ${E(f)}</div></div></div><div class="v22-card-body"><div class="v21-tw"><table class="adm-vtab v21-tab"><thead><tr><th>Dimension</th><th>SQL Query</th><th>Edit</th></tr></thead><tbody>
   ${dims.map(d=>{const key=f+'|'+d.id,sql=V.v.dimSql[key],editing=V.v.sqlEdit===key,viewing=V.v.sqlOpen===key;return `<tr><td><b>${E(d.name)}</b><div class="adm-help">${E(d.def||'')}</div></td><td>${sql?`<button class="onb-editbtn" onclick="v22SqlView('${E(key)}')">${viewing?'Hide':'View'} query</button>`:`<span class="adm-state failed">Extraction failed</span><div class="adm-help">Enter SQL manually below.</div>`}</td><td><button class="onb-editbtn ${!sql?'on':''}" onclick="v22SqlEdit('${E(key)}')">Edit</button></td></tr>
   ${viewing&&sql?`<tr><td colspan="3"><pre class="v21-code">${E(sql)}</pre></td></tr>`:''}
   ${editing||!sql?`<tr><td colspan="3"><div class="v22-edit-row" style="grid-template-columns:1fr auto"><textarea id="v22-sql-edit" class="v22-textarea" placeholder="Enter SQL query">${E(sql)}</textarea><div class="v22-inline-actions"><button class="onb-btn primary" onclick="v22SqlSave('${E(key)}')">Save SQL</button>${sql?`<button class="onb-btn" onclick="v22SqlEdit('${E(key)}')">Cancel</button>`:''}</div></div></td></tr>`:''}`;}).join('')}</tbody></table></div></div></section>`).join('');
-  const verticals=v22VerticalRows();
-  return `${blocks}<div class="v22-section-title">Vertical Level Mapping</div><div class="v22-section-note">Review one hierarchy per vertical. Only the hierarchy's least-granular level and its source-column detail are shown.</div><section class="v22-fact-card"><div class="v22-card-body"><div class="v21-tw"><table class="adm-vtab v21-tab"><thead><tr><th>Vertical</th><th>Hierarchy</th><th>Level Rank</th><th>Vertical Column Detail</th><th>Edit</th></tr></thead><tbody>
-  ${verticals.map(r=>`<tr><td><b>${E(r.vertical)}</b></td><td>${E(r.hierarchy)}</td><td>${E(r.level)}</td><td class="mono">${E(r.detail)}</td><td><button class="onb-editbtn" onclick="v22VerticalEdit('${r.id}')">Edit</button></td></tr>
-  ${V.v.verticalEdit===r.id?`<tr><td colspan="5"><div class="v22-edit-row v22-vertical-edit"><div class="v22-edit-field"><label class="onb-flabel" for="v22-hierarchy-${r.id}">Hierarchy</label><span class="onb-select-wrap"><select id="v22-hierarchy-${r.id}" class="onb-select sm" onchange="v22VerticalHierarchy('${r.id}',this.selectedIndex)">${r.hiers.map(h=>`<option ${h.name===r.hierarchy?'selected':''}>${E(h.name)}</option>`).join('')}</select></span></div><div class="v22-edit-field"><label class="onb-flabel" for="v22-level-${r.id}">Least level</label><input id="v22-level-${r.id}" class="onb-input sm" value="${E(r.level)}"></div><div class="v22-edit-field"><label class="onb-flabel" for="v22-vertical-${r.id}">Vertical column detail</label><input id="v22-vertical-${r.id}" class="onb-input sm mono" value="${E(r.detail)}"></div><div class="v22-inline-actions" style="padding-top:22px"><button class="onb-btn primary" onclick="v22VerticalSave('${r.id}')">Save</button><button class="onb-btn" onclick="v22VerticalEdit('${r.id}')">Cancel</button></div></div></td></tr>`:''}`).join('')}</tbody></table></div></div></section><div class="v22-next"><button class="onb-btn primary" onclick="v21VTab('views')">Next</button></div>`;
+  const verticalBlocks=v22Facts().map(f=>{const verticals=v22VerticalRows(f);return `<section class="v22-fact-card"><div class="v22-fact-head"><div><div class="v22-fact-title">Vertical Level Mapping</div><div class="v22-fact-sub">Fact table · ${E(v22FactName(f))} · ${E(f)}</div></div></div><div class="v22-card-body"><div class="v21-tw"><table class="adm-vtab v21-tab"><thead><tr><th>Vertical</th><th>Column</th><th>Hierarchy</th><th>Level</th><th>Edit</th></tr></thead><tbody>
+  ${verticals.map(r=>`<tr><td><b>${E(r.vertical)}</b></td><td class="mono">${E(r.column)||'<span class="adm-state failed">No columns found</span>'}</td><td>${E(r.hierarchy)}</td><td>${E(r.level)}</td><td><button class="onb-editbtn" onclick="v22VerticalEdit('${E(f)}','${r.id}')">Edit</button></td></tr>
+  ${V.v.verticalEdit===r.key?`<tr><td colspan="5"><div class="v22-edit-row v22-vertical-edit"><div class="v22-edit-field"><label class="onb-flabel" for="${v22VerticalDomId('column',f,r.id)}">Column</label><span class="onb-select-wrap"><select id="${v22VerticalDomId('column',f,r.id)}" class="onb-select sm" ${r.columns.length?'':'disabled'}>${r.columns.length?r.columns.map(column=>`<option ${column===r.column?'selected':''}>${E(column)}</option>`).join(''):'<option>No columns available for this fact table</option>'}</select></span></div><div class="v22-edit-field"><label class="onb-flabel" for="${v22VerticalDomId('hierarchy',f,r.id)}">Hierarchy</label><span class="onb-select-wrap"><select id="${v22VerticalDomId('hierarchy',f,r.id)}" class="onb-select sm" onchange="v22VerticalHierarchy('${E(f)}','${r.id}',this.selectedIndex)">${r.hiers.map(h=>`<option ${h.name===r.hierarchy?'selected':''}>${E(h.name)}</option>`).join('')}</select></span></div><div class="v22-edit-field"><label class="onb-flabel" for="${v22VerticalDomId('level',f,r.id)}">Level</label><span class="onb-select-wrap"><select id="${v22VerticalDomId('level',f,r.id)}" class="onb-select sm">${(r.hiers.find(h=>h.name===r.hierarchy)||r.hiers[0]).levels.map(level=>`<option ${level===r.level?'selected':''}>${E(level)}</option>`).join('')}</select></span></div><div class="v22-inline-actions" style="padding-top:22px"><button class="onb-btn primary" ${r.columns.length?'':'disabled'} onclick="v22VerticalSave('${E(f)}','${r.id}')">Save</button><button class="onb-btn" onclick="v22VerticalEdit('${E(f)}','${r.id}')">Cancel</button></div></div></td></tr>`:''}`).join('')}</tbody></table></div></div></section>`;}).join('');
+  return `${blocks}<div class="v22-section-title">Vertical Level Mapping</div><div class="v22-section-note">Map every vertical for each fact table. Select a fact-table column first, then a hierarchy created for that vertical, and finally a level from that hierarchy.</div>${verticalBlocks}<div class="v22-next"><button class="onb-btn primary" onclick="v21VTab('views')">Next</button></div>`;
 }
 window.v22ViewEdit=f=>{V.v.viewEdit=V.v.viewEdit===f?null:f;renderONB();};
 window.v22ViewInput=(f,v)=>{V.v.viewSql[f]=v;V.v.viewStatus[f]='pending';};

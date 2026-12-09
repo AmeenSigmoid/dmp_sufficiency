@@ -6478,6 +6478,8 @@ renderFlow6();
 .v22-fact-title{font-size:15px;font-weight:800;color:#101828}.v22-fact-sub{font-size:11.5px;color:#667085;margin-top:3px;font-family:'Menlo',ui-monospace,monospace;word-break:break-all}
 .v22-card-body{padding:16px 18px}.v22-empty{padding:20px;text-align:center;color:#667085;border:1px dashed #CDD3DD;border-radius:12px;background:#FAFBFC}
 .v22-edit-row{display:grid;grid-template-columns:minmax(150px,1fr) minmax(240px,2fr) auto;gap:9px;align-items:start;padding:12px;background:#F8FAFF;border-top:1px solid #E4EAFB}
+.v22-vertical-edit{grid-template-columns:minmax(150px,1fr) minmax(150px,1fr) minmax(240px,2fr) auto}
+.v22-edit-field{min-width:0}.v22-edit-field .onb-flabel{margin-bottom:6px}.v22-edit-field .onb-select-wrap,.v22-edit-field .onb-select,.v22-edit-field .onb-input{display:block;width:100%}
 .v22-textarea{width:100%;min-height:116px;resize:vertical;border:1px solid #D9DDE3;border-radius:10px;padding:11px 12px;font:12px/1.55 'Menlo',ui-monospace,monospace;color:#101828;background:#fff;outline:none}
 .v22-textarea:focus{border-color:#001DCA;box-shadow:0 0 0 3px rgba(0,29,202,.1)}
 .v22-inline-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.v22-inline-actions .onb-btn{padding:7px 14px;font-size:12px}
@@ -6488,7 +6490,7 @@ renderFlow6();
 .v22-view-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.v22-view-actions .onb-btn{padding:8px 17px}
 .v22-summary-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:19px 22px;border:1px solid #B7DECD;border-radius:14px;background:#F1FAF4;margin-bottom:18px;flex-wrap:wrap}.v22-summary-hero h3{font-size:17px;color:#175C42;margin-bottom:4px}.v22-summary-hero p{font-size:12.5px;color:#3D7561}
 .v22-readonly .adm-sum-h{margin-bottom:10px}.v22-readonly .adm-item{padding:10px 0}.v22-readonly a{color:#001DCA;text-decoration:underline}
-@media(max-width:760px){.v22-val-tabs{grid-template-columns:1fr}.v22-val-tab{border-right:0;border-bottom:1px solid #E0E4EA}.v22-edit-row{grid-template-columns:1fr}}
+@media(max-width:760px){.v22-val-tabs{grid-template-columns:1fr}.v22-val-tab{border-right:0;border-bottom:1px solid #E0E4EA}.v22-edit-row,.v22-vertical-edit{grid-template-columns:1fr}}
 
 </style>
 <script>
@@ -6984,7 +6986,7 @@ function stepValidation(){
 /* Domain Validation refresh — the written product brief supersedes the four-part reference screen. */
 V.v = {
   tab:'kpis', kpis:{}, kpiEdit:null, kpiAdd:null,
-  dimSql:{}, sqlOpen:null, sqlEdit:null, verticalDetail:{}, verticalEdit:null,
+  dimSql:{}, sqlOpen:null, sqlEdit:null, verticalMap:{}, verticalEdit:null,
   viewSql:{}, viewEdit:null, viewStatus:{}, published:false
 };
 function v22Facts(){
@@ -7001,18 +7003,28 @@ function v22Dimensions(){
     {id:'sample-category',name:'Category',def:'Product category of the delivered product.'}
   ];
 }
+function v22LeastLevel(h){
+  const levels=h&&Array.isArray(h.levels)?h.levels:[];
+  return h&&h.lowest&&levels.includes(h.lowest)?h.lowest:(levels[levels.length-1]||'Least level');
+}
+function v22VerticalColumn(vertical,level){
+  return `${String(vertical||'vertical').replace(/\W+/g,'_').replace(/^_+|_+$/g,'').toLowerCase()}.${String(level||'level').replace(/\W+/g,'_').replace(/^_+|_+$/g,'').toLowerCase()}`;
+}
 function v22VerticalRows(){
-  const out=[];
-  (adm.draft&&adm.draft.verts||[]).forEach((v,vi)=>(v.hiers||[]).forEach((h,hi)=>(h.levels||[]).forEach((l,li)=>out.push({
-    id:`v-${vi}-${hi}-${li}`,vertical:v.name||'Vertical',level:l,rank:li+1,
-    detail:`${(v.name||'vertical').replace(/\W+/g,'_').toLowerCase()}.${String(l).replace(/\W+/g,'_').toLowerCase()}`
-  }))));
-  return out.length?out:[
-    {id:'v-product-1',vertical:'Product',level:'SKU',rank:1,detail:'product.GMC_SKU_Code'},
-    {id:'v-product-2',vertical:'Product',level:'Brand',rank:2,detail:'product.B1_Brand_Code'},
-    {id:'v-customer-1',vertical:'Customer',level:'Customer',rank:1,detail:'sold_to.Sold_To_Unique_ID'},
-    {id:'v-time-1',vertical:'Time',level:'Daily',rank:1,detail:'CAST(f.EXPTD_RQST_DELV_DTTM AS DATE)'}
+  const verts=(adm.draft&&adm.draft.verts||[]).filter(v=>(v.name||'').trim()&&(v.hiers||[]).some(h=>(h.name||'').trim()&&(h.levels||[]).length));
+  const source=verts.length?verts:[
+    {name:'Product Vertical',hiers:[{name:'Hierarchy 1',levels:['Category','Subcategory','Brand','Sub-brand','SKU / GMC Code'],lowest:'SKU / GMC Code'},{name:'Hierarchy 2',levels:['Category','Sub Category','Brand','EAN'],lowest:'EAN'}]},
+    {name:'Customer Vertical',hiers:[{name:'Hierarchy 1',levels:['Channel','Customer Group','Banner','Customer','Store'],lowest:'Store'}]},
+    {name:'Time Vertical',hiers:[{name:'Standard',levels:['Yearly','Monthly','Weekly','Daily'],lowest:'Daily'}]}
   ];
+  return source.map((v,vi)=>{
+    const id=`v-${v.id||vi}`, hiers=(v.hiers||[]).filter(h=>(h.name||'').trim()&&(h.levels||[]).length);
+    const saved=V.v.verticalMap[id]||{}, selected=hiers.find(h=>h.name===saved.hierarchy), hierarchy=selected||hiers[0];
+    const defaultLevel=v22LeastLevel(hierarchy), level=selected&&saved.level?saved.level:defaultLevel;
+    return {id,vertical:v.name||'Vertical',hierarchy:hierarchy.name,hiers,level,
+      rank:Math.max(1,(hierarchy.levels||[]).indexOf(defaultLevel)+1),
+      detail:selected&&saved.detail?saved.detail:v22VerticalColumn(v.name,level)};
+  });
 }
 function v22DefaultViewSql(t,idx){
   const date=idx?'SHIP_DT':'EXPTD_RQST_DELV_DTTM';
@@ -7039,7 +7051,7 @@ function v22Ensure(){
     if(V.v.viewSql[f]===undefined)V.v.viewSql[f]=v22DefaultViewSql(f,fi);
     if(!V.v.viewStatus[f])V.v.viewStatus[f]=fi===1?'failed':'success';
   });
-  v22VerticalRows().forEach(r=>{if(V.v.verticalDetail[r.id]===undefined)V.v.verticalDetail[r.id]=r.detail;});
+  v22VerticalRows().forEach(r=>{if(!V.v.verticalMap[r.id])V.v.verticalMap[r.id]={hierarchy:r.hierarchy,level:r.level,detail:r.detail};});
 }
 window.v21VTab=t=>{V.v.tab=t;V.v.kpiEdit=null;V.v.sqlEdit=null;V.v.verticalEdit=null;V.v.viewEdit=null;renderONB();window.scrollTo(0,0);};
 window.v22KpiEdit=(f,id)=>{V.v.kpiEdit=V.v.kpiEdit&&V.v.kpiEdit.f===f&&V.v.kpiEdit.id===id?null:{f,id};renderONB();};
@@ -7058,7 +7070,8 @@ window.v22SqlView=key=>{V.v.sqlOpen=V.v.sqlOpen===key?null:key;V.v.sqlEdit=null;
 window.v22SqlEdit=key=>{V.v.sqlEdit=V.v.sqlEdit===key?null:key;V.v.sqlOpen=null;renderONB();};
 window.v22SqlSave=key=>{const el=document.getElementById('v22-sql-edit');if(el)V.v.dimSql[key]=el.value.trim();V.v.sqlEdit=null;V.v.sqlOpen=key;renderONB();f6Toast('Dimension SQL updated.');};
 window.v22VerticalEdit=id=>{V.v.verticalEdit=V.v.verticalEdit===id?null:id;renderONB();};
-window.v22VerticalSave=id=>{const el=document.getElementById('v22-vertical-'+id);if(el&&el.value.trim())V.v.verticalDetail[id]=el.value.trim();V.v.verticalEdit=null;renderONB();f6Toast('Vertical mapping updated.');};
+window.v22VerticalHierarchy=(id,index)=>{const r=v22VerticalRows().find(x=>x.id===id),h=r&&r.hiers[Number(index)];if(!h)return;const level=v22LeastLevel(h),levelEl=document.getElementById('v22-level-'+id),detailEl=document.getElementById('v22-vertical-'+id);if(levelEl)levelEl.value=level;if(detailEl)detailEl.value=v22VerticalColumn(r.vertical,level);};
+window.v22VerticalSave=id=>{const r=v22VerticalRows().find(x=>x.id===id),hierEl=document.getElementById('v22-hierarchy-'+id),levelEl=document.getElementById('v22-level-'+id),detailEl=document.getElementById('v22-vertical-'+id);if(!r||!hierEl||!levelEl||!detailEl||!levelEl.value.trim()||!detailEl.value.trim()){f6Toast('Enter both the least level and its vertical column.');return;}const h=r.hiers[hierEl.selectedIndex]||r.hiers[0];V.v.verticalMap[id]={hierarchy:h.name,level:levelEl.value.trim(),detail:detailEl.value.trim()};V.v.verticalEdit=null;renderONB();f6Toast('Vertical mapping updated.');};
 function v22MappingTab(){
   const dims=v22Dimensions();
   const blocks=v22Facts().map(f=>`<section class="v22-fact-card"><div class="v22-fact-head"><div><div class="v22-fact-title">Dimensions</div><div class="v22-fact-sub">Fact table · ${E(v22FactName(f))} · ${E(f)}</div></div></div><div class="v22-card-body"><div class="v21-tw"><table class="adm-vtab v21-tab"><thead><tr><th>Dimension</th><th>SQL Query</th><th>Edit</th></tr></thead><tbody>
@@ -7066,9 +7079,9 @@ function v22MappingTab(){
   ${viewing&&sql?`<tr><td colspan="3"><pre class="v21-code">${E(sql)}</pre></td></tr>`:''}
   ${editing||!sql?`<tr><td colspan="3"><div class="v22-edit-row" style="grid-template-columns:1fr auto"><textarea id="v22-sql-edit" class="v22-textarea" placeholder="Enter SQL query">${E(sql)}</textarea><div class="v22-inline-actions"><button class="onb-btn primary" onclick="v22SqlSave('${E(key)}')">Save SQL</button>${sql?`<button class="onb-btn" onclick="v22SqlEdit('${E(key)}')">Cancel</button>`:''}</div></div></td></tr>`:''}`;}).join('')}</tbody></table></div></div></section>`).join('');
   const verticals=v22VerticalRows();
-  return `${blocks}<div class="v22-section-title">Vertical Level Mapping</div><div class="v22-section-note">Review the level rank and source-column detail generated for every vertical.</div><section class="v22-fact-card"><div class="v22-card-body"><div class="v21-tw"><table class="adm-vtab v21-tab"><thead><tr><th>Vertical</th><th>Level Rank</th><th>Vertical Column Detail</th><th>Edit</th></tr></thead><tbody>
-  ${verticals.map(r=>`<tr><td><b>${E(r.vertical)}</b></td><td>${r.rank} · ${E(r.level)}</td><td class="mono">${E(V.v.verticalDetail[r.id])}</td><td><button class="onb-editbtn" onclick="v22VerticalEdit('${r.id}')">Edit</button></td></tr>
-  ${V.v.verticalEdit===r.id?`<tr><td colspan="4"><div class="v22-edit-row" style="grid-template-columns:1fr auto"><input id="v22-vertical-${r.id}" class="onb-input sm" value="${E(V.v.verticalDetail[r.id])}"><div class="v22-inline-actions"><button class="onb-btn primary" onclick="v22VerticalSave('${r.id}')">Save</button><button class="onb-btn" onclick="v22VerticalEdit('${r.id}')">Cancel</button></div></div></td></tr>`:''}`).join('')}</tbody></table></div></div></section><div class="v22-next"><button class="onb-btn primary" onclick="v21VTab('views')">Next</button></div>`;
+  return `${blocks}<div class="v22-section-title">Vertical Level Mapping</div><div class="v22-section-note">Review one hierarchy per vertical. Only the hierarchy's least-granular level and its source-column detail are shown.</div><section class="v22-fact-card"><div class="v22-card-body"><div class="v21-tw"><table class="adm-vtab v21-tab"><thead><tr><th>Vertical</th><th>Hierarchy</th><th>Level Rank</th><th>Vertical Column Detail</th><th>Edit</th></tr></thead><tbody>
+  ${verticals.map(r=>`<tr><td><b>${E(r.vertical)}</b></td><td>${E(r.hierarchy)}</td><td>${r.rank} · ${E(r.level)}</td><td class="mono">${E(r.detail)}</td><td><button class="onb-editbtn" onclick="v22VerticalEdit('${r.id}')">Edit</button></td></tr>
+  ${V.v.verticalEdit===r.id?`<tr><td colspan="5"><div class="v22-edit-row v22-vertical-edit"><div class="v22-edit-field"><label class="onb-flabel" for="v22-hierarchy-${r.id}">Hierarchy</label><span class="onb-select-wrap"><select id="v22-hierarchy-${r.id}" class="onb-select sm" onchange="v22VerticalHierarchy('${r.id}',this.selectedIndex)">${r.hiers.map(h=>`<option ${h.name===r.hierarchy?'selected':''}>${E(h.name)}</option>`).join('')}</select></span></div><div class="v22-edit-field"><label class="onb-flabel" for="v22-level-${r.id}">Least level</label><input id="v22-level-${r.id}" class="onb-input sm" value="${E(r.level)}"></div><div class="v22-edit-field"><label class="onb-flabel" for="v22-vertical-${r.id}">Vertical column detail</label><input id="v22-vertical-${r.id}" class="onb-input sm mono" value="${E(r.detail)}"></div><div class="v22-inline-actions" style="padding-top:22px"><button class="onb-btn primary" onclick="v22VerticalSave('${r.id}')">Save</button><button class="onb-btn" onclick="v22VerticalEdit('${r.id}')">Cancel</button></div></div></td></tr>`:''}`).join('')}</tbody></table></div></div></section><div class="v22-next"><button class="onb-btn primary" onclick="v21VTab('views')">Next</button></div>`;
 }
 window.v22ViewEdit=f=>{V.v.viewEdit=V.v.viewEdit===f?null:f;renderONB();};
 window.v22ViewInput=(f,v)=>{V.v.viewSql[f]=v;V.v.viewStatus[f]='pending';};
@@ -7100,7 +7113,7 @@ function v21PublishSummary(){
   const sourceRows=sources.filter(s=>s.catalog).map(s=>`<div class="adm-item"><b class="mono">${E(s.catalog)}</b><div class="adm-help">Schemas: ${s.schemas.length?s.schemas.map(E).join(', '):'Not selected'}</div></div>`).join('');
   const tableRows=selected.map(t=>`<tr><td class="mono">${E(t)}</td><td>${E(v22FactName(t))}</td><td>${E(({fact:'Fact',dim:'Dimension',nts:'Weight / NTS'})[V.t.roles[t]]||'Fact')}</td></tr>`).join('');
   const dimRows=dims.map(x=>`<div class="adm-item"><b>${E(x.name)}</b><div>${E(x.def||'No definition provided.')}</div></div>`).join('');
-  const vertRows=verts.length?verts.map(v=>`<div class="adm-item"><b>${E(v.name||'Unnamed vertical')}</b><div>${E(v.def||'No definition provided.')}</div>${(v.hiers||[]).map(h=>`<div class="adm-help"><b>${E(h.name||'Hierarchy')}</b>: ${(h.levels||[]).map(E).join(' → ')}</div>`).join('')}</div>`).join(''):v22VerticalRows().map(r=>`<div class="adm-item"><b>${E(r.vertical)}</b><div class="adm-help">${r.rank}. ${E(r.level)} · <span class="mono">${E(V.v.verticalDetail[r.id])}</span></div></div>`).join('');
+  const vertRows=verts.length?verts.map(v=>`<div class="adm-item"><b>${E(v.name||'Unnamed vertical')}</b><div>${E(v.def||'No definition provided.')}</div>${(v.hiers||[]).map(h=>`<div class="adm-help"><b>${E(h.name||'Hierarchy')}</b>: ${(h.levels||[]).map(E).join(' → ')}</div>`).join('')}</div>`).join(''):v22VerticalRows().map(r=>`<div class="adm-item"><b>${E(r.vertical)}</b><div class="adm-help"><b>${E(r.hierarchy)}</b> · ${r.rank}. ${E(r.level)} · <span class="mono">${E(r.detail)}</span></div></div>`).join('');
   const weights=(d.weights||[]).length?d.weights.map(w=>`<div class="adm-item"><b class="mono">${E(w.table||'Weight / NTS table')}</b><div>Weight column: <span class="mono">${E(w.col||'Not provided')}</span></div><div class="adm-help">${E(w.colDef||'No definition provided.')}</div></div>`).join(''):`<div class="adm-item"><b>Dimension weights</b><div class="adm-help">${Object.keys(d.dimensionWeights||{}).length?Object.values(d.dimensionWeights).map(E).join(', '):'No Weight / NTS table selected.'}</div></div>`;
   const kpis=facts.map(f=>`<div class="adm-item"><b>${E(v22FactName(f))}</b>${(V.v.kpis[f]||[]).map(k=>`<div class="adm-help"><b>${E(k.name)}</b> — ${E(k.def)}</div>`).join('')}</div>`).join('');
   return `<div class="onb-dshead"><h2 class="onb-h" style="margin:0">Published Domain Summary</h2><div class="onb-dssub">A read-only record of the domain configuration that was published.</div></div><div class="v22-summary-hero"><div><h3>✓ Published successfully</h3><p>All fact view definitions passed validation. Editing is disabled on this summary.</p></div><span class="adm-status ok">Published</span></div><div class="v22-readonly">

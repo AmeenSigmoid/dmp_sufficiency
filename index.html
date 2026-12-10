@@ -6261,8 +6261,10 @@ function admSummary(d,mode){ const view=mode==='view', i=d.info;
   const v=d.validation, c=admCounts(v), dw=admDimensionWeightState(d);
   return sec(1,'Domain information', kv('Domain name',onbEsc(i.name))+kv('Description', onbEsc(i.specText))+kv('Specification documents (BRD)', (i.specFiles||[]).map(f=>`<span class="mono">${onbEsc(f.name)}</span>${f.sample?' <span class="adm-ph">sample filename</span>':''}`).join('<br>'))+kv('Databricks AD groups', i.adGroups.filter(g=>g.name.trim()).map(g=>`<span class="mono">${onbEsc(g.name)}</span>`).join('<br>'))+kv('GitHub', (i.gitRepos||[]).filter(g=>g.url.trim()).map(g=>`<span class="mono">${onbEsc(g.url)}</span>`).join('<br>'))+kv('Catalogue', i.catalogs.length?`<div class="nuc-chips">${i.catalogs.map(x=>`<span class="onb-hf-chip mono">${onbEsc(x)}</span>`).join('')}</div>`:''))
    +sec(2,`Dimensions · ${d.dims.length}`, d.dims.length?d.dims.map(x=>`<div class="adm-item"><b>${onbEsc(x.name||'(unnamed)')}</b><div class="${x.def?'':'adm-help'}">${x.def?onbEsc(x.def):'No definition yet'}</div>${x.diff?`<div class="adm-help">Differs: ${onbEsc(x.diff)}</div>`:''}${(x.maps||[]).filter(mp=>mp.table).length?`<div class="adm-help">Mapped to: ${(x.maps||[]).filter(mp=>mp.table).map(mp=>`<span class="mono">${onbEsc(mp.table)}.${onbEsc(mp.col||'?')}</span>`).join(', ')}</div>`:''}</div>`).join(''):'<div class="adm-help">No dimensions yet.</div>')
-   +sec(3,`Verticals / hierarchies · ${d.verts.length}`, d.verts.length?d.verts.map((x,vi)=>`<div class="adm-item"><b>${onbEsc(x.name||'(unnamed)')}</b><div class="${x.def?'':'adm-help'}">${x.def?onbEsc(x.def):'No definition yet'}</div>${x.diff?`<div class="adm-help">Differs: ${onbEsc(x.diff)}</div>`:''}${admHierList(x,vi,view?'add':true)}</div>`).join(''):'<div class="adm-help">No verticals yet.</div>')
+   +sec(3,`Verticals / hierarchies · ${d.verts.length}`, d.verts.length?d.verts.map((x,vi)=>`<div class="adm-item"><b>${onbEsc(x.name||'(unnamed)')}</b><div class="${x.def?'':'adm-help'}">${x.def?onbEsc(x.def):'No definition yet'}</div>${x.diff?`<div class="adm-help">Differs: ${onbEsc(x.diff)}</div>`:''}${admHierList(x,vi,view?false:true)}</div>`).join(''):'<div class="adm-help">No verticals yet.</div>')
    +sec(4,d.weights.length?'Weight / NTS table':'Dimension weights', d.weights.length?d.weights.map(w=>`<div class="adm-item"><b class="mono">${onbEsc(w.table||'(no table)')}</b>${w.col?` · weight column <span class="mono">${onbEsc(w.col)}</span>`:''}<div>${onbEsc(w.colDef)||'<span class="adm-help">No weight definition</span>'}</div>${w.joins.length?`<table class="adm-vtab adm-jtab"><thead><tr><th>Dimension</th><th>Column</th></tr></thead><tbody>${w.joins.map(j=>`<tr><td>${onbEsc(j.dim||'—')}</td><td class="mono">${onbEsc(j.weightCol||'—')}</td></tr>`).join('')}</tbody></table>`:''}</div>`).join(''):dw.rows.length?`<table class="adm-vtab adm-jtab"><thead><tr><th>Dimension</th><th>Weight</th></tr></thead><tbody>${dw.rows.map(x=>`<tr><td>${onbEsc(x.dim.name)}</td><td>${onbEsc(x.value||'—')}</td></tr>`).join('')}</tbody></table><div class="adm-help" style="margin-top:8px">Total: ${dw.sum.toFixed(2)}</div>`:'<div class="adm-help">No dimension weights yet.</div>')
+   +sec(0,`KPI definitions · ${d.kpis.length}`, d.kpis.length?d.kpis.map(x=>`<div class="adm-item"><b>${onbEsc(x.name||'(unnamed)')}</b><div>${onbEsc(x.def||'No definition provided.')}</div></div>`).join(''):'<div class="adm-help">No KPI definitions yet.</div>')
+   +sec(0,`Metadata definitions · ${d.metadata.length}`, d.metadata.length?d.metadata.map(x=>`<div class="adm-item"><b>${onbEsc(x.name||'(unnamed)')}</b><div>${onbEsc(x.def||'No definition provided.')}</div></div>`).join(''):'<div class="adm-help">No metadata definitions yet.</div>')
    +(view&&d.tables.some(r=>r.sel.length)?sec(0,`Tables · ${d.tables.reduce((n,r)=>n+r.sel.length,0)}`, d.tables.filter(r=>r.sel.length).map(r=>`<div class="adm-item"><b class="mono">${onbEsc(r.cat)}.${onbEsc(r.schema)}</b><div class="nuc-chips" style="margin-top:6px">${r.sel.map(t=>`<span class="onb-hf-chip mono">${onbEsc(onbShortTable(t))}</span>`).join('')}</div></div>`).join('')):'')
    +sec(5,'Validation', v?`<div class="adm-counts">${['failed','low','pending','passed','success'].filter(k=>c[k]).map(k=>`${admStateChip(k)}<b>${c[k]}</b>`).join('')}</div><div class="adm-help">Last run ${admWhen(v.ranAt)}${admValFresh(d)?'':' · out of date'}${v.sample?' · sample confidence scores':''}</div>`:'<div class="adm-help">Not run yet.</div>'); }
 function admStep7(){ const d=adm.draft;
@@ -6280,7 +6282,7 @@ function admList(){
         <div class="nuc-uc-chips">${[[x.dims.length,'dimension'],[x.verts.length,'vertical'],[x.verts.reduce((n,v)=>n+v.hiers.length,0),'hierarch',1],[x.weights.length,'weight table'],[x.kpis.length,'KPI']].map(([n,l,y])=>`<span class="nuc-uc-chip">${n} ${y?l+(n===1?'y':'ies'):l+(n===1?'':'s')}</span>`).join('')}</div>
         <div class="nuc-uc-meta">${dm.pending?`<span class="adm-status warn">${dm.pending==='ready'?'Changes ready to publish':'Unpublished changes'}</span> `:''}${dm.status==='published'&&x.publish&&x.publish.state==='published'?`Published ${admWhen(x.publish.at)}`:dm.updatedAt?`Updated ${admWhen(dm.updatedAt)}`:'No onboarding details saved yet'}${dm.sample?' · Sample data':''}</div>
       </div></div>`; }).join('');
-  return `${onbAdminAccessBlock()}<div class="nuc-list-head"><div><h2 class="onb-h" style="margin:0">Domains</h2><div class="nuc-list-sub">Select a domain to view or edit its onboarding details, or onboard a new domain.</div></div><div class="adm-wactions"><button class="onb-btn primary" onclick="admNew()">＋ Add new domain</button></div></div>
+  return `${onbAdminAccessBlock()}<div class="nuc-list-head"><div><h2 class="onb-h" style="margin:0">Domains</h2><div class="nuc-list-sub">Select a domain to view its onboarding summary, or onboard a new domain.</div></div><div class="adm-wactions"><button class="onb-btn primary" onclick="admNew()">＋ Add new domain</button></div></div>
   <div class="nuc-list-grid">${tiles}<button class="adm-add-card" onclick="admNew()"><span class="nuc-uc-icon">＋</span><b>Add new domain</b><span>Start the onboarding wizard</span></button></div>
   <div class="adm-help" style="margin-top:14px">Domains and drafts are saved in this browser only — no domain service is connected yet.${adm.saveFail?' <b>Browser storage is unavailable, so changes will be lost when you leave the page.</b>':''}</div>`; }
 function admDetail(){ const dm=admDom(); if(!dm) return admList(); const d=dm.data, st=ADM_STATUS[dm.status]||ADM_STATUS.draft, empty=dm.status==='not_onboarded'&&!d.dims.length&&!d.verts.length&&!d.weights.length;
@@ -7144,17 +7146,14 @@ function publishExtra(){
   </div>`; }
 
 /* Domain view (CHANGED) */
-window.admDetail = function(){ const h=O.admDetail(); if(!V.on) return h; const dm=admDom(); if(!dm||dm.name!=='Supply Chain & Operations') return h;
-  const extra = `${banner('changed', `<b>Domain page adds catalog versions, the flattened views created at publish and the joins/paths summary.</b> Edits re-run hydration on the changed parts only and show before → after in review.`)}
-  <div class="v21-grid2" style="margin-bottom:18px">
-    <div class="onb-sec" style="margin:0"><div class="onb-sec-h">Catalog versions</div>
-      ${[['v5','Published','19 Nov 2026 · run R-0418','ok'],['v4','Pinned by 2 use cases','08 Oct 2026','mut'],['v3','Kept','21 Sep 2026','mut']].map(v=>`<div class="adm-item" style="display:flex;gap:10px;align-items:center"><b class="mono">${v[0]}</b>${pill(v[3],v[1])}<span class="adm-help" style="margin:0">${v[2]}</span></div>`).join('')}
-      <button class="onb-editbtn" style="margin-top:8px">Compare v4 → v5</button></div>
-    <div class="onb-sec" style="margin:0"><div class="onb-sec-h">Flattened views · one per fact</div>
-      ${[['OTIF consumer attributes · FM detail','supply_chain__otif_fm_detl__v5','6 joins · 13 paths'],['Shipment lines','supply_chain__otif_fact_shipment__v2','4 joins · 5 paths']].map(v=>`<div class="adm-item"><b>${v[0]}</b><div class="mono" style="font-size:11.5px">uc_dmp.views.${v[1]}</div><div class="adm-help" style="margin:2px 0 0">${v[2]} · row count = fact <span class="adm-state success">V14</span></div></div>`).join('')}
-      <button class="onb-editbtn" style="margin-top:8px" onclick="admEdit6()">Open joins &amp; paths validation</button></div>
-  </div>`;
-  const i=h.indexOf('<div class="onb-sec adm-sum">'); return i>0 ? h.slice(0,i)+extra+h.slice(i) : h+extra; };
+window.admDetail = function(){
+  const dm=admDom(); if(!dm) return admList();
+  const d=dm.data, st=ADM_STATUS[dm.status]||ADM_STATUS.draft;
+  const summary=admSummary(d,'view');
+  return `<div class="onb-prereq-back" onclick="admToList()">${BACK} All domains</div>
+    <div class="adm-whead"><div><h2 class="onb-h" style="margin:0">${onbEsc(dm.name)} <span class="adm-status ${st[1]}">${st[0]}</span>${dm.sample?' <span class="adm-status muted">Sample data</span>':''}</h2><div class="onb-dssub">${dm.updatedAt?`Updated ${admWhen(dm.updatedAt)}`:'No onboarding details saved yet'}</div></div></div>
+    ${summary}`;
+};
 window.admEdit6 = () => { V.v.tab='joins'; O.admEdit(7); };
 
 /* ═════════ USER · USE-CASE BUILDER ═════════ */
@@ -7251,7 +7250,7 @@ function uFacts(){
   ${onbFooter()}`; }
 function uTables(){
   const both=B.facts.otif&&B.facts.ship;
-  return `${banner('new', `<b>Only tables every chosen fact can reach are offered.</b> Connecting tables are added automatically. Where a table is reached in more than one role (the customer master as sold-to and ship-to), you pick the role; the steward’s default is pre-selected.`)}
+  return `
   <div class="v21-cols"><div>
   <h2 class="onb-h">Tables &amp; roles</h2>
   <div class="onb-sec"><div class="onb-sec-h">Dimension tables</div><div class="onb-sec-note">By business name. Physical tables, joins and views stay hidden.</div>
@@ -7288,7 +7287,7 @@ function uGrain(){
       <td><span class="onb-select-wrap" style="display:inline-block;min-width:160px"><select class="onb-select sm" onchange="v21B('exp.${v}',this.value)">${EXP_LEVELS[v].map(l=>`<option ${l===exp?'selected':''}>${l}</option>`).join('')}</select></span></td>
       ${actual.map(a=>`<td>available down to ${E(a)}</td>`).join('')}
       <td>${met?'<span class="adm-state success">Met</span>':'<span class="adm-state low">Not met</span><div class="adm-help" style="margin:4px 0 0">No fact reaches this level. Kept, with a warning.</div>'}</td></tr>`; }).join('');
-  return `${banner('changed', `<b>Grain and Expected grain merge into one step.</b> Each fact’s actual grain is worked out from the published catalog (the finest level it reaches), so you only state the grain you need. An unmet level is allowed with a warning. Replaces today’s per-table <b>Grain</b> and <b>Expected grain</b> steps. Where a fact reaches a vertical through two roles (Customer as sold-to or ship-to on OTIF), the role is chosen right here, with the steward’s default pre-selected.`)}
+  return `
   <div class="v21-cols"><div>
   <h2 class="onb-h">Expected grain</h2>
   <div class="onb-sec"><div class="onb-sec-h">Verticals every chosen fact has a level for</div><div class="onb-sec-note">Expected grain defaults to the coarsest of the facts' actual grains.</div>
@@ -7298,7 +7297,7 @@ function uGrain(){
 function uGroup(){
   const m=matchNts(), names={market:'Market',brand:'Brand',category:'Category',country:'Country',banner:'Banner'};
   const both=B.facts.otif&&B.facts.ship;
-  return `${banner('new', `<b>Group-by must match a weight (NTS) table.</b> The dimensions you group by must equal the dimension set of exactly one NTS table in the domain, and every fact must reach each of them in the value form that table uses. The builder works out the NTS conditions for each fact — you never see them. Where an attribute is reached in two roles it is offered per role, e.g. <b>Market (sold-to)</b>; a role one fact lacks is greyed out with the reason.`)}
+  return `
   <div class="v21-cols"><div>
   <h2 class="onb-h">Group-by</h2>
   <div class="onb-sec"><div class="onb-sec-h">Group results by</div><div class="onb-sec-note">Pre-selected: the largest combination every fact supports.</div>
